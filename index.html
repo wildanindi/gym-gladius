@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gladius Gym — System Monitoring Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- =====================================================================
+         FIXED LEFT CHARCOAL SIDEBAR (#242428)
+         ===================================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-title">
+          <span class="brand-mark">G</span>
+          <span>Gladius Gym</span>
+        </div>
+        <div class="sidebar-brand-sub">System Monitoring</div>
+      </div>
+
+      <div class="sidebar-role-strip">
+        <span id="sidebar-role-title">GENERAL MANAGER</span>
+        <span class="role-code-pill" id="sidebar-role-code">GM</span>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Menu Navigasi Utama">
+        <!-- Rendered dynamically by app.js based on active Role (GM / BM) -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <!-- Quick Role Switcher for Demo -->
+        <div class="role-switcher-box" aria-label="Pengalih Role Demo">
+          <div class="role-switcher-label">
+            <span>Mode Role Demo</span>
+            <span>GM ⇄ BM</span>
+          </div>
+          <div class="role-switcher-btns">
+            <button type="button" class="role-switch-btn active" id="btn-role-gm" data-role="GM">
+              GM (Pusat)
+            </button>
+            <button type="button" class="role-switch-btn" id="btn-role-bm" data-role="BM">
+              BM (Cabang)
+            </button>
+          </div>
+        </div>
+
+        <!-- Active User Profile Card (Click also toggles GM / BM) -->
+        <button type="button" class="user-card" id="btn-user-profile" title="Klik untuk berganti role antara General Manager & Branch Manager">
+          <div class="user-card-main">
+            <div class="user-avatar" id="user-avatar">DH</div>
+            <div class="user-info">
+              <div class="user-name" id="user-name">D. Hermanto</div>
+              <div class="user-role" id="user-role">GM Operasional</div>
+            </div>
+          </div>
+          <span class="user-swap-icon" id="user-swap-badge">⇄ BM</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN WORKSPACE
+         ===================================================================== -->
+    <div class="main-wrapper">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="timestamp-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>24 Okt 2026, 09:41 UTC</span>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Interactive Branch & Role Quick Selector -->
+          <div class="topbar-branch-wrap" id="topbar-branch-wrap">
+            <button type="button" class="topbar-branch-btn" id="btn-topbar-branch" aria-expanded="false">
+              <span class="branch-label">Cabang:</span>
+              <span class="branch-value" id="topbar-branch-label">Cabang Pusat (Jakarta HQ)</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="topbar-dropdown hidden" id="topbar-branch-menu" role="menu">
+              <div class="dropdown-section-label">Pilih Cabang &amp; Role</div>
+              <button type="button" class="topbar-menu-item active" data-quick-nav="gm-keaktifan">
+                <span>Cabang Pusat (Jakarta HQ)</span>
+                <span class="badge badge-tint">GM03</span>
+              </button>
+              <button type="button" class="topbar-menu-item" data-quick-nav="gm-perbandingan">
+                <span>Perbandingan Antar Cabang</span>
+                <span class="badge badge-neutral">AC2</span>
+              </button>
+              <button type="button" class="topbar-menu-item" data-quick-nav="gm-pola">
+                <span>Pola Kunjungan Cabang</span>
+                <span class="badge badge-neutral">AC4/5</span>
+              </button>
+              <div class="dropdown-section-label" style="margin-top: 4px; border-top: 1px solid var(--border-subtle); padding-top: 8px;">Branch Manager</div>
+              <button type="button" class="topbar-menu-item" data-quick-nav="bm-pola">
+                <span>Cabang (Bandung)</span>
+                <span class="badge badge-neutral">BM03</span>
+              </button>
+              <button type="button" class="topbar-menu-item" data-quick-nav="bm-daftar">
+                <span>Daftar &amp; Profil Member</span>
+                <span class="badge badge-neutral">AC7</span>
+              </button>
+              <button type="button" class="topbar-menu-item" data-quick-nav="bm-pendaftaran">
+                <span>Pendaftaran Member Baru</span>
+                <span class="badge badge-neutral">BM01</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Notifications Popover -->
+          <div class="notif-wrap" id="notif-wrap">
+            <button type="button" class="notif-btn" id="btn-notif" aria-label="Notifikasi">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notif-dot" id="notif-dot"></span>
+            </button>
+            <div class="notif-popover hidden" id="notif-popover">
+              <div class="dropdown-section-label" style="padding-left: 4px;">Notifikasi Sistem</div>
+              <div id="notif-list">
+                <div class="notif-item">
+                  <div class="notif-item-title">Target Rasio Keaktifan Tercapai (71.6%)</div>
+                  <div class="notif-item-meta">Melampaui target regional 70.0% · Hari ini, 09:30 UTC</div>
+                </div>
+                <div class="notif-item">
+                  <div class="notif-item-title">Jam Puncak Cabang Bandung Kamis 19:00</div>
+                  <div class="notif-item-meta">Tercatat 148 taps/jam pada sensor gate</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===================================================================
+           DYNAMIC CONTENT AREA
+           =================================================================== -->
+      <main class="content-area" id="content-area">
+
+        <!-- =================================================================
+             VIEW 1: GENERAL MANAGER — MONITORING MEMBER ANTAR CABANG (GM03)
+             ================================================================= -->
+        <div id="view-gm-monitoring" class="animate-view">
+          <section class="page-header">
+            <div>
+              <h1 class="page-title">Monitoring Member Antar Cabang</h1>
+              <p class="page-subtitle">Perbandingan keaktifan member di seluruh cabang Gladius Gym.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-outline" id="btn-open-preset">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="21" x2="4" y2="14"></line>
+                  <line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line>
+                  <line x1="20" y1="12" x2="20" y2="3"></line>
+                  <line x1="1" y1="14" x2="7" y2="14"></line>
+                  <line x1="9" y1="8" x2="15" y2="8"></line>
+                  <line x1="17" y1="16" x2="23" y2="16"></line>
+                </svg>
+                <span>Preset Parameter</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-gm-export">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Ekspor CSV</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4 Global KPI Cards -->
+          <section class="kpi-grid-4" style="margin-top: 18px;" aria-label="Ringkasan KPI Global">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Member Global</span>
+                <span class="badge badge-neutral">Global</span>
+              </div>
+              <div class="kpi-value" id="gm-kpi-total">12,450</div>
+              <div class="kpi-footer">Total Terdaftar · <span class="text-pos">+284 bulan ini</span></div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Member Aktif</span>
+                <span class="badge badge-pos">&ge; 3 visit/minggu</span>
+              </div>
+              <div class="kpi-value" id="gm-kpi-active">8,920</div>
+              <div class="kpi-footer">Status Keaktifan · <span class="text-pos">Baik</span></div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Member Tidak Aktif</span>
+                <span class="badge badge-neg">&lt; 3 visit/minggu</span>
+              </div>
+              <div class="kpi-value" id="gm-kpi-inactive">3,530</div>
+              <div class="kpi-footer"><span class="text-neg">28.4%</span> dari total</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Rasio Keaktifan</span>
+                <span class="badge badge-tint">Target 70.0%</span>
+              </div>
+              <div class="kpi-value" id="gm-kpi-ratio">71.6%</div>
+              <div class="kpi-footer"><span class="text-pos">Pencapaian Target</span></div>
+            </article>
+          </section>
+
+          <!-- GM Sub-module Tabs & Time Range Segmented Control -->
+          <div class="toolbar-row" style="margin-top: 18px;">
+            <nav class="nav-tabs" aria-label="Sub-modul Monitoring GM">
+              <button type="button" class="tab-btn active" data-gm-tab="keaktifan">1. Perkembangan Keaktifan</button>
+              <button type="button" class="tab-btn" data-gm-tab="perbandingan">2. Perbandingan Antar Cabang</button>
+              <button type="button" class="tab-btn" data-gm-tab="pola">3. Pola Kunjungan Cabang</button>
+            </nav>
+
+            <div class="range-control" id="gm-range-control">
+              <span class="range-label">Rentang Waktu:</span>
+              <div class="segmented" role="group" aria-label="Pilih rentang waktu GM">
+                <button type="button" class="seg-item active" data-gm-range="minggu">Minggu</button>
+                <button type="button" class="seg-item" data-gm-range="bulan">Bulan</button>
+                <button type="button" class="seg-item" data-gm-range="tahun">Tahun</button>
+                <button type="button" class="seg-item" data-gm-range="kustom">Kustom</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GM TAB 1: 1. Perkembangan Keaktifan -->
+          <div id="gm-panel-keaktifan" style="margin-top: 18px; display: flex; flex-direction: column; gap: 18px;">
+            <section class="section-card">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title" id="gm-trend-title">Tren Mingguan Keaktifan Anggota (W38 - W42)</h2>
+                  <p class="section-subtitle">Visualisasi perbandingan volume member aktif (min. 3x/minggu) dan tidak aktif skala regional.</p>
+                </div>
+
+                <!-- Standard Legend (shown on Minggu / Bulan / Tahun) -->
+                <div class="chart-legend" id="gm-trend-top-legend">
+                  <span class="legend-item"><span class="legend-swatch active"></span>Member Aktif</span>
+                  <span class="legend-item"><span class="legend-swatch inactive"></span>Tidak Aktif</span>
+                </div>
+
+                <!-- Custom Date Range Bar (shown when Rentang Waktu = Kustom) -->
+                <div class="custom-range-bar hidden" id="gm-custom-bar">
+                  <div class="date-pill-input">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Tanggal Mulai:</span>
+                    <input type="date" id="gm-custom-start" value="2026-09-01" />
+                    <span class="date-pill-sep">|</span>
+                    <span>Tanggal Akhir :</span>
+                    <input type="date" id="gm-custom-end" value="2026-10-15" />
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-gm-apply-custom">Terapkan</button>
+                </div>
+              </div>
+
+              <div class="trend-grid" id="gm-trend-grid"></div>
+
+              <div class="section-footnote-row">
+                <span>* Member aktif: min. 3 kunjungan/minggu</span>
+                <div class="chart-legend hidden" id="gm-trend-bottom-legend">
+                  <span class="legend-item"><span class="legend-swatch active"></span>Member Aktif</span>
+                  <span class="legend-item"><span class="legend-swatch inactive"></span>Tidak Aktif</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Perbandingan Dua Periode -->
+            <section class="section-card">
+              <div class="section-header no-divider">
+                <div>
+                  <div class="compare-top-meta">
+                    <span class="badge badge-tint">Analisis Dua Periode</span>
+                    <span class="range-label hidden" id="gm-identical-tag">Rentang Identik</span>
+                  </div>
+                  <h2 class="section-title">Perbandingan Dua Periode</h2>
+                  <p class="section-subtitle">Verifikasi pergeseran rasio keaktifan anggota lintas rentang waktu dengan durasi setara.</p>
+                </div>
+                <div class="duration-pill">Durasi: <strong id="gm-compare-duration">7 Hari</strong></div>
+              </div>
+
+              <div class="dual-period-grid" id="gm-dual-period-grid"></div>
+            </section>
+          </div>
+
+          <!-- GM TAB 2: 2. Perbandingan Antar Cabang (GM03 · AC2) -->
+          <div id="gm-panel-perbandingan" class="hidden" style="margin-top: 18px; display: flex; flex-direction: column; gap: 18px;">
+            <section class="filter-card">
+              <div class="filter-group-title">Pilih Cabang untuk Dibandingkan (Min. 2 Cabang)</div>
+              <div class="chips-row">
+                <div id="ac2-chips-list" class="chips-row"></div>
+                <div class="popover-anchor" id="ac2-branch-popover-wrap">
+                  <button type="button" class="chip-add-btn" id="btn-ac2-add-branch">+ Tambah Cabang</button>
+                  <div class="branch-dropdown-popover hidden" id="ac2-branch-popover">
+                    <div class="popover-search-box">
+                      <input type="text" class="popover-search-input" id="ac2-branch-search" placeholder="🔍 Cari cabang..." />
+                    </div>
+                    <div class="popover-checklist" id="ac2-branch-checklist"></div>
+                    <div class="popover-footer">
+                      <button type="button" class="btn btn-outline btn-sm" id="btn-ac2-cancel">Batal</button>
+                      <button type="button" class="btn btn-primary btn-sm" id="btn-ac2-apply">Terapkan (3)</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-card">
+              <div class="section-header no-divider">
+                <div>
+                  <h2 class="section-title">Perbandingan Jumlah &amp; Keaktifan Member Antar Cabang</h2>
+                  <p class="section-subtitle">Jumlah member berdasarkan frekuensi kunjungan mingguan.</p>
+                </div>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-swatch active"></span>Member Aktif &ge;3x/minggu</span>
+                  <span class="legend-item"><span class="legend-swatch inactive"></span>Tidak Aktif &lt;3x/minggu</span>
+                </div>
+              </div>
+
+              <div class="axis-chart">
+                <div class="axis-plot">
+                  <div class="y-axis">
+                    <span>2000</span>
+                    <span>1500</span>
+                    <span>1000</span>
+                    <span>500</span>
+                    <span>0</span>
+                  </div>
+                  <div class="plot-canvas">
+                    <div class="grouped-bars-wrap" id="ac2-grouped-bars"></div>
+                  </div>
+                </div>
+                <div class="x-axis-labels-dynamic" id="ac2-x-labels"></div>
+              </div>
+
+              <div class="section-footnote-row" style="margin-top: 14px;">
+                <span>Jumlah member (orang) · Setiap pasangan batang mewakili satu cabang.</span>
+              </div>
+            </section>
+
+            <section class="section-card">
+              <div class="section-header no-divider">
+                <h2 class="section-title">Rincian Perbandingan Cabang</h2>
+                <span class="range-label" style="font-weight: 600;">Rata-rata regional: <strong style="color: var(--text-primary);">71.6%</strong></span>
+              </div>
+
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama Cabang</th>
+                    <th class="num">Total<br />Member</th>
+                    <th class="num">Member Aktif<br />(&ge;3x/mgg)</th>
+                    <th class="num">Member Tidak Aktif<br />(&lt;3x/mgg)</th>
+                    <th>Rasio Keaktifan<br />(%)</th>
+                    <th class="center">Selisih vs Rata-rata<br />Regional</th>
+                  </tr>
+                </thead>
+                <tbody id="ac2-table-body"></tbody>
+              </table>
+            </section>
+          </div>
+
+          <!-- GM TAB 3: 3. Pola Kunjungan Cabang (GM03 · AC4 & AC5) -->
+          <div id="gm-panel-pola" class="hidden" style="margin-top: 18px; display: flex; flex-direction: column; gap: 18px;">
+            <section class="filter-card">
+              <div class="filter-flex">
+                <div>
+                  <div class="filter-group-title">Pilih Cabang (Pilih &gt;1 untuk perbandingan berdampingan)</div>
+                  <div class="chips-row">
+                    <div id="pola-chips-list" class="chips-row"></div>
+
+                    <!-- Searchable Branch Checklist Popover -->
+                    <div class="popover-anchor" id="pola-branch-popover-wrap">
+                      <button type="button" class="chip-add-btn" id="btn-pola-add-branch">+ Tambah Cabang</button>
+                      <div class="branch-dropdown-popover hidden" id="pola-branch-popover">
+                        <div class="popover-search-box">
+                          <input type="text" class="popover-search-input" id="pola-branch-search" placeholder="🔍 Cari cabang..." />
+                        </div>
+                        <div class="popover-checklist" id="pola-branch-checklist"></div>
+                        <div class="popover-footer">
+                          <button type="button" class="btn btn-outline btn-sm" id="btn-pola-branch-cancel">Batal</button>
+                          <button type="button" class="btn btn-primary btn-sm" id="btn-pola-branch-apply">Terapkan (2)</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Periode Dropdown + Custom Calendar Popover -->
+                <div class="popover-anchor" id="pola-periode-wrap">
+                  <div class="filter-sub-label">Periode</div>
+                  <button type="button" class="periode-select-btn" id="btn-pola-periode">
+                    <span id="pola-periode-label">Minggu Ini, Senin–Minggu</span>
+                    <span>&#9662;</span>
+                  </button>
+
+                  <!-- Dropdown Menu -->
+                  <div class="periode-dropdown-popover hidden" id="pola-periode-menu" role="menu">
+                    <button type="button" class="periode-menu-btn active" data-pola-period="minggu_ini">
+                      <span class="periode-check-icon">&#10003;</span>
+                      <span>Minggu Ini, Senin–Minggu</span>
+                    </button>
+                    <button type="button" class="periode-menu-btn" data-pola-period="minggu_lalu">
+                      <span class="periode-check-icon"></span>
+                      <span>Minggu Lalu (12 - 18 Okt 2026)</span>
+                    </button>
+                    <button type="button" class="periode-menu-btn" data-pola-period="bulan_ini">
+                      <span class="periode-check-icon"></span>
+                      <span>Bulan Ini (Okt 2026)</span>
+                    </button>
+                    <button type="button" class="periode-menu-btn" data-pola-period="bulan_lalu">
+                      <span class="periode-check-icon"></span>
+                      <span>Bulan Lalu (Sep 2026)</span>
+                    </button>
+                    <button type="button" class="periode-menu-btn" data-pola-period="tahun_ini">
+                      <span class="periode-check-icon"></span>
+                      <span>Tahun Ini (2026)</span>
+                    </button>
+                    <button type="button" class="periode-menu-btn" data-pola-period="kustom">
+                      <span class="periode-check-icon"></span>
+                      <span>Kustom Rentang Waktu...</span>
+                    </button>
+                  </div>
+
+                  <!-- Custom Date Range Calendar Popover -->
+                  <div class="datepicker-popover hidden" id="pola-datepicker-popover" role="dialog" aria-label="Pilih Rentang Waktu">
+                    <div class="dp-header">
+                      <div class="dp-title">Pilih Rentang Waktu</div>
+                      <div class="dp-inputs-row">
+                        <div class="dp-date-box">
+                          <span id="dp-start-display">Mulai: 12 Okt 2026</span>
+                          <span>&#128197;</span>
+                        </div>
+                        <span style="color: var(--text-secondary);">s/d</span>
+                        <div class="dp-date-box">
+                          <span id="dp-end-display">Selesai: 20 Okt 2026</span>
+                          <span>&#128197;</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="dp-body">
+                      <div class="dp-presets">
+                        <button type="button" class="dp-preset-btn" data-dp-quick="7">&bull; 7 Hari Terakhir</button>
+                        <button type="button" class="dp-preset-btn" data-dp-quick="14">&bull; 14 Hari Terakhir</button>
+                        <button type="button" class="dp-preset-btn" data-dp-quick="30">&bull; 30 Hari Terakhir</button>
+                        <button type="button" class="dp-preset-btn" data-dp-quick="bulan">&bull; Bulan Ini</button>
+                        <button type="button" class="dp-preset-btn active" data-dp-quick="kustom">&bull; Kustom</button>
+                      </div>
+
+                      <div class="dp-calendar">
+                        <div class="dp-month-bar">
+                          <button type="button" class="dp-nav-arrow" id="btn-dp-prev-month" aria-label="Bulan sebelumnya">&lsaquo;</button>
+                          <span id="dp-month-title">Oktober 2026</span>
+                          <button type="button" class="dp-nav-arrow" id="btn-dp-next-month" aria-label="Bulan berikutnya">&rsaquo;</button>
+                        </div>
+                        <div class="dp-weekdays">
+                          <span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>M</span>
+                        </div>
+                        <div class="dp-days" id="dp-days-grid"></div>
+                      </div>
+                    </div>
+
+                    <div class="dp-footer">
+                      <span class="dp-duration" id="dp-duration-text">Durasi: 9 Hari</span>
+                      <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn btn-outline btn-sm" id="btn-dp-cancel">Batal</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-dp-apply">Terapkan</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Side-by-Side Branch Visit Pattern Cards -->
+            <section class="branch-pattern-grid" id="pola-cards-grid"></section>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             VIEW 2: BRANCH MANAGER — MONITORING & DAFTAR MEMBER (BM03 & AC7)
+             ================================================================= -->
+        <div id="view-bm-monitoring" class="hidden animate-view">
+          <!-- Registration Success Banner (Shown after submitting BM01) -->
+          <div class="alert-banner hidden" id="bm-success-banner" style="margin-bottom: 16px;">
+            <span id="bm-success-text">✓ Member baru berhasil didaftarkan ke Daftar Member Cabang Bandung.</span>
+            <button type="button" class="alert-banner-close" id="btn-close-bm-banner">✕</button>
+          </div>
+
+          <section class="page-header no-border">
+            <div>
+              <span class="loc-tag" id="bm-loc-tag">LOC: Cabang Bandung</span>
+              <h1 class="page-title">Monitoring Member</h1>
+              <p class="page-subtitle hidden" id="bm-page-subtitle">Data member dan riwayat kunjungan Cabang Bandung.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-outline" id="btn-bm-export">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Ekspor CSV</span>
+              </button>
+              <button type="button" class="btn btn-primary hidden" id="btn-bm-add-member">+ Tambah Member</button>
+            </div>
+          </section>
+
+          <!-- 3 Branch KPI Cards -->
+          <section class="kpi-grid-3" style="margin-top: 16px;" aria-label="Ringkasan KPI Cabang Bandung">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Member Cabang</span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="bm-kpi-total">2,450</span>
+                <span class="kpi-unit">Member</span>
+              </div>
+              <p class="kpi-desc">Terdaftar resmi di Cabang Sudirman aktif dan non-aktif</p>
+              <div class="kpi-bm-bars" aria-hidden="true">
+                <div class="kpi-bm-lines">
+                  <div class="kpi-bm-line" style="width: 65%;"><div class="kpi-bm-line-fill" style="width: 100%;"></div></div>
+                  <div class="kpi-bm-line" style="width: 74%;"><div class="kpi-bm-line-fill" style="width: 74%;"></div></div>
+                </div>
+                <span class="kpi-bm-chip"></span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Member Aktif</span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="bm-kpi-active">1,820</span>
+                <span class="badge badge-pos" id="bm-kpi-active-pct">74.2%</span>
+              </div>
+              <p class="kpi-desc">Tercatat min. 3 kunjungan/minggu (Senin - Minggu berjalan)</p>
+              <div class="kpi-bm-bars" aria-hidden="true">
+                <div class="kpi-bm-lines">
+                  <div class="kpi-bm-line" style="width: 68%;"><div class="kpi-bm-line-fill pos" style="width: 100%;"></div></div>
+                  <div class="kpi-bm-line" style="width: 74%;"><div class="kpi-bm-line-fill pos" style="width: 74.2%;"></div></div>
+                </div>
+                <span class="kpi-bm-chip"></span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Member Tidak Aktif</span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="bm-kpi-inactive">630</span>
+                <span class="badge badge-neg" id="bm-kpi-inactive-pct">25.8%</span>
+              </div>
+              <p class="kpi-desc">Kurang dari 3 kunjungan atau 0 sesi dalam 7 hari terakhir</p>
+              <div class="kpi-bm-bars" aria-hidden="true">
+                <div class="kpi-bm-lines">
+                  <div class="kpi-bm-line" style="width: 64%;"><div class="kpi-bm-line-fill neg" style="width: 55%;"></div></div>
+                  <div class="kpi-bm-line" style="width: 72%;"><div class="kpi-bm-line-fill neg" style="width: 25.8%;"></div></div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- BM Sub-tabs & Time Range Control -->
+          <div class="toolbar-row no-border" style="margin-top: 18px;">
+            <nav class="bm-tabs" aria-label="Tab Monitoring Cabang">
+              <button type="button" class="bm-tab-btn active" data-bm-tab="pola">Pola &amp; Keaktifan Kunjungan</button>
+              <button type="button" class="bm-tab-btn" data-bm-tab="daftar">Daftar &amp; Profil Member</button>
+            </nav>
+
+            <div class="range-control" id="bm-range-control">
+              <span class="range-label">Rentang Waktu:</span>
+              <div class="segmented" role="group" aria-label="Pilih rentang waktu BM">
+                <button type="button" class="seg-item active" data-bm-range="minggu">Minggu</button>
+                <button type="button" class="seg-item" data-bm-range="bulan">Bulan</button>
+                <button type="button" class="seg-item" data-bm-range="tahun">Tahun</button>
+                <button type="button" class="seg-item" data-bm-range="kustom">Kustom</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BM TAB 1: Pola & Keaktifan Kunjungan -->
+          <div id="bm-panel-pola" style="margin-top: 16px; display: flex; flex-direction: column; gap: 18px;">
+            <section class="section-card">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title" id="bm-trend-title">Tren Mingguan Keaktifan Anggota (W38 - W42)</h2>
+                  <p class="section-subtitle">Visualisasi perbandingan volume member aktif (min. 3x/minggu) dan tidak aktif Cabang Bandung.</p>
+                </div>
+
+                <div class="chart-legend" id="bm-trend-top-legend">
+                  <span class="legend-item"><span class="legend-swatch active"></span>Member Aktif</span>
+                  <span class="legend-item"><span class="legend-swatch inactive"></span>Tidak Aktif</span>
+                </div>
+
+                <div class="custom-range-bar hidden" id="bm-custom-bar">
+                  <div class="date-pill-input">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Tanggal Mulai:</span>
+                    <input type="date" id="bm-custom-start" value="2026-09-01" />
+                    <span class="date-pill-sep">|</span>
+                    <span>Tanggal Akhir :</span>
+                    <input type="date" id="bm-custom-end" value="2026-10-15" />
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-bm-apply-custom">Terapkan</button>
+                </div>
+              </div>
+
+              <div class="trend-grid" id="bm-trend-grid"></div>
+
+              <div class="section-footnote-row">
+                <span>* Member aktif: min. 3 kunjungan/minggu</span>
+                <div class="chart-legend hidden" id="bm-trend-bottom-legend">
+                  <span class="legend-item"><span class="legend-swatch active"></span>Member Aktif</span>
+                  <span class="legend-item"><span class="legend-swatch inactive"></span>Tidak Aktif</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- BM Perbandingan Dua Periode -->
+            <section class="section-card">
+              <div class="section-header no-divider">
+                <div>
+                  <div class="compare-top-meta">
+                    <span class="badge badge-tint">Analisis Dua Periode</span>
+                    <span class="range-label hidden" id="bm-identical-tag">Rentang Identik</span>
+                  </div>
+                  <h2 class="section-title">Perbandingan Dua Periode</h2>
+                  <p class="section-subtitle">Verifikasi pergeseran rasio keaktifan anggota lintas rentang waktu dengan durasi setara.</p>
+                </div>
+                <div class="duration-pill">Durasi: <strong id="bm-compare-duration">7 Hari</strong></div>
+              </div>
+
+              <div class="dual-period-grid" id="bm-dual-period-grid"></div>
+            </section>
+
+            <!-- BM Analisis Kunjungan Cabang (Sensor Gate & Beban Jam Operasional) -->
+            <section class="section-card">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title">Analisis Kunjungan Cabang</h2>
+                  <p class="section-subtitle">Frekuensi tap masuk kartu sensor gate: Sen, 18 Okt - Min, 24 Okt 2026</p>
+                </div>
+                <div class="peak-badges-group">
+                  <span class="pill-peak-busy">PALING RAMAI: KAMIS 19:00 (148 TAPS)</span>
+                  <span class="pill-peak-quiet">PALING SEPI: SELASA 10:00 (12 TAPS)</span>
+                </div>
+              </div>
+
+              <div class="bm-visit-grid">
+                <!-- Left: Kunjungan Harian -->
+                <div class="bm-subcard">
+                  <div>
+                    <h3 class="bm-subcard-title">Kunjungan Harian (Senin - Minggu)</h3>
+                    <div class="sensor-bars-plot">
+                      <div class="sensor-col" title="Senin: 290 Taps"><div class="sensor-bar" style="height: 55%;"></div></div>
+                      <div class="sensor-col" title="Selasa: 230 Taps"><div class="sensor-bar" style="height: 44%;"></div></div>
+                      <div class="sensor-col" title="Rabu: 350 Taps"><div class="sensor-bar" style="height: 67%;"></div></div>
+                      <div class="sensor-col" title="Kamis: 410 Taps (Puncak)">
+                        <div class="sensor-callout">410<br />[Puncak]</div>
+                        <div class="sensor-bar peak" style="height: 78%;"></div>
+                      </div>
+                      <div class="sensor-col" title="Jumat: 335 Taps"><div class="sensor-bar" style="height: 64%;"></div></div>
+                      <div class="sensor-col" title="Sabtu: 380 Taps"><div class="sensor-bar" style="height: 73%;"></div></div>
+                      <div class="sensor-col" title="Minggu: 195 Taps"><div class="sensor-bar" style="height: 52%;"></div></div>
+                    </div>
+                    <div class="sensor-days-row">
+                      <span>SEN</span>
+                      <span>SEL</span>
+                      <span>RAB</span>
+                      <span><span class="sensor-day-peak">KAM</span></span>
+                      <span>JUM</span>
+                      <span>SAB</span>
+                      <span>MIN</span>
+                    </div>
+                  </div>
+                  <div class="sensor-summary-foot">
+                    <span>TOTAL VOLUME KUNJUNGAN: 2,190 TAPS</span>
+                    <span>RATA-RATA: 312.8 TAPS/HARI</span>
+                  </div>
+                </div>
+
+                <!-- Right: Beban Jam Operasional -->
+                <div class="bm-subcard">
+                  <div>
+                    <h3 class="bm-subcard-title">Beban Jam Operasional (06:00 - 22:00)</h3>
+                    <div class="op-load-list">
+                      <div class="op-load-row">
+                        <span class="op-time">06:00 - 09:00</span>
+                        <div class="op-track"><div class="op-fill" style="width: 48%;"></div></div>
+                        <span class="op-rate">68 TAPS/HR</span>
+                      </div>
+                      <div class="op-load-row">
+                        <span class="op-time">09:00 - 12:00</span>
+                        <div class="op-track"><div class="op-fill" style="width: 17%;"></div></div>
+                        <span class="op-rate">24 TAPS/HR</span>
+                      </div>
+                      <div class="op-load-row">
+                        <span class="op-time">12:00 - 15:00</span>
+                        <div class="op-track"><div class="op-fill" style="width: 37%;"></div></div>
+                        <span class="op-rate">52 TAPS/HR</span>
+                      </div>
+                      <div class="op-load-row">
+                        <span class="op-time">15:00 - 18:00</span>
+                        <div class="op-track"><div class="op-fill" style="width: 66%;"></div></div>
+                        <span class="op-rate">94 TAPS/HR</span>
+                      </div>
+                      <div class="op-load-row">
+                        <span class="op-time" style="color: var(--primary); font-weight: 700;">18:00 - 21:00</span>
+                        <div class="op-track"><div class="op-fill peak" style="width: 100%;"></div></div>
+                        <span class="op-rate peak">142 TAPS/HR</span>
+                      </div>
+                      <div class="op-load-row">
+                        <span class="op-time">21:00 - 22:00</span>
+                        <div class="op-track"><div class="op-fill" style="width: 27%;"></div></div>
+                        <span class="op-rate">38 TAPS/HR</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="bm-rec-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="16" x2="12" y2="12"></line>
+                      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>Rekomendasi BM: Siagakan tambahan trainer pada jam puncak 18:00–21:00 &amp; optimalkan promo kelas pagi Selasa pukul 09:00–12:00.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- BM TAB 2: Daftar & Profil Member (BM03 · AC7) -->
+          <div id="bm-panel-daftar" class="hidden" style="margin-top: 16px;">
+            <section class="member-master-detail">
+              <!-- Left: Daftar Member Cabang -->
+              <div class="member-list-card">
+                <h2 class="section-title" style="margin-bottom: 12px;">Daftar Member Cabang</h2>
+
+                <input type="search" class="input-control" id="bm-member-search" placeholder="Cari Nama / ID Member / NIK..." aria-label="Cari Member" />
+
+                <div class="filter-pills-row" role="group" aria-label="Filter Status Member">
+                  <button type="button" class="filter-pill active" data-member-filter="all">Semua</button>
+                  <button type="button" class="filter-pill" data-member-filter="Aktif">Aktif</button>
+                  <button type="button" class="filter-pill" data-member-filter="Tidak Aktif">Tidak Aktif</button>
+                </div>
+
+                <div class="member-items" id="bm-member-list"></div>
+
+                <div class="pagination-bar">
+                  <span id="bm-pagination-info">1-5 dari 2.450</span>
+                  <div class="page-btns" id="bm-pagination-btns"></div>
+                </div>
+              </div>
+
+              <!-- Right: Profil & Riwayat Kunjungan Member -->
+              <div class="member-profile-card" id="bm-member-profile">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             VIEW 3: BRANCH MANAGER — PENDAFTARAN MEMBER BARU (BM01)
+             ================================================================= -->
+        <div id="view-bm-pendaftaran" class="hidden animate-view" style="display: flex; flex-direction: column; gap: 18px;">
+          <section class="page-header no-border">
+            <div>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <button type="button" class="breadcrumb-link" id="btn-breadcrumb-daftar">Monitoring Member</button> &gt; <span>Registrasi member baru</span>
+              </nav>
+              <h1 class="page-title">Pendaftaran Member</h1>
+              <p class="page-subtitle">Lengkapi informasi identitas untuk mendaftarkan member baru.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-outline" id="btn-back-to-daftar">&larr; Kembali ke Daftar Member</button>
+            </div>
+          </section>
+
+          <form class="form-card" id="form-pendaftaran-member" novalidate>
+            <div class="form-card-head">
+              <div>
+                <h2 class="section-title" style="font-size: 1.18rem;">Informasi member</h2>
+                <p class="section-subtitle">Isi data sesuai identitas resmi member.</p>
+              </div>
+              <span class="required-note">* Wajib diisi</span>
+            </div>
+
+            <div class="reg-form-grid">
+              <!-- Left Column: Foto Member -->
+              <div>
+                <span class="field-label">Foto member <span class="req-star">*</span></span>
+                <div class="photo-dropzone" id="photo-dropzone">
+                  <img id="photo-preview-img" class="photo-preview-img hidden" alt="Pratinjau foto member" />
+                  <svg id="photo-placeholder-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8E8E9A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <div class="dropzone-title" id="photo-dropzone-title">Belum ada foto</div>
+                  <div class="dropzone-sub" id="photo-dropzone-sub">Unggah foto member di sini</div>
+                  <input id="reg-foto-input" type="file" accept=".jpg,.jpeg,.png" class="file-input-hidden" />
+                  <label for="reg-foto-input" class="btn btn-outline btn-sm" id="reg-foto-btn-label">Pilih foto</label>
+                </div>
+                <div class="field-helper">
+                  <div>JPG atau PNG · Maks. 2 MB</div>
+                  <div style="margin-top: 4px;">Gunakan foto terbaru dengan wajah terlihat jelas.</div>
+                </div>
+              </div>
+
+              <!-- Right Column: Form Inputs -->
+              <div class="form-fields-stack">
+                <div>
+                  <label for="reg-nama" class="field-label">Nama lengkap <span class="req-star">*</span></label>
+                  <input id="reg-nama" type="text" class="input-control" placeholder="Masukkan nama lengkap" />
+                  <div class="error-msg hidden" id="err-reg-nama">Nama lengkap wajib diisi.</div>
+                </div>
+
+                <div class="form-row-2">
+                  <div>
+                    <label for="reg-nik" class="field-label">NIK <span class="req-star">*</span></label>
+                    <input id="reg-nik" type="text" maxlength="16" inputmode="numeric" class="input-control" placeholder="Masukkan 16 digit NIK" />
+                    <div class="error-msg hidden" id="err-reg-nik">NIK harus terdiri dari 16 digit angka sesuai KTP.</div>
+                    <div class="field-helper">16 digit sesuai KTP.</div>
+                  </div>
+
+                  <div>
+                    <label for="reg-telp" class="field-label">No. telp <span class="req-star">*</span></label>
+                    <input id="reg-telp" type="tel" class="input-control" placeholder="Contoh: 08xxxxxxxxxx" />
+                    <div class="error-msg hidden" id="err-reg-telp">Nomor telepon aktif wajib diisi.</div>
+                    <div class="field-helper">Gunakan nomor yang dapat dihubungi.</div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="reg-alamat" class="field-label">Alamat <span class="req-star">*</span></label>
+                  <textarea id="reg-alamat" rows="5" class="input-control" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan, dan kota"></textarea>
+                  <div class="error-msg hidden" id="err-reg-alamat">Alamat tempat tinggal lengkap wajib diisi.</div>
+                  <div class="field-helper">Tulis alamat tempat tinggal lengkap.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card-foot">
+              <span class="field-helper" style="margin-top: 0;">Pastikan seluruh informasi sudah sesuai.</span>
+              <div class="form-foot-actions">
+                <button type="button" class="btn btn-outline" id="btn-reg-cancel">Batal</button>
+                <button type="submit" class="btn btn-primary">Daftarkan member</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="auto-redirect-note">
+            &ldquo;Setelah berhasil didaftarkan, sistem akan otomatis kembali ke halaman Daftar Member dengan notifikasi sukses.&rdquo;
+          </div>
+
+          <section class="info-notice-card">
+            <h3 class="info-notice-title">Sebelum mendaftarkan member</h3>
+            <p class="info-notice-text">Periksa kembali nama, NIK, nomor telepon, dan alamat. Pastikan foto yang dipilih sudah sesuai.</p>
+          </section>
+        </div>
+
+        <!-- =================================================================
+             VIEW 4: SECONDARY SIDEBAR MODULE PLACEHOLDER (CLEAN DEMO SUPPORT)
+             ================================================================= -->
+        <div id="view-secondary-module" class="hidden animate-view">
+          <section class="section-card" style="padding: 36px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+            <span class="badge badge-tint" id="sec-module-role">MODUL SISTEM GLADIUS GYM</span>
+            <h1 class="page-title" id="sec-module-title">Popularitas Program</h1>
+            <p class="page-subtitle" id="sec-module-desc" style="max-width: 540px;">
+              Modul ini terhubung dengan ekosistem Gladius Management Dashboard. Fokus utama prototipe interaktif UCP 3 berada pada modul Monitoring &amp; Pendaftaran Member (GM03, BM03, dan BM01).
+            </p>
+            <div style="margin-top: 10px;">
+              <button type="button" class="btn btn-primary" id="btn-return-monitoring">Kembali ke Monitoring Member</button>
+            </div>
+          </section>
+        </div>
+
+      </main>
+
+      <!-- Dynamic Bottom Footer -->
+      <footer class="page-footer" id="page-footer">
+        <span id="footer-left-note"></span>
+        <span id="footer-right-note">Gladius Management Dashboard</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 1: PRESET PARAMETER (GM03)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="preset-modal" role="dialog" aria-modal="true" aria-labelledby="preset-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="preset-modal-title" class="modal-title">Preset Parameter</h2>
+          <p class="modal-sub">Pilih atau simpan kombinasi filter cepat untuk monitoring member.</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-preset" aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <div class="modal-section-label">Preset Tersimpan</div>
+          <div class="preset-list" id="preset-list-container"></div>
+        </div>
+
+        <div class="new-preset-box">
+          <label for="input-new-preset" class="modal-section-label" style="display: block;">Simpan Filter Saat Ini Sebagai Preset Baru</label>
+          <div class="new-preset-row">
+            <input id="input-new-preset" type="text" class="input-control" placeholder="Masukkan nama preset baru (contoh: Evaluasi Kuartal)..." />
+            <button type="button" class="btn btn-outline" id="btn-save-new-preset">+ Simpan Preset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" id="btn-cancel-preset">Batal</button>
+        <button type="button" class="btn btn-primary" id="btn-apply-preset">Terapkan Preset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: KONFIRMASI PENDAFTARAN MEMBER BARU (BM01)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="confirm-reg-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-reg-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-head">
+        <div>
+          <h2 id="confirm-reg-title" class="modal-title">Konfirmasi Pendaftaran Member</h2>
+          <p class="modal-sub">Pastikan data identitas member baru Cabang Bandung sudah benar.</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-confirm-reg" aria-label="Tutup konfirmasi">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="confirm-summary-card" id="confirm-summary-body"></div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" id="btn-cancel-confirm-reg">Periksa Kembali</button>
+        <button type="button" class="btn btn-primary" id="btn-submit-confirm-reg">Ya, Daftarkan Member</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
