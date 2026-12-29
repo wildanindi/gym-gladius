@@ -109,11 +109,20 @@
                 <span>Pola Kunjungan Cabang</span>
                 <span class="badge badge-neutral">AC4/5</span>
               </button>
-              <div class="dropdown-section-label" style="margin-top: 4px; border-top: 1px solid var(--border-subtle); padding-top: 8px;">Branch Manager</div>
-              <button type="button" class="topbar-menu-item" data-quick-nav="bm-pola">
-                <span>Cabang (Bandung)</span>
+              <div class="dropdown-section-label" style="margin-top: 4px; border-top: 1px solid var(--border-subtle); padding-top: 8px;">Branch Manager (Pilih Cabang)</div>
+              <button type="button" class="topbar-menu-item" data-bm-branch="bandung">
+                <span>Cabang Bandung</span>
                 <span class="badge badge-neutral">BM03</span>
               </button>
+              <button type="button" class="topbar-menu-item" data-bm-branch="sudirman">
+                <span>Cabang Sudirman</span>
+                <span class="badge badge-neutral">BM03</span>
+              </button>
+              <button type="button" class="topbar-menu-item" data-bm-branch="surabaya">
+                <span>Cabang Surabaya Timur</span>
+                <span class="badge badge-neutral">BM03</span>
+              </button>
+              <div class="dropdown-section-label" style="margin-top: 4px; border-top: 1px solid var(--border-subtle); padding-top: 8px;">Sub-Modul BM</div>
               <button type="button" class="topbar-menu-item" data-quick-nav="bm-daftar">
                 <span>Daftar &amp; Profil Member</span>
                 <span class="badge badge-neutral">AC7</span>
@@ -537,57 +546,64 @@
           </section>
 
           <!-- 3 Branch KPI Cards -->
-          <section class="kpi-grid-3" style="margin-top: 16px;" aria-label="Ringkasan KPI Cabang Bandung">
+          <section class="kpi-grid-3" style="margin-top: 16px;" aria-label="Ringkasan KPI Cabang">
             <article class="kpi-card">
-              <div class="kpi-top">
-                <span class="kpi-label">Total Member Cabang</span>
-              </div>
-              <div class="kpi-value-row">
-                <span class="kpi-value" id="bm-kpi-total">2,450</span>
-                <span class="kpi-unit">Member</span>
-              </div>
-              <p class="kpi-desc">Terdaftar resmi di Cabang Sudirman aktif dan non-aktif</p>
-              <div class="kpi-bm-bars" aria-hidden="true">
-                <div class="kpi-bm-lines">
-                  <div class="kpi-bm-line" style="width: 65%;"><div class="kpi-bm-line-fill" style="width: 100%;"></div></div>
-                  <div class="kpi-bm-line" style="width: 74%;"><div class="kpi-bm-line-fill" style="width: 74%;"></div></div>
+              <div>
+                <div class="kpi-top">
+                  <span class="kpi-label">Total Member Cabang</span>
                 </div>
-                <span class="kpi-bm-chip"></span>
+                <div class="kpi-value-row" style="margin-top: 6px;">
+                  <span class="kpi-value" id="bm-kpi-total">2,450</span>
+                  <span class="kpi-unit">Member</span>
+                </div>
+                <p class="kpi-desc" id="bm-kpi-total-desc" style="margin-top: 8px;">Terdaftar resmi di Cabang Bandung aktif dan non-aktif</p>
+              </div>
+              <div class="kpi-bm-meta">
+                <div class="kpi-bm-meta-lines">
+                  <span class="kpi-bm-line-sub" id="bm-kpi-1-sub">vs minggu lalu (2.400)</span>
+                  <span class="kpi-bm-line-strong" id="bm-kpi-1-strong">+50 member baru</span>
+                </div>
+                <span class="kpi-bm-pill pos" id="bm-kpi-1-badge">+2,1%</span>
               </div>
             </article>
 
             <article class="kpi-card">
-              <div class="kpi-top">
-                <span class="kpi-label">Member Aktif</span>
-              </div>
-              <div class="kpi-value-row">
-                <span class="kpi-value" id="bm-kpi-active">1,820</span>
-                <span class="badge badge-pos" id="bm-kpi-active-pct">74.2%</span>
-              </div>
-              <p class="kpi-desc">Tercatat min. 3 kunjungan/minggu (Senin - Minggu berjalan)</p>
-              <div class="kpi-bm-bars" aria-hidden="true">
-                <div class="kpi-bm-lines">
-                  <div class="kpi-bm-line" style="width: 68%;"><div class="kpi-bm-line-fill pos" style="width: 100%;"></div></div>
-                  <div class="kpi-bm-line" style="width: 74%;"><div class="kpi-bm-line-fill pos" style="width: 74.2%;"></div></div>
+              <div>
+                <div class="kpi-top">
+                  <span class="kpi-label">Member Aktif</span>
                 </div>
-                <span class="kpi-bm-chip"></span>
+                <div class="kpi-value-row" style="margin-top: 6px;">
+                  <span class="kpi-value" id="bm-kpi-active">1,820</span>
+                  <span class="badge badge-pos" id="bm-kpi-active-pct">74.3%</span>
+                </div>
+                <p class="kpi-desc" id="bm-kpi-active-desc" style="margin-top: 8px;">Tercatat min. 3 kunjungan/minggu (Senin - Minggu berjalan)</p>
+              </div>
+              <div class="kpi-bm-meta">
+                <div class="kpi-bm-meta-lines">
+                  <span class="kpi-bm-line-sub" id="bm-kpi-2-sub">Target cabang: 70,0%</span>
+                  <span class="kpi-bm-line-strong" id="bm-kpi-2-strong">vs minggu lalu: 70,9%</span>
+                </div>
+                <span class="kpi-bm-pill pos" id="bm-kpi-2-badge">Tercapai</span>
               </div>
             </article>
 
             <article class="kpi-card">
-              <div class="kpi-top">
-                <span class="kpi-label">Member Tidak Aktif</span>
-              </div>
-              <div class="kpi-value-row">
-                <span class="kpi-value" id="bm-kpi-inactive">630</span>
-                <span class="badge badge-neg" id="bm-kpi-inactive-pct">25.8%</span>
-              </div>
-              <p class="kpi-desc">Kurang dari 3 kunjungan atau 0 sesi dalam 7 hari terakhir</p>
-              <div class="kpi-bm-bars" aria-hidden="true">
-                <div class="kpi-bm-lines">
-                  <div class="kpi-bm-line" style="width: 64%;"><div class="kpi-bm-line-fill neg" style="width: 55%;"></div></div>
-                  <div class="kpi-bm-line" style="width: 72%;"><div class="kpi-bm-line-fill neg" style="width: 25.8%;"></div></div>
+              <div>
+                <div class="kpi-top">
+                  <span class="kpi-label">Member Tidak Aktif</span>
                 </div>
+                <div class="kpi-value-row" style="margin-top: 6px;">
+                  <span class="kpi-value" id="bm-kpi-inactive">630</span>
+                  <span class="badge badge-neg" id="bm-kpi-inactive-pct">25.7%</span>
+                </div>
+                <p class="kpi-desc" id="bm-kpi-inactive-desc" style="margin-top: 8px;">Kurang dari 3 kunjungan atau 0 sesi dalam 7 hari terakhir</p>
+              </div>
+              <div class="kpi-bm-meta">
+                <div class="kpi-bm-meta-lines">
+                  <span class="kpi-bm-line-sub" id="bm-kpi-3-sub">1–2 kunjungan: 410</span>
+                  <span class="kpi-bm-line-strong" id="bm-kpi-3-strong">0 kunjungan: 220</span>
+                </div>
+                <span class="kpi-bm-pill neg" id="bm-kpi-3-badge">Perlu Cek</span>
               </div>
             </article>
           </section>
@@ -616,7 +632,7 @@
               <div class="section-header">
                 <div>
                   <h2 class="section-title" id="bm-trend-title">Tren Mingguan Keaktifan Anggota (W38 - W42)</h2>
-                  <p class="section-subtitle">Visualisasi perbandingan volume member aktif (min. 3x/minggu) dan tidak aktif Cabang Bandung.</p>
+                  <p class="section-subtitle" id="bm-trend-subtitle">Visualisasi perbandingan volume member aktif (min. 3x/minggu) dan tidak aktif Cabang Bandung.</p>
                 </div>
 
                 <div class="chart-legend" id="bm-trend-top-legend">

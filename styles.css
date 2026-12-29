@@ -752,58 +752,73 @@ button {
   line-height: 1.45;
 }
 
+.kpi-grid-3 .kpi-desc {
+  min-height: 35px;
+}
+
 .kpi-footer {
   font-size: 0.8rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
-.kpi-bm-bars {
-  margin-top: 8px;
+.kpi-bm-meta {
+  margin-top: auto;
   padding-top: 10px;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
-.kpi-bm-lines {
+.kpi-bm-meta-lines {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  flex: 1;
+  gap: 2px;
+  min-width: 0;
 }
 
-.kpi-bm-line {
-  height: 6px;
-  border-radius: 3px;
-  background-color: var(--bar-inactive);
-  overflow: hidden;
+.kpi-bm-line-sub {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
-.kpi-bm-line-fill {
-  height: 100%;
-  border-radius: 3px;
-  background-color: var(--primary);
-  transition: width 0.3s ease;
+.kpi-bm-line-strong {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
 }
 
-.kpi-bm-line-fill.pos {
-  background-color: var(--status-pos-text);
-}
-
-.kpi-bm-line-fill.neg {
-  background-color: var(--status-neg-text);
-}
-
-.kpi-bm-chip {
-  width: 44px;
-  height: 14px;
-  border-radius: 3px;
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-color);
+.kpi-bm-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  white-space: nowrap;
   flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-bm-pill.pos {
+  background-color: var(--status-pos-bg);
+  color: var(--status-pos-text);
+  border: 1px solid var(--status-pos-border);
+}
+
+.kpi-bm-pill.neg {
+  background-color: var(--status-neg-bg);
+  color: var(--status-neg-text);
+  border: 1px solid var(--status-neg-border);
 }
 
 /* Badges */

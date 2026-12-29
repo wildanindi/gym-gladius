@@ -498,19 +498,247 @@
     }
   };
 
-  // BM03 Tab 1 Datasets (Cabang Bandung — Minggu, Bulan, Tahun, Kustom)
+  // Unified Single Source of Truth for Branch Manager (BM03) Branches & Time Ranges
+  const BM_BRANCH_PROFILES = {
+    bandung: {
+      id: 'bandung',
+      name: 'Cabang Bandung',
+      topbarLabel: 'Cabang (Bandung)',
+      codePrefix: 'BDG',
+      targetPct: 70.0,
+      ranges: {
+        minggu: {
+          total: 2450,
+          active: 1820,
+          prevTotal: 2400,
+          prevRatio: 70.9,
+          lowVisitRatio: 410 / 630,
+          comparePrefix: 'vs minggu lalu',
+          activeDesc: 'Tercatat min. 3 kunjungan/minggu (Senin - Minggu berjalan)',
+          inactiveDesc: 'Kurang dari 3 kunjungan atau 0 sesi dalam 7 hari terakhir',
+          currentPeriodLabel: 'W42 (14-20 Okt)',
+          history: [
+            { pct: 68.2, period: 'W38 (Sep 4)', count: 2300 },
+            { pct: 69.5, period: 'W39 (Okt 1)', count: 2310 },
+            { pct: 70.1, period: 'W40 (Okt 2)', count: 2350 },
+            { pct: 70.9, period: 'W41 (Okt 3)', count: 2400 }
+          ]
+        },
+        bulan: {
+          total: 2450,
+          active: 1808,
+          prevTotal: 2365,
+          prevRatio: 70.9,
+          lowVisitRatio: 418 / 642,
+          comparePrefix: 'vs bulan lalu',
+          activeDesc: 'Tercatat rata-rata min. 3 kunjungan/minggu pada bulan berjalan',
+          inactiveDesc: 'Kurang dari 3 kunjungan/minggu atau 0 sesi dalam 30 hari terakhir',
+          currentPeriodLabel: 'Okt 2026',
+          history: [
+            { pct: 68.2, period: 'Jun 2026', count: 2210 },
+            { pct: 69.5, period: 'Jul 2026', count: 2260 },
+            { pct: 70.1, period: 'Agus 2026', count: 2310 },
+            { pct: 70.9, period: 'Sep 2026', count: 2365 }
+          ]
+        },
+        tahun: {
+          total: 2450,
+          active: 1791,
+          prevTotal: 2190,
+          prevRatio: 70.9,
+          lowVisitRatio: 428 / 659,
+          comparePrefix: 'vs tahun lalu',
+          activeDesc: 'Tercatat konsisten min. 3 kunjungan/minggu sepanjang tahun berjalan',
+          inactiveDesc: 'Rata-rata kurang dari 3 kunjungan/minggu sepanjang tahun berjalan',
+          currentPeriodLabel: '2026',
+          history: [
+            { pct: 68.2, period: '2022', count: 1890 },
+            { pct: 69.5, period: '2023', count: 1980 },
+            { pct: 70.1, period: '2024', count: 2080 },
+            { pct: 70.9, period: '2025', count: 2190 }
+          ]
+        },
+        kustom: {
+          total: 2450,
+          active: 1813,
+          prevTotal: 2330,
+          prevRatio: 70.9,
+          lowVisitRatio: 414 / 637,
+          comparePrefix: 'Periode berjalan',
+          activeDesc: 'Tercatat min. 3 kunjungan/minggu pada rentang tanggal terpilih',
+          inactiveDesc: 'Kurang dari 3 kunjungan/minggu atau 0 sesi pada rentang terpilih',
+          currentPeriodLabel: '15 Okt',
+          history: [
+            { pct: 68.2, period: '01 Sep', count: 2330 },
+            { pct: 69.5, period: '8 Sep', count: 2355 },
+            { pct: 70.1, period: '15 Sep', count: 2380 },
+            { pct: 70.9, period: '22 Sep', count: 2410 }
+          ]
+        }
+      }
+    },
+    sudirman: {
+      id: 'sudirman',
+      name: 'Cabang Sudirman',
+      topbarLabel: 'Cabang (Sudirman)',
+      codePrefix: 'SDR',
+      targetPct: 70.0,
+      ranges: {
+        minggu: {
+          total: 2500,
+          active: 1855,
+          prevTotal: 2440,
+          prevRatio: 72.8,
+          lowVisitRatio: 420 / 645,
+          comparePrefix: 'vs minggu lalu',
+          activeDesc: 'Tercatat min. 3 kunjungan/minggu (Senin - Minggu berjalan)',
+          inactiveDesc: 'Kurang dari 3 kunjungan atau 0 sesi dalam 7 hari terakhir',
+          currentPeriodLabel: 'W42 (14-20 Okt)',
+          history: [
+            { pct: 70.4, period: 'W38 (Sep 4)', count: 2330 },
+            { pct: 71.2, period: 'W39 (Okt 1)', count: 2365 },
+            { pct: 72.0, period: 'W40 (Okt 2)', count: 2400 },
+            { pct: 72.8, period: 'W41 (Okt 3)', count: 2440 }
+          ]
+        },
+        bulan: {
+          total: 2500,
+          active: 1845,
+          prevTotal: 2405,
+          prevRatio: 72.5,
+          lowVisitRatio: 426 / 655,
+          comparePrefix: 'vs bulan lalu',
+          activeDesc: 'Tercatat rata-rata min. 3 kunjungan/minggu pada bulan berjalan',
+          inactiveDesc: 'Kurang dari 3 kunjungan/minggu atau 0 sesi dalam 30 hari terakhir',
+          currentPeriodLabel: 'Okt 2026',
+          history: [
+            { pct: 69.8, period: 'Jun 2026', count: 2240 },
+            { pct: 70.6, period: 'Jul 2026', count: 2295 },
+            { pct: 71.5, period: 'Agus 2026', count: 2350 },
+            { pct: 72.5, period: 'Sep 2026', count: 2405 }
+          ]
+        },
+        tahun: {
+          total: 2500,
+          active: 1835,
+          prevTotal: 2220,
+          prevRatio: 71.8,
+          lowVisitRatio: 432 / 665,
+          comparePrefix: 'vs tahun lalu',
+          activeDesc: 'Tercatat konsisten min. 3 kunjungan/minggu sepanjang tahun berjalan',
+          inactiveDesc: 'Rata-rata kurang dari 3 kunjungan/minggu sepanjang tahun berjalan',
+          currentPeriodLabel: '2026',
+          history: [
+            { pct: 68.9, period: '2022', count: 1920 },
+            { pct: 69.7, period: '2023', count: 2010 },
+            { pct: 70.8, period: '2024', count: 2115 },
+            { pct: 71.8, period: '2025', count: 2220 }
+          ]
+        },
+        kustom: {
+          total: 2500,
+          active: 1850,
+          prevTotal: 2380,
+          prevRatio: 72.4,
+          lowVisitRatio: 422 / 650,
+          comparePrefix: 'Periode berjalan',
+          activeDesc: 'Tercatat min. 3 kunjungan/minggu pada rentang tanggal terpilih',
+          inactiveDesc: 'Kurang dari 3 kunjungan/minggu atau 0 sesi pada rentang terpilih',
+          currentPeriodLabel: '15 Okt',
+          history: [
+            { pct: 70.2, period: '01 Sep', count: 2380 },
+            { pct: 71.0, period: '8 Sep', count: 2410 },
+            { pct: 71.8, period: '15 Sep', count: 2440 },
+            { pct: 72.4, period: '22 Sep', count: 2470 }
+          ]
+        }
+      }
+    },
+    surabaya: {
+      id: 'surabaya',
+      name: 'Cabang Surabaya Timur',
+      topbarLabel: 'Cabang (Surabaya Timur)',
+      codePrefix: 'SBY',
+      targetPct: 70.0,
+      ranges: {
+        minggu: {
+          total: 2000,
+          active: 1370,
+          prevTotal: 1970,
+          prevRatio: 67.8,
+          lowVisitRatio: 390 / 630,
+          comparePrefix: 'vs minggu lalu',
+          activeDesc: 'Tercatat min. 3 kunjungan/minggu (Senin - Minggu berjalan)',
+          inactiveDesc: 'Kurang dari 3 kunjungan atau 0 sesi dalam 7 hari terakhir',
+          currentPeriodLabel: 'W42 (14-20 Okt)',
+          history: [
+            { pct: 65.8, period: 'W38 (Sep 4)', count: 1890 },
+            { pct: 66.4, period: 'W39 (Okt 1)', count: 1915 },
+            { pct: 67.1, period: 'W40 (Okt 2)', count: 1940 },
+            { pct: 67.8, period: 'W41 (Okt 3)', count: 1970 }
+          ]
+        },
+        bulan: {
+          total: 2000,
+          active: 1364,
+          prevTotal: 1940,
+          prevRatio: 67.5,
+          lowVisitRatio: 394 / 636,
+          comparePrefix: 'vs bulan lalu',
+          activeDesc: 'Tercatat rata-rata min. 3 kunjungan/minggu pada bulan berjalan',
+          inactiveDesc: 'Kurang dari 3 kunjungan/minggu atau 0 sesi dalam 30 hari terakhir',
+          currentPeriodLabel: 'Okt 2026',
+          history: [
+            { pct: 65.2, period: 'Jun 2026', count: 1830 },
+            { pct: 66.0, period: 'Jul 2026', count: 1865 },
+            { pct: 66.8, period: 'Agus 2026', count: 1900 },
+            { pct: 67.5, period: 'Sep 2026', count: 1940 }
+          ]
+        },
+        tahun: {
+          total: 2000,
+          active: 1358,
+          prevTotal: 1810,
+          prevRatio: 67.0,
+          lowVisitRatio: 398 / 642,
+          comparePrefix: 'vs tahun lalu',
+          activeDesc: 'Tercatat konsisten min. 3 kunjungan/minggu sepanjang tahun berjalan',
+          inactiveDesc: 'Rata-rata kurang dari 3 kunjungan/minggu sepanjang tahun berjalan',
+          currentPeriodLabel: '2026',
+          history: [
+            { pct: 64.1, period: '2022', count: 1560 },
+            { pct: 65.0, period: '2023', count: 1640 },
+            { pct: 66.1, period: '2024', count: 1725 },
+            { pct: 67.0, period: '2025', count: 1810 }
+          ]
+        },
+        kustom: {
+          total: 2000,
+          active: 1368,
+          prevTotal: 1925,
+          prevRatio: 67.6,
+          lowVisitRatio: 392 / 632,
+          comparePrefix: 'Periode berjalan',
+          activeDesc: 'Tercatat min. 3 kunjungan/minggu pada rentang tanggal terpilih',
+          inactiveDesc: 'Kurang dari 3 kunjungan/minggu atau 0 sesi pada rentang terpilih',
+          currentPeriodLabel: '15 Okt',
+          history: [
+            { pct: 65.6, period: '01 Sep', count: 1925 },
+            { pct: 66.3, period: '8 Sep', count: 1945 },
+            { pct: 67.0, period: '15 Sep', count: 1965 },
+            { pct: 67.6, period: '22 Sep', count: 1985 }
+          ]
+        }
+      }
+    }
+  };
+
+  // BM03 Tab 1 Dual-Period Datasets (Minggu, Bulan, Tahun, Kustom)
   const BM_KEAKTIFAN_DATA = {
     minggu: {
       title: 'Tren Mingguan Keaktifan Anggota (W38 - W42)',
       duration: '7 Hari',
       identicalTag: false,
-      trend: [
-        { pct: 68.2, period: 'W38 (Sep 4)', members: '2.300 member' },
-        { pct: 69.5, period: 'W39 (Okt 1)', members: '2.310 member' },
-        { pct: 70.1, period: 'W40 (Okt 2)', members: '2.350 member' },
-        { pct: 70.9, period: 'W41 (Okt 3)', members: '2.400 member' },
-        { pct: 71.6, period: 'W42 (14-20 Okt)', members: '2.450 member', current: true }
-      ],
       chartTitle: 'Grafik Kunjungan Harian',
       badgeBPrimary: false,
       optionsA: [
@@ -519,7 +747,7 @@
       ],
       optionsB: [
         { label: '08 - 14 Okt 2026', checkin: 31120, pct: 70.9, avgBase: '300/hari', growthAvg: '+5.5%', bars: [48, 55, 62, 68, 80, 100, 70], peakIdx: 5 },
-        { label: '15 - 21 Okt 2026', checkin: 2290, pct: 71.6, avgBase: '327/hari', growthAvg: '+9.3%', bars: [51, 57, 65, 70, 83, 100, 73], peakIdx: 5 }
+        { label: '15 - 21 Okt 2026', checkin: 2290, pct: 74.3, avgBase: '327/hari', growthAvg: '+9.3%', bars: [51, 57, 65, 70, 83, 100, 73], peakIdx: 5 }
       ],
       ticks: ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7']
     },
@@ -527,13 +755,6 @@
       title: 'Tren Bulanan Keaktifan Anggota (Jun - Okt 2026)',
       duration: '1 Bulan',
       identicalTag: false,
-      trend: [
-        { pct: 68.2, period: 'Jun 2026', members: '2.300 member' },
-        { pct: 69.5, period: 'Jul 2026', members: '2.310 member' },
-        { pct: 70.1, period: 'Agus 2026', members: '2.350 member' },
-        { pct: 70.9, period: 'Sep 2026', members: '2.400 member' },
-        { pct: 71.6, period: 'Okt 2026', members: '2.450 member', current: true }
-      ],
       chartTitle: 'Grafik Kunjungan Mingguan',
       badgeBPrimary: true,
       optionsA: [
@@ -550,13 +771,6 @@
       title: 'Tren Tahunan Keaktifan Anggota (2022 - 2026)',
       duration: '1 Tahun',
       identicalTag: true,
-      trend: [
-        { pct: 68.2, period: '2022', members: '2.300 member' },
-        { pct: 69.5, period: '2023', members: '2.310 member' },
-        { pct: 70.1, period: '2024', members: '2.350 member' },
-        { pct: 70.9, period: '2025', members: '2.400 member' },
-        { pct: 71.6, period: '2026', members: '2.450 member', current: true }
-      ],
       chartTitle: 'Grafik Kunjungan Bulanan',
       badgeBPrimary: true,
       optionsA: [
@@ -573,13 +787,6 @@
       title: 'Tren Keaktifan Anggota (01 Sep - 15 Okt 2026)',
       duration: '14 Hari',
       identicalTag: true,
-      trend: [
-        { pct: 68.2, period: '01 Sep', members: '2.300 member' },
-        { pct: 69.5, period: '8 Sep', members: '2.310 member' },
-        { pct: 70.1, period: '15 Sep', members: '2.350 member' },
-        { pct: 70.9, period: '22 Sep', members: '2.400 member' },
-        { pct: 71.6, period: '15 Okt', members: '2.450 member', current: true }
-      ],
       chartTitle: 'Distribusi Kunjungan Harian',
       badgeBPrimary: true,
       optionsA: [
@@ -588,7 +795,7 @@
       ],
       optionsB: [
         { label: '01 - 14 Okt 2026', checkin: 31120, pct: 70.9, avgBase: '4,445/hari', growthAvg: '+5.5%', bars: [48, 54, 60, 66, 75, 70, 68, 50, 54, 44, 60, 82, 70, 68], peakIdx: 11 },
-        { label: '15 - 28 Okt 2026', checkin: 2740, pct: 71.6, avgBase: '4,530/hari', growthAvg: '+7.5%', bars: [50, 56, 62, 68, 77, 73, 70, 53, 57, 48, 63, 86, 74, 71], peakIdx: 11 }
+        { label: '15 - 28 Okt 2026', checkin: 2740, pct: 74.0, avgBase: '4,530/hari', growthAvg: '+7.5%', bars: [50, 56, 62, 68, 77, 73, 70, 53, 57, 48, 63, 86, 74, 71], peakIdx: 11 }
       ],
       ticks: ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9', 'H10', 'H11', 'H12', 'H13', 'H14']
     }
@@ -809,17 +1016,21 @@
     selectedPresetId: 'preset-1',
 
     // BM03 & BM01 State
+    bmBranchId: 'bandung', // 'bandung' | 'sudirman' | 'surabaya'
     bmView: 'monitoring', // 'monitoring' | 'pendaftaran'
     bmTab: 'pola', // 'pola' | 'daftar'
     bmRange: 'minggu', // 'minggu' | 'bulan' | 'tahun' | 'kustom'
     bmPeriodIdxA: 0,
     bmPeriodIdxB: 0,
     bmCustomOverride: null,
+    bmCustomDates: null,
 
-    // BM KPI Totals (Increment when new member is registered)
-    bmTotalMembers: 2450,
-    bmActiveMembers: 1820,
-    bmInactiveMembers: 630,
+    // BM Newly Registered Member Counters per Branch
+    bmAddedByBranch: {
+      bandung: 0,
+      sudirman: 0,
+      surabaya: 0
+    },
 
     // BM03 AC7 Member Directory
     members: INITIAL_MEMBERS.slice(),
@@ -848,6 +1059,129 @@
 
   function formatNumberDots(n) {
     return Number(n).toLocaleString('id-ID');
+  }
+
+  function formatDecimalComma(num, digits) {
+    return Number(num)
+      .toFixed(typeof digits === 'number' ? digits : 1)
+      .replace('.', ',');
+  }
+
+  function getActiveBMBranchProfile() {
+    return BM_BRANCH_PROFILES[state.bmBranchId] || BM_BRANCH_PROFILES.bandung;
+  }
+
+  function getTotalAddedBMMembers() {
+    return Object.values(state.bmAddedByBranch).reduce((acc, n) => acc + n, 0);
+  }
+
+  function getBMComputedSnapshot() {
+    const profile = getActiveBMBranchProfile();
+    const rangeKey = state.bmRange;
+    const base = profile.ranges[rangeKey] || profile.ranges.minggu;
+    const added = state.bmAddedByBranch[profile.id] || 0;
+
+    let prevTotal = base.prevTotal;
+    const prevRatio = base.prevRatio;
+    let currentPeriodLabel = base.currentPeriodLabel;
+    let history = base.history;
+
+    if (rangeKey === 'kustom' && state.bmCustomDates) {
+      const days = daysBetweenInclusive(state.bmCustomDates.start, state.bmCustomDates.end);
+      const estDelta = Math.max(
+        10,
+        Math.round((base.total - base.prevTotal) * Math.min(2.4, days / 45))
+      );
+      prevTotal = Math.max(100, base.total - estDelta);
+      const startDt = parseISODate(state.bmCustomDates.start);
+      const endDt = parseISODate(state.bmCustomDates.end);
+      const step = Math.max(1, Math.floor((days - 1) / 4));
+
+      history = base.history.map((h, idx) => {
+        const dt = new Date(startDt);
+        dt.setDate(startDt.getDate() + idx * step);
+        return {
+          pct: h.pct,
+          period: `${dt.getDate()} ${MONTHS_SHORT_ID[dt.getMonth()]}`,
+          count: Math.round(prevTotal + ((base.total - prevTotal) * idx) / 4)
+        };
+      });
+      currentPeriodLabel = `${String(endDt.getDate()).padStart(2, '0')} ${MONTHS_SHORT_ID[endDt.getMonth()]}`;
+    }
+
+    const total = base.total + added;
+    const active = base.active + added;
+    const inactive = Math.max(0, total - active);
+
+    const activePctNum = Number(((active / total) * 100).toFixed(1));
+    const inactivePctNum = Number((100 - activePctNum).toFixed(1));
+
+    // Card 1: Total Member Cabang
+    const memberDelta = total - prevTotal;
+    const growthPctNum = prevTotal > 0 ? (memberDelta / prevTotal) * 100 : 0;
+    const isGrowthPos = memberDelta >= 0;
+
+    const card1Sub =
+      rangeKey === 'kustom'
+        ? `Periode berjalan (${formatNumberDots(prevTotal)})`
+        : `${base.comparePrefix} (${formatNumberDots(prevTotal)})`;
+    const card1Strong = `${isGrowthPos ? '+' : ''}${formatNumberDots(memberDelta)} member baru`;
+    const card1Badge = `${isGrowthPos ? '+' : ''}${formatDecimalComma(growthPctNum, 1)}%`;
+
+    // Card 2: Member Aktif
+    const isTargetMet = activePctNum >= profile.targetPct;
+    const card2Sub = `Target cabang: ${formatDecimalComma(profile.targetPct, 1)}%`;
+    const card2Strong =
+      rangeKey === 'kustom'
+        ? `Periode berjalan: ${formatDecimalComma(prevRatio, 1)}%`
+        : `${base.comparePrefix}: ${formatDecimalComma(prevRatio, 1)}%`;
+    const card2Badge = isTargetMet ? 'Tercapai' : 'Belum Tercapai';
+
+    // Card 3: Member Tidak Aktif
+    const lowVisit = Math.round(inactive * base.lowVisitRatio);
+    const zeroVisit = Math.max(0, inactive - lowVisit);
+    const card3Sub = `1–2 kunjungan: ${formatNumberDots(lowVisit)}`;
+    const card3Strong = `0 kunjungan: ${formatNumberDots(zeroVisit)}`;
+    const card3Badge = 'Perlu Cek';
+
+    // 5-bar Trend derived directly from the exact same numbers
+    const trend = history
+      .map((h) => ({
+        pct: h.pct,
+        period: h.period,
+        members: `${formatNumberDots(h.count)} member`
+      }))
+      .concat([
+        {
+          pct: activePctNum,
+          period: currentPeriodLabel,
+          members: `${formatNumberDots(total)} member`,
+          current: true
+        }
+      ]);
+
+    return {
+      profile,
+      total,
+      active,
+      inactive,
+      activePctNum,
+      inactivePctNum,
+      activeDesc: base.activeDesc,
+      inactiveDesc: base.inactiveDesc,
+      card1Sub,
+      card1Strong,
+      card1Badge,
+      isGrowthPos,
+      card2Sub,
+      card2Strong,
+      card2Badge,
+      isTargetMet,
+      card3Sub,
+      card3Strong,
+      card3Badge,
+      trend
+    };
   }
 
   function parseISODate(iso) {
@@ -930,7 +1264,10 @@
     $('user-swap-badge').textContent = isGM ? '⇄ BM' : '⇄ GM';
 
     // Topbar Cabang Display
-    $('topbar-branch-label').textContent = isGM ? 'Cabang Pusat (Jakarta HQ)' : 'Cabang (Bandung)';
+    const bmProfile = getActiveBMBranchProfile();
+    $('topbar-branch-label').textContent = isGM
+      ? 'Cabang Pusat (Jakarta HQ)'
+      : bmProfile.topbarLabel;
 
     // Highlight active quick-nav item in Topbar Dropdown
     document.querySelectorAll('[data-quick-nav]').forEach((btn) => {
@@ -944,10 +1281,20 @@
       } else if (!isGM && state.activeMenu === 'monitoring') {
         active =
           (target === 'bm-pendaftaran' && state.bmView === 'pendaftaran') ||
-          (target === 'bm-pola' && state.bmView === 'monitoring' && state.bmTab === 'pola') ||
           (target === 'bm-daftar' && state.bmView === 'monitoring' && state.bmTab === 'daftar');
       }
       btn.classList.toggle('active', active);
+    });
+
+    document.querySelectorAll('[data-bm-branch]').forEach((btn) => {
+      const bId = btn.getAttribute('data-bm-branch');
+      const isAct =
+        !isGM &&
+        state.activeMenu === 'monitoring' &&
+        state.bmView === 'monitoring' &&
+        state.bmTab === 'pola' &&
+        state.bmBranchId === bId;
+      btn.classList.toggle('active', isAct);
     });
 
     // Sidebar Nav Links
@@ -1026,7 +1373,9 @@
 
   function renderSecondaryModule() {
     const item = SIDEBAR_MENUS[state.role].find((m) => m.id === state.activeMenu);
-    $('sec-module-role').textContent = state.role === 'GM' ? 'GENERAL MANAGER · MODUL SISTEM' : 'BRANCH MANAGER · CABANG BANDUNG';
+    const bmName = getActiveBMBranchProfile().name.toUpperCase();
+    $('sec-module-role').textContent =
+      state.role === 'GM' ? 'GENERAL MANAGER · MODUL SISTEM' : `BRANCH MANAGER · ${bmName}`;
     $('sec-module-title').textContent = item ? item.label : 'Modul Sistem';
   }
 
@@ -1035,7 +1384,7 @@
      ------------------------------------------------------------------------ */
   function renderGMView() {
     // Global KPI (reflects dynamic additions if user added new members in BM!)
-    const extraMembers = state.bmTotalMembers - 2450;
+    const extraMembers = getTotalAddedBMMembers();
     const globalTotal = 12450 + extraMembers;
     const globalActive = 8920 + extraMembers;
     const globalInactive = globalTotal - globalActive;
@@ -1073,10 +1422,13 @@
     const days = daysBetweenInclusive(startIso, endIso);
     const startDt = parseISODate(startIso);
     const step = Math.max(1, Math.floor((days - 1) / 4));
+    const bmSnap = isBM ? getBMComputedSnapshot() : null;
     const baseCounts = isBM
-      ? ['2.300 member', '2.310 member', '2.350 member', '2.400 member', `${formatNumberDots(state.bmTotalMembers)} member`]
+      ? bmSnap.trend.map((t) => t.members)
       : ['11,880 member', '12,010 member', '12,210 member', '12,340 member', '12,450 member'];
-    const pcts = [68.2, 69.5, 70.1, 70.9, 71.6];
+    const pcts = isBM
+      ? bmSnap.trend.map((t) => t.pct)
+      : [68.2, 69.5, 70.1, 70.9, 71.6];
 
     const trend = pcts.map((pct, idx) => {
       const dt = new Date(startDt);
@@ -1723,22 +2075,49 @@
   /* ------------------------------------------------------------------------
      7. RENDER: BRANCH MANAGER (BM03, AC7 & BM01)
      ------------------------------------------------------------------------ */
+  function renderBMKpiCards(snap) {
+    // Card 1: Total Member Cabang
+    $('bm-kpi-total').textContent = formatNumberCommas(snap.total);
+    $('bm-kpi-total-desc').textContent = `Terdaftar resmi di ${snap.profile.name} aktif dan non-aktif`;
+    $('bm-kpi-1-sub').textContent = snap.card1Sub;
+    $('bm-kpi-1-strong').textContent = snap.card1Strong;
+    const badge1 = $('bm-kpi-1-badge');
+    badge1.textContent = snap.card1Badge;
+    badge1.className = `kpi-bm-pill ${snap.isGrowthPos ? 'pos' : 'neg'}`;
+
+    // Card 2: Member Aktif
+    $('bm-kpi-active').textContent = formatNumberCommas(snap.active);
+    $('bm-kpi-active-pct').textContent = `${snap.activePctNum.toFixed(1)}%`;
+    $('bm-kpi-active-desc').textContent = snap.activeDesc;
+    $('bm-kpi-2-sub').textContent = snap.card2Sub;
+    $('bm-kpi-2-strong').textContent = snap.card2Strong;
+    const badge2 = $('bm-kpi-2-badge');
+    badge2.textContent = snap.card2Badge;
+    badge2.className = `kpi-bm-pill ${snap.isTargetMet ? 'pos' : 'neg'}`;
+
+    // Card 3: Member Tidak Aktif
+    $('bm-kpi-inactive').textContent = formatNumberCommas(snap.inactive);
+    $('bm-kpi-inactive-pct').textContent = `${snap.inactivePctNum.toFixed(1)}%`;
+    $('bm-kpi-inactive-desc').textContent = snap.inactiveDesc;
+    $('bm-kpi-3-sub').textContent = snap.card3Sub;
+    $('bm-kpi-3-strong').textContent = snap.card3Strong;
+    const badge3 = $('bm-kpi-3-badge');
+    badge3.textContent = snap.card3Badge;
+    badge3.className = 'kpi-bm-pill neg';
+  }
+
   function renderBMView() {
     const isDaftar = state.bmTab === 'daftar';
+    const snap = getBMComputedSnapshot();
 
-    // Header tags & buttons based on active BM sub-tab
-    $('bm-loc-tag').textContent = isDaftar ? 'Cabang Bandung' : 'LOC: Cabang Bandung';
+    // Header tags & buttons based on active BM branch & sub-tab
+    $('bm-loc-tag').textContent = isDaftar ? snap.profile.name : `LOC: ${snap.profile.name}`;
+    $('bm-page-subtitle').textContent = `Data member dan riwayat kunjungan ${snap.profile.name}.`;
     $('bm-page-subtitle').classList.toggle('hidden', !isDaftar);
     $('btn-bm-add-member').classList.toggle('hidden', !isDaftar);
 
-    // 3 Branch KPI Values
-    const activePct = ((state.bmActiveMembers / state.bmTotalMembers) * 100).toFixed(1);
-    const inactivePct = (100 - Number(activePct)).toFixed(1);
-    $('bm-kpi-total').textContent = formatNumberCommas(state.bmTotalMembers);
-    $('bm-kpi-active').textContent = formatNumberCommas(state.bmActiveMembers);
-    $('bm-kpi-active-pct').textContent = `${activePct}%`;
-    $('bm-kpi-inactive').textContent = formatNumberCommas(state.bmInactiveMembers);
-    $('bm-kpi-inactive-pct').textContent = `${inactivePct}%`;
+    // Update all 3 Branch KPI Cards from unified snapshot
+    renderBMKpiCards(snap);
 
     // BM Tabs Active State
     document.querySelectorAll('[data-bm-tab]').forEach((btn) => {
@@ -1750,25 +2129,24 @@
     $('bm-panel-daftar').classList.toggle('hidden', !isDaftar);
 
     if (!isDaftar) {
-      renderBMPola();
+      renderBMPola(snap);
     } else {
-      renderBMDaftarMember();
+      renderBMDaftarMember(snap);
     }
   }
 
-  function renderBMPola() {
+  function renderBMPola(existingSnap) {
+    const snap = existingSnap || getBMComputedSnapshot();
+    $('bm-trend-subtitle').textContent = `Visualisasi perbandingan volume member aktif (min. 3x/minggu) dan tidak aktif ${snap.profile.name}.`;
+
     const baseData =
       state.bmRange === 'kustom' && state.bmCustomOverride
         ? state.bmCustomOverride
         : BM_KEAKTIFAN_DATA[state.bmRange];
 
-    // Update current member count in last trend column dynamically
+    // Use unified trend array so W42 / current running bar always matches Card 2 ratio!
     const dataset = Object.assign({}, baseData, {
-      trend: baseData.trend.map((t, idx) =>
-        idx === 4
-          ? Object.assign({}, t, { members: `${formatNumberDots(state.bmTotalMembers)} member` })
-          : t
-      )
+      trend: snap.trend
     });
 
     renderTrendAndDualPeriod(
@@ -1798,7 +2176,8 @@
     });
   }
 
-  function renderBMDaftarMember() {
+  function renderBMDaftarMember(existingSnap) {
+    const snap = existingSnap || getBMComputedSnapshot();
     // Filter pills active state
     document.querySelectorAll('[data-member-filter]').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-member-filter') === state.memberFilter);
@@ -1852,7 +2231,7 @@
     // Pagination Display
     const dispTotal =
       state.memberFilter === 'all' && !state.memberSearch.trim()
-        ? formatNumberDots(state.bmTotalMembers)
+        ? formatNumberDots(snap.total)
         : formatNumberDots(filtered.length);
     const rangeStart = filtered.length === 0 ? 0 : startIdx + 1;
     const rangeEnd = startIdx + pageItems.length;
@@ -2069,7 +2448,7 @@
       showToast(
         newRole === 'GM'
           ? 'Beralih ke tampilan General Manager (GM · Pusat)'
-          : 'Beralih ke tampilan Branch Manager (BM · Cabang Bandung)'
+          : `Beralih ke tampilan Branch Manager (BM · ${getActiveBMBranchProfile().name})`
       );
     }
 
@@ -2084,6 +2463,21 @@
       e.stopPropagation();
       $('topbar-branch-menu').classList.toggle('hidden');
       $('notif-popover').classList.add('hidden');
+    });
+
+    document.querySelectorAll('[data-bm-branch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bId = btn.getAttribute('data-bm-branch');
+        closeAllPopovers();
+        state.role = 'BM';
+        state.activeMenu = 'monitoring';
+        state.bmBranchId = bId;
+        if (state.bmView === 'pendaftaran') {
+          state.bmView = 'monitoring';
+        }
+        renderShell();
+        showToast(`Menampilkan Monitoring Member ${getActiveBMBranchProfile().name}.`);
+      });
     });
 
     document.querySelectorAll('[data-quick-nav]').forEach((btn) => {
@@ -2442,7 +2836,7 @@
         state.bmRange = btn.getAttribute('data-bm-range');
         state.bmPeriodIdxA = 0;
         state.bmPeriodIdxB = 0;
-        renderBMPola();
+        renderBMView();
       });
     });
 
@@ -2453,11 +2847,12 @@
         showToast('Pastikan Tanggal Mulai lebih awal atau sama dengan Tanggal Akhir.', 'error');
         return;
       }
+      state.bmCustomDates = { start: s, end: e };
       state.bmCustomOverride = buildCustomOverrideData(s, e, true);
       state.bmPeriodIdxA = 0;
       state.bmPeriodIdxB = 0;
-      renderBMPola();
-      showToast(`Filter kustom Cabang Bandung berhasil diterapkan.`, 'success');
+      renderBMView();
+      showToast(`Filter kustom ${getActiveBMBranchProfile().name} berhasil diterapkan.`, 'success');
     });
 
     // BM03 AC7 Member Search & Filters
@@ -2574,9 +2969,12 @@
         return;
       }
 
-      const generatedId = `MBR-BDG-0${state.nextMemberSeq}`;
+      const activeBranch = getActiveBMBranchProfile();
+      const generatedId = `MBR-${activeBranch.codePrefix}-0${state.nextMemberSeq}`;
       state.pendingRegistration = {
         id: generatedId,
+        branchId: activeBranch.id,
+        branchName: activeBranch.name,
         name: nama,
         nikRaw: nik,
         nikMasked: `${nik.slice(0, 4)}xxxxxxxxxxxx`,
@@ -2592,7 +2990,7 @@
         </div>
         <div class="confirm-row">
           <span class="confirm-row-label">Cabang Terdaftar</span>
-          <span class="confirm-row-val">Cabang Bandung</span>
+          <span class="confirm-row-val">${escapeHtml(activeBranch.name)}</span>
         </div>
         <div class="confirm-row">
           <span class="confirm-row-label">Nama Lengkap</span>
@@ -2630,7 +3028,7 @@
         name: draft.name,
         nikMasked: draft.nikMasked,
         phone: draft.phone,
-        branch: 'Cabang Bandung',
+        branch: draft.branchName,
         address: draft.address,
         status: 'Aktif',
         freq: 3,
@@ -2643,8 +3041,7 @@
 
       state.members.unshift(newMember);
       state.nextMemberSeq += 1;
-      state.bmTotalMembers += 1;
-      state.bmActiveMembers += 1;
+      state.bmAddedByBranch[draft.branchId] = (state.bmAddedByBranch[draft.branchId] || 0) + 1;
 
       // Reset registration form
       $('form-pendaftaran-member').reset();
@@ -2667,7 +3064,7 @@
       state.memberPage = 1;
       state.selectedMemberId = newMember.id;
 
-      $('bm-success-text').textContent = `✓ Member baru "${newMember.name}" (${newMember.id}) berhasil didaftarkan ke Daftar Member Cabang Bandung.`;
+      $('bm-success-text').textContent = `✓ Member baru "${newMember.name}" (${newMember.id}) berhasil didaftarkan ke Daftar Member ${draft.branchName}.`;
       $('bm-success-banner').classList.remove('hidden');
 
       renderShell();
