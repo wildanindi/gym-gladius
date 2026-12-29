@@ -859,7 +859,7 @@
     },
     {
       id: 'MBR-BDG-0143',
-      name: 'Dean Dwi',
+      name: 'Bagas Dwi',
       nikMasked: '1923xxxxxxxxxxxx',
       phone: '0813-xxxx-xxxx',
       branch: 'Cabang Bandung',
@@ -876,7 +876,7 @@
     },
     {
       id: 'MBR-BDG-0144',
-      name: 'Harlan Fadhilah',
+      name: 'Azim Khuluq',
       nikMasked: '1358xxxxxxxxxxxx',
       phone: '0857-xxxx-xxxx',
       branch: 'Cabang Bandung',
