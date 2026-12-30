@@ -2971,6 +2971,1237 @@ textarea.input-control {
 }
 
 /* ==========================================================================
+   GM01 (Manajemen Cabang) & GM02 (Manajemen SDM & Penugasan BM)
+   ========================================================================== */
+.gm-quick-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gm-quick-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.gm-quick-tab:hover {
+  color: var(--text-primary);
+  border-color: #C2C2D2;
+  background-color: #F2F2F7;
+}
+
+.gm-quick-tab.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(252, 76, 2, 0.24);
+}
+
+/* GM01 Search & Status Filter Bar */
+.gm01-toolbar {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gm01-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gm01-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gm01-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gm01-cell-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.gm01-cell-sub {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.gm01-status-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.gm01-op-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.gm01-alloc-label {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.gm01-alloc-label.assigned {
+  color: var(--status-pos-text);
+}
+
+.gm01-alloc-label.unassigned {
+  color: var(--status-neg-text);
+}
+
+.gm01-table-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.gm01-foot-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* GM01 & GM02 Modals */
+.unit-baru-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--primary);
+  background-color: var(--primary-tint);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.conflict-409-alert {
+  margin-top: 7px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-neg-bg);
+  border: 1px solid var(--status-neg-border);
+  color: var(--status-neg-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.modal-foot-between {
+  padding: 16px 26px;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.input-readonly {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: default;
+}
+
+/* Green Success Confirmation Modal (GM01 & GM02) */
+.success-modal-dialog {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--border-color);
+  padding: 34px 28px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.success-check-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--status-pos-text);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.24);
+}
+
+.success-modal-heading {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.btn-success-block {
+  width: 100%;
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-pos-text);
+  border: 1px solid var(--status-pos-text);
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-success-block:hover {
+  background-color: #166534;
+  border-color: #166534;
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+}
+
+/* GM02 Roster Branch Manager 2-Column Grid */
+.bm-roster-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.bm-roster-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bm-roster-card:hover {
+  border-color: #C4C4D4;
+  box-shadow: var(--shadow-card);
+}
+
+.bm-roster-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bm-roster-ident {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bm-initials-box {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bm-initials-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bm-code-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-bertugas {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary);
+  background-color: var(--bg-surface);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-standby {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-sm);
+  background-color: var(--status-pos-bg);
+  border: 1px solid var(--status-pos-border);
+  color: var(--status-pos-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bm-roster-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.bm-roster-place {
+  margin-top: 3px;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.bm-roster-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* BM Profile & Registration Mini Dropzone inside GM02 Modals */
+.bm-modal-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bm-modal-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  background-color: var(--primary-tint);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bm-modal-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bm-photo-upload-inline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--border-color);
+  background-color: var(--bg-canvas);
+}
+
+/* ==========================================================================
+   GM05 (Laporan Kerusakan Alat) & GM06 (Ide & Masukan Cabang)
+   ========================================================================== */
+.page-kicker {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.badge-warn {
+  background-color: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
+.gm05-filter-strip {
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+}
+
+.gm05-filter-strip strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.gm05-master-detail {
+  display: grid;
+  grid-template-columns: 375px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.gm05-left-col,
+.gm05-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gm05-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gm05-list-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.gm05-list-count {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Clickable Ticket & Idea Cards (Left Master List) */
+.ticket-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ticket-card {
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.ticket-card:hover {
+  border-color: #BDBDCF;
+  background-color: var(--bg-surface-subtle);
+}
+
+.ticket-card.selected {
+  border: 1.5px solid var(--text-primary);
+  box-shadow: 0 4px 14px rgba(36, 36, 40, 0.08);
+}
+
+.ticket-card-top,
+.ticket-card-meta,
+.ticket-card-foot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-id {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-card-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.ticket-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.ticket-title.uppercase {
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.ticket-excerpt {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.ticket-bm {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.gm05-shown-note {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  padding: 2px 2px;
+}
+
+/* Timeline Audit & Status Disposisi Card (Bottom Left GM05) */
+.timeline-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.timeline-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.timeline-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--bg-canvas);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.timeline-tag.verified,
+.timeline-tag.approved {
+  background-color: var(--status-pos-bg);
+  color: var(--status-pos-text);
+  border-color: var(--status-pos-border);
+}
+
+.timeline-tag.rejected {
+  background-color: var(--status-neg-bg);
+  color: var(--status-neg-text);
+  border-color: var(--status-neg-border);
+}
+
+.timeline-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.timeline-time {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Detail Tiket Card (Right Top GM05) */
+.detail-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.detail-ticket-code {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.detail-equip-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.detail-equip-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.detail-serial {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-meta-2col {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.detail-meta-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.detail-meta-val {
+  margin-top: 2px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.detail-urgency-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+}
+
+.attachment-strip {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.attachment-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.attachment-meta {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.btn-outline-orange {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.btn-outline-orange:hover {
+  background-color: var(--primary-tint);
+}
+
+.chronology-block {
+  margin-top: 16px;
+}
+
+.chronology-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.chronology-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+.zone-impact-bar {
+  margin-top: 12px;
+  padding: 9px 13px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* GM Decision Radio Cards (Disetujui vs Ditolak) */
+.decision-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.decision-radio-card {
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.decision-radio-card:hover {
+  border-color: #BDBDCF;
+}
+
+.decision-radio-card.approve.selected {
+  background-color: var(--status-pos-bg);
+  border-color: var(--status-pos-text);
+}
+
+.decision-radio-card.reject.selected {
+  background-color: var(--status-neg-bg);
+  border-color: var(--status-neg-text);
+}
+
+.decision-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.decision-radio-card.approve .decision-card-head {
+  color: var(--status-pos-text);
+}
+
+.decision-radio-card.reject .decision-card-head {
+  color: var(--status-neg-text);
+}
+
+.decision-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.decision-radio-card.selected .decision-dot {
+  background-color: currentColor;
+}
+
+.decision-card-desc {
+  font-size: 0.79rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.decision-radio-card.approve.selected .decision-card-desc {
+  color: var(--status-pos-text);
+}
+
+.decision-radio-card.reject.selected .decision-card-desc {
+  color: var(--status-neg-text);
+}
+
+.vendor-sla-note {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-top: -4px;
+}
+
+.field-label-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.field-optional-tag {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* GM06 Ide & Masukan Specific Styles */
+.gm06-cat-bar {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gm06-cat-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.gm06-cat-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-xs);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: transparent;
+  transition: all 0.15s ease;
+}
+
+.gm06-cat-pill:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+}
+
+.gm06-cat-pill.active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.gm06-left-search-row {
+  display: grid;
+  grid-template-columns: 1fr 132px;
+  gap: 8px;
+}
+
+.gm06-summary-box {
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.gm06-summary-box strong {
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.gm06-desc-box {
+  margin-top: 16px;
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-color);
+}
+
+.gm06-instruction-box {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.idea-status-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.idea-radio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-color);
+  background-color: var(--bg-surface);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.idea-radio-pill.diterima {
+  background-color: #F2FDF6;
+  border-color: var(--status-pos-border);
+  color: var(--status-pos-text);
+}
+
+.idea-radio-pill.diterima.selected {
+  background-color: var(--status-pos-bg);
+  border-color: var(--status-pos-text);
+}
+
+.idea-radio-pill.ditolak {
+  background-color: #FFF5F5;
+  border-color: var(--status-neg-border);
+  color: var(--status-neg-text);
+}
+
+.idea-radio-pill.ditolak.selected {
+  background-color: var(--status-neg-bg);
+  border-color: var(--status-neg-text);
+}
+
+.idea-radio-pill.ditanggapi {
+  background-color: #FFF9F6;
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.idea-radio-pill.ditanggapi.selected {
+  background-color: var(--primary-tint);
+  border-color: var(--primary);
+}
+
+.idea-pill-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.8px solid currentColor;
+  display: inline-block;
+}
+
+.idea-radio-pill.selected .idea-pill-dot {
+  background-color: currentColor;
+}
+
+.btn-draft-green {
+  background-color: var(--status-pos-text);
+  border-color: var(--status-pos-text);
+  color: #FFFFFF;
+}
+
+.btn-draft-green:hover {
+  background-color: #166534;
+  border-color: #166534;
+}
+
+.gm06-history-lines {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.gm06-history-line {
+  display: flex;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+.gm06-history-ts {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gm06-timestamp-bar {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Attachment Evidence Preview Box inside Modal */
+.evidence-visual-frame {
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #242428 0%, #34343C 100%);
+  color: #FFFFFF;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  border: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   BM05 (Laporan Kerusakan Alat) & BM06 (Ide & Masukan Cabang)
+   ========================================================================== */
+.kpi-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.bm05-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bm05-urgency-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bm05-urgency-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-right: 2px;
+}
+
+.bm05-search-wrap {
+  flex: 1;
+  min-width: 220px;
+}
+
+.bm05-equip-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.bm05-equip-ser {
+  margin-top: 3px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.bm05-est-cell {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.42;
+  font-variant-numeric: tabular-nums;
+}
+
+.bm05-note-cell {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.bm05-note-by {
+  margin-top: 3px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.modal-title-orange {
+  color: var(--primary);
+  font-size: 1.18rem;
+  font-weight: 800;
+}
+
+.modal-lg {
+  max-width: 720px;
+  width: 94%;
+}
+
+.btn-danger-red {
+  background-color: #DC2626;
+  border-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.btn-danger-red:hover {
+  background-color: #B91C1C;
+  border-color: #B91C1C;
+}
+
+.btn-submit-green {
+  background-color: #15803D;
+  border-color: #15803D;
+  color: #FFFFFF;
+}
+
+.btn-submit-green:hover {
+  background-color: #166534;
+  border-color: #166534;
+}
+
+.bm06-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 18px;
+  align-items: start;
+}
+
+.bm06-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bm06-attach-box {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bm06-step-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bm06-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bm06-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.bm06-step-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.bm06-step-desc {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.bm06-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.bm06-history-item {
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bm06-gm-reply-box {
+  margin-top: 4px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border-left: 3px solid var(--primary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.bm06-gm-reply-box.unreplied {
+  border-left-color: var(--border-color);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ==========================================================================
    Toast Notifications & Footer
    ========================================================================== */
 .toast-container {
@@ -3034,7 +4265,9 @@ textarea.input-control {
   .dual-period-grid,
   .branch-pattern-grid,
   .bm-visit-grid,
-  .member-master-detail {
+  .member-master-detail,
+  .gm05-master-detail,
+  .bm06-layout-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -3051,9 +4284,11 @@ textarea.input-control {
     margin-left: 0;
   }
   .kpi-grid-3,
+  .kpi-grid-2,
   .trend-grid,
   .reg-form-grid,
-  .form-row-2 {
+  .form-row-2,
+  .bm-roster-grid {
     grid-template-columns: 1fr;
   }
   .datepicker-popover {

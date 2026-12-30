@@ -915,7 +915,807 @@
         </div>
 
         <!-- =================================================================
-             VIEW 4: SECONDARY SIDEBAR MODULE PLACEHOLDER (CLEAN DEMO SUPPORT)
+             VIEW 4: GENERAL MANAGER — MANAJEMEN CABANG (GM01)
+             ================================================================= -->
+        <div id="view-gm-cabang" class="hidden animate-view" style="display: flex; flex-direction: column; gap: 18px;">
+          <section class="page-header">
+            <div>
+              <h1 class="page-title">Manajemen Cabang</h1>
+              <p class="page-subtitle">Kelola direktori entitas fisik cabang gym dan pantau status operasional.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" id="btn-gm01-add-branch">+ Tambah Cabang</button>
+            </div>
+          </section>
+
+          <!-- 3 Dynamic KPI Cards (GM01) -->
+          <section class="kpi-grid-3" aria-label="Ringkasan KPI Manajemen Cabang">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Cabang</span>
+              </div>
+              <div class="kpi-value" id="gm01-kpi-total">06 unit fisik</div>
+              <div class="kpi-footer" id="gm01-kpi-total-sub">4 kota · 4 aktif · 1 persiapan · 1 maintenance</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Cabang Tanpa BM</span>
+              </div>
+              <div class="kpi-value" id="gm01-kpi-unassigned">02 lokasi</div>
+              <div class="kpi-footer" id="gm01-kpi-unassigned-sub">Bandung 02 · Surabaya 02 · Perlu tindakan</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Kapasitas Loker</span>
+              </div>
+              <div class="kpi-value" id="gm01-kpi-lockers">1,850 slot</div>
+              <div class="kpi-footer" id="gm01-kpi-lockers-sub">Utilisasi 74.2% · Audit valid</div>
+            </article>
+          </section>
+
+          <!-- Quick Switch Tabs: GM01 <-> GM02 -->
+          <nav class="gm-quick-tabs" aria-label="Navigasi Cepat Manajemen Cabang dan SDM">
+            <button type="button" class="gm-quick-tab active" data-gm-module-jump="manajemen-cabang">Manajemen Cabang · GM01</button>
+            <button type="button" class="gm-quick-tab" data-gm-module-jump="manajemen-sdm">Manajemen SDM &amp; BM · GM02</button>
+          </nav>
+
+          <!-- Daftar Cabang Gym Table Card -->
+          <section class="section-card">
+            <div class="section-header no-divider" style="padding-bottom: 4px;">
+              <h2 class="section-title">Daftar Cabang Gym</h2>
+              <span class="badge badge-neutral" id="gm01-count-badge" style="padding: 5px 11px;">4 dari 6 cabang</span>
+            </div>
+
+            <div class="gm01-toolbar">
+              <div class="gm01-search-row">
+                <input type="search" id="gm01-search-input" class="input-control" placeholder="Cari kode / nama cabang..." aria-label="Cari kode atau nama cabang" />
+                <button type="button" class="btn btn-primary" id="btn-gm01-filter-trigger">Filter</button>
+              </div>
+              <div class="gm01-filter-bar">
+                <div class="gm01-filter-pills" role="group" aria-label="Filter Status Operasional Cabang">
+                  <button type="button" class="filter-pill active" data-gm01-status="all">Semua</button>
+                  <button type="button" class="filter-pill" data-gm01-status="Aktif Berjalan">Aktif Berjalan</button>
+                  <button type="button" class="filter-pill" data-gm01-status="Persiapan Buka">Persiapan Buka</button>
+                  <button type="button" class="filter-pill" data-gm01-status="Renovasi">Renovasi</button>
+                </div>
+              </div>
+            </div>
+
+            <table class="data-table" style="margin-top: 14px;">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Cabang &amp; Identifikasi</th>
+                  <th style="width: 18%;">Status / Alokasi<br />BM</th>
+                  <th style="width: 22%;">Branch Manager</th>
+                  <th style="width: 26%;">Wilayah &amp; Kontak</th>
+                  <th class="center" style="width: 10%;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="gm01-table-body"></tbody>
+            </table>
+
+            <div class="gm01-table-foot">
+              <div class="gm01-foot-meta">
+                <span>Status: Aktif / Persiapan / Maintenance</span>
+                <span id="gm01-foot-summary" style="font-weight: 600; color: var(--text-primary);">Menampilkan 4 dari 6 Cabang Terdaftar</span>
+              </div>
+              <div class="page-btns" id="gm01-pagination-btns"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- =================================================================
+             VIEW 5: GENERAL MANAGER — MANAJEMEN SDM & PENUGASAN BM (GM02)
+             ================================================================= -->
+        <div id="view-gm-sdm" class="hidden animate-view" style="display: flex; flex-direction: column; gap: 18px;">
+          <section class="page-header">
+            <div>
+              <h1 class="page-title">Manajemen SDM &amp; Penugasan BM</h1>
+              <p class="page-subtitle">Kelola roster kepemimpinan, penempatan cabang, dan riwayat mutasi Branch Manager.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" id="btn-gm02-open-reg">+ Registrasi BM</button>
+            </div>
+          </section>
+
+          <!-- 3 Dynamic KPI Cards (GM02) -->
+          <section class="kpi-grid-3" aria-label="Ringkasan KPI Manajemen SDM & BM">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Branch Managers</span>
+              </div>
+              <div class="kpi-value" id="gm02-kpi-total">08 personel</div>
+              <div class="kpi-footer" id="gm02-kpi-total-sub">Roster SDM · 4 bertugas · 4 standby</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">BM Standby</span>
+              </div>
+              <div class="kpi-value" id="gm02-kpi-standby">04 personel</div>
+              <div class="kpi-footer">Siap dialokasikan ke unit operasional</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Cabang Tanpa BM</span>
+              </div>
+              <div class="kpi-value" id="gm02-kpi-unassigned">02 lokasi</div>
+              <div class="kpi-footer" id="gm02-kpi-unassigned-sub">Bandung 02 · Surabaya 02</div>
+            </article>
+          </section>
+
+          <!-- Quick Switch Tabs: GM01 <-> GM02 -->
+          <nav class="gm-quick-tabs" aria-label="Navigasi Cepat Manajemen Cabang dan SDM">
+            <button type="button" class="gm-quick-tab" data-gm-module-jump="manajemen-cabang">Manajemen Cabang · GM01</button>
+            <button type="button" class="gm-quick-tab active" data-gm-module-jump="manajemen-sdm">Manajemen SDM &amp; BM · GM02</button>
+          </nav>
+
+          <!-- Section 1: Roster Branch Manager (2-Column Grid) -->
+          <section class="section-card">
+            <div class="section-header no-divider" style="padding-bottom: 4px;">
+              <div>
+                <h2 class="section-title">Roster Branch Manager</h2>
+                <p class="section-subtitle">Kepemimpinan dan validasi alokasi unit operasional</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="badge badge-neutral" id="gm02-roster-badge" style="padding: 5px 11px;">4 Bertugas · 4 Standby</span>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-gm02-toggle-roster">Lihat Semua (8)</button>
+              </div>
+            </div>
+
+            <div class="bm-roster-grid" id="gm02-roster-grid"></div>
+          </section>
+
+          <!-- Section 2: Riwayat Penugasan & Mutasi BM (Audit Trail) -->
+          <section class="section-card">
+            <div class="section-header no-divider" style="padding-bottom: 4px;">
+              <div>
+                <h2 class="section-title">Riwayat Penugasan &amp; Mutasi BM</h2>
+                <p class="section-subtitle">Audit trail riwayat resmi kepemimpinan cabang</p>
+              </div>
+              <span class="badge badge-primary" style="padding: 5px 12px;">Tersinkronisasi</span>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 16%;">Waktu</th>
+                  <th style="width: 24%;">Personel BM</th>
+                  <th style="width: 26%;">Mutasi / Alokasi</th>
+                  <th style="width: 18%;">Status SK</th>
+                  <th style="width: 16%;">Otorisasi</th>
+                </tr>
+              </thead>
+              <tbody id="gm02-audit-body"></tbody>
+            </table>
+
+            <div class="gm01-table-foot">
+              <span id="gm02-audit-summary">Menampilkan 4 dari total 5 riwayat penugasan resmi</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-gm02-download-pdf">Unduh Log PDF</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- =================================================================
+             VIEW 6: GENERAL MANAGER — LAPORAN & PERMINTAAN (GM05 & GM06)
+             ================================================================= -->
+        <div id="view-gm-laporan" class="hidden animate-view" style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- GM06 Top Page Header (Displayed on Tab 2 matching ref image 11) -->
+          <section class="page-header hidden" id="gm06-page-header">
+            <div>
+              <div class="page-kicker">Tinjauan ide &amp; masukan cabang</div>
+              <h1 class="page-title">Ide &amp; Masukan dari Cabang</h1>
+              <p class="page-subtitle">Tinjau usulan operasional cabang dan berikan status serta tanggapan General Manager.</p>
+            </div>
+          </section>
+
+          <!-- Tab 1 KPI Grid: Laporan Kerusakan Alat (GM05) -->
+          <section class="kpi-grid-3" id="gm05-kpi-grid" aria-label="Ringkasan KPI Laporan Kerusakan Alat">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Pending Otorisasi</span>
+              </div>
+              <div class="kpi-value" id="gm05-kpi-pending">01 unit</div>
+              <div class="kpi-footer">Menunggu keputusan General Manager</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">SLA Rata-rata</span>
+              </div>
+              <div class="kpi-value" id="gm05-kpi-sla">18.4 jam</div>
+              <div class="kpi-footer">Waktu penanganan laporan cabang</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Riwayat Bulan Ini</span>
+              </div>
+              <div class="kpi-value" id="gm05-kpi-total">03 laporan</div>
+              <div class="kpi-footer">Konsolidasi seluruh laporan cabang</div>
+            </article>
+          </section>
+
+          <!-- Tab 2 KPI Grid: Ide & Masukan dari Cabang (GM06) -->
+          <section class="kpi-grid-3 hidden" id="gm06-kpi-grid" aria-label="Ringkasan KPI Ide dan Masukan Cabang">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Ide</span>
+              </div>
+              <div class="kpi-value" id="gm06-kpi-total">04 ide</div>
+              <div class="kpi-footer">Seluruh usulan cabang</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Belum Dibalas</span>
+              </div>
+              <div class="kpi-value" id="gm06-kpi-unreplied">02 ide</div>
+              <div class="kpi-footer">Menunggu tanggapan General Manager</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Sudah Direspons</span>
+              </div>
+              <div class="kpi-value" id="gm06-kpi-responded">02 ide</div>
+              <div class="kpi-footer" id="gm06-kpi-responded-sub">1 diterima / 1 ditolak</div>
+            </article>
+          </section>
+
+          <!-- Sub-Tab Pill Switcher (Shared Below KPI Cards) -->
+          <nav class="gm-quick-tabs" aria-label="Sub-tab Laporan dan Permintaan">
+            <button type="button" class="gm-quick-tab active" id="btn-subtab-kerusakan" data-gm-laporan-tab="kerusakan">
+              Laporan Kerusakan Alat &middot; <span id="gm05-tab-pending-count">1</span> Pending
+            </button>
+            <button type="button" class="gm-quick-tab" id="btn-subtab-ide" data-gm-laporan-tab="ide">
+              Ide &amp; Masukan BM &middot; <span id="gm06-tab-unreplied-count">2</span> Belum Dibalas
+            </button>
+          </nav>
+
+          <!-- ===============================================================
+               SUB-TAB 1: LAPORAN KERUSAKAN ALAT (GM05)
+               =============================================================== -->
+          <div id="gm05-panel-kerusakan" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="gm05-filter-strip">
+              <strong>Filter Aktif:</strong>
+              <span>Periode: Oktober 2024</span>
+              <span>Cabang: Semua Cabang</span>
+              <span>Urgensi: Semua Urgensi</span>
+              <span style="color: var(--status-pos-text); font-weight: 600;">&bull; Data Terverifikasi</span>
+            </div>
+
+            <div class="gm05-master-detail">
+              <!-- Left Master Column -->
+              <div class="gm05-left-col">
+                <div class="gm05-list-head">
+                  <h2 class="gm05-list-title">Laporan Masuk</h2>
+                  <span class="gm05-list-count" id="gm05-shown-badge">3 ditampilkan</span>
+                </div>
+
+                <input
+                  type="search"
+                  id="gm05-search-input"
+                  class="input-control"
+                  placeholder="Cari ID laporan atau cabang..."
+                  aria-label="Cari ID laporan atau cabang"
+                />
+
+                <div class="ticket-stack" id="gm05-ticket-list"></div>
+
+                <div class="gm05-shown-note" id="gm05-shown-summary">
+                  Menampilkan 3 dari total 3 riwayat laporan bulan ini.
+                </div>
+
+                <section class="timeline-card" aria-label="Timeline Audit dan Status Disposisi">
+                  <div style="font-size: 0.96rem; font-weight: 800; color: var(--text-primary);">
+                    Timeline Audit &amp; Status Disposisi
+                  </div>
+                  <div style="font-size: 0.77rem; color: var(--text-secondary); margin-top: 2px;">
+                    Timezone: Asia/Jakarta (UTC+7)
+                  </div>
+                  <div class="timeline-list" id="gm05-timeline-list"></div>
+                </section>
+              </div>
+
+              <!-- Right Detail & GM Decision Column -->
+              <div class="gm05-right-col">
+                <section class="section-card" style="padding: 18px 20px;" id="gm05-ticket-detail-card"></section>
+
+                <section class="section-card" style="padding: 18px 20px;">
+                  <div style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary);">
+                    Form Keputusan General Manager
+                  </div>
+                  <div style="font-size: 0.79rem; color: var(--text-secondary); margin-top: 2px;">
+                    Modul GM06 &middot; Otorisasi: D. Hermanto (GM)
+                  </div>
+
+                  <form id="form-gm05-decision" novalidate style="margin-top: 14px; display: flex; flex-direction: column; gap: 14px;">
+                    <div>
+                      <div class="field-label" style="margin-bottom: 6px;">
+                        Status Keputusan Akhir <span class="req-star">*</span>
+                      </div>
+                      <div class="decision-cards-grid" role="radiogroup" aria-label="Status Keputusan Akhir">
+                        <button
+                          type="button"
+                          class="decision-radio-card approve selected"
+                          id="btn-gm05-choice-approve"
+                          data-gm05-decision="Disetujui"
+                        >
+                          <span class="decision-card-head">
+                            <span class="decision-dot" aria-hidden="true"></span>
+                            Disetujui
+                          </span>
+                          <span class="decision-card-desc">
+                            Terbitkan Purchase Order / panggil vendor rekanan.
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          class="decision-radio-card reject"
+                          id="btn-gm05-choice-reject"
+                          data-gm05-decision="Ditolak"
+                        >
+                          <span class="decision-card-head">
+                            <span class="decision-dot" aria-hidden="true"></span>
+                            Ditolak
+                          </span>
+                          <span class="decision-card-desc">
+                            Batalkan pengajuan perbaikan / minta revisi laporan.
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Conditional Approval Fields (Hidden when Ditolak) -->
+                    <div id="gm05-approve-fields" style="display: flex; flex-direction: column; gap: 12px;">
+                      <div class="form-row-2">
+                        <div>
+                          <label for="gm05-input-estimasi" class="field-label">
+                            Estimasi Kedatangan / Perbaikan <span class="req-star">*</span>
+                          </label>
+                          <input
+                            id="gm05-input-estimasi"
+                            type="text"
+                            class="input-control"
+                            placeholder="Contoh: 7 Hari Kerja (Vendor Matrix Resmi)"
+                          />
+                          <div class="error-msg hidden" id="err-gm05-estimasi">
+                            Estimasi kedatangan / perbaikan wajib diisi.
+                          </div>
+                        </div>
+
+                        <div>
+                          <label for="gm05-input-target-date" class="field-label">
+                            Tanggal Target Selesai <span class="req-star">*</span>
+                          </label>
+                          <input id="gm05-input-target-date" type="date" class="input-control" />
+                          <div class="error-msg hidden" id="err-gm05-target-date">
+                            Tanggal target selesai wajib dipilih.
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="vendor-sla-note" id="gm05-vendor-sla-note">
+                        Vendor terpilih: PT. Prima Fit Perkasa<br />
+                        SLA standar: 7&times;24 jam kerja.
+                      </div>
+                    </div>
+
+                    <!-- Catatan / Arahan GM (Optional on Disetujui, Required on Ditolak) -->
+                    <div>
+                      <div class="field-label-flex">
+                        <label for="gm05-input-catatan" class="field-label" id="gm05-note-label" style="margin-bottom: 0;">
+                          Catatan / Arahan GM
+                        </label>
+                        <span class="field-optional-tag" id="gm05-note-req-tag">Opsional</span>
+                      </div>
+                      <textarea
+                        id="gm05-input-catatan"
+                        class="input-control"
+                        rows="2"
+                        placeholder="Tuliskan catatan anggaran atau arahan teknis untuk Branch Manager..."
+                      ></textarea>
+                      <div class="error-msg hidden" id="err-gm05-catatan">
+                        Catatan / Arahan GM wajib diisi saat menolak laporan sebagai arahan untuk Branch Manager.
+                      </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px;">
+                      <button type="button" class="btn btn-outline" id="btn-gm05-reset">Reset</button>
+                      <button type="submit" class="btn btn-primary" id="btn-gm05-submit">Kirim Keputusan &amp; Respon</button>
+                    </div>
+                  </form>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               SUB-TAB 2: IDE & MASUKAN DARI CABANG (GM06)
+               =============================================================== -->
+          <div id="gm06-panel-ide" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="gm06-cat-bar" role="group" aria-label="Filter Kategori Ide Cabang">
+              <span class="gm06-cat-label">Kategori Ide:</span>
+              <button type="button" class="gm06-cat-pill active" data-gm06-cat="Semua">Semua</button>
+              <button type="button" class="gm06-cat-pill" data-gm06-cat="Operasional">Operasional</button>
+              <button type="button" class="gm06-cat-pill" data-gm06-cat="Layanan Member">Layanan Member</button>
+              <button type="button" class="gm06-cat-pill" data-gm06-cat="Fasilitas">Fasilitas</button>
+              <button type="button" class="gm06-cat-pill" data-gm06-cat="Program Baru">Program Baru</button>
+            </div>
+
+            <div class="gm05-master-detail">
+              <!-- Left Master Column -->
+              <div class="gm05-left-col">
+                <div class="gm06-left-search-row">
+                  <input
+                    type="search"
+                    id="gm06-search-input"
+                    class="input-control"
+                    placeholder="Cari judul ide / cabang..."
+                    aria-label="Cari judul ide atau cabang"
+                  />
+                  <select id="gm06-status-filter" class="input-control" aria-label="Filter status ide">
+                    <option value="Semua">Status: Semua</option>
+                    <option value="Belum Dibalas">Belum Dibalas</option>
+                    <option value="Diterima">Diterima</option>
+                    <option value="Ditolak">Ditolak</option>
+                    <option value="Ditanggapi">Ditanggapi</option>
+                  </select>
+                </div>
+
+                <div class="ticket-stack" id="gm06-idea-list"></div>
+
+                <div class="gm06-summary-box" id="gm06-summary-box"></div>
+              </div>
+
+              <!-- Right Detail, Reply Form & History Column -->
+              <div class="gm05-right-col">
+                <section class="section-card" style="padding: 18px 20px;" id="gm06-detail-card"></section>
+
+                <section class="section-card" style="padding: 18px 20px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                    <div style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary);">
+                      Status &amp; Tanggapan GM
+                    </div>
+                    <div style="font-size: 0.79rem; color: var(--text-secondary); font-weight: 500;">
+                      Auth: D. Hermanto / GM
+                    </div>
+                  </div>
+
+                  <div class="gm06-instruction-box">
+                    Tentukan status ide dan tuliskan balasan untuk Branch Manager.<br />
+                    Tanggapan tersimpan bersama waktu respons.
+                  </div>
+
+                  <form id="form-gm06-reply" novalidate>
+                    <div class="idea-status-row" role="radiogroup" aria-label="Status Tanggapan GM">
+                      <span style="font-size: 0.84rem; font-weight: 700; color: var(--text-primary); margin-right: 4px;">
+                        Status Tanggapan <span class="req-star">*</span>
+                      </span>
+
+                      <button type="button" class="idea-radio-pill diterima" data-gm06-reply-status="Diterima">
+                        <span class="idea-pill-dot" aria-hidden="true"></span>
+                        Diterima
+                      </button>
+
+                      <button type="button" class="idea-radio-pill ditolak" data-gm06-reply-status="Ditolak">
+                        <span class="idea-pill-dot" aria-hidden="true"></span>
+                        Ditolak
+                      </button>
+
+                      <button type="button" class="idea-radio-pill ditanggapi selected" data-gm06-reply-status="Ditanggapi">
+                        <span class="idea-pill-dot" aria-hidden="true"></span>
+                        Ditanggapi
+                      </button>
+                    </div>
+
+                    <div style="margin-top: 14px;">
+                      <label for="gm06-input-reply" class="field-label">
+                        Tanggapan / Balasan GM <span class="req-star">*</span>
+                      </label>
+                      <textarea
+                        id="gm06-input-reply"
+                        class="input-control"
+                        rows="3"
+                        placeholder="Tuliskan hasil peninjauan, alasan keputusan, atau arahan tindak lanjut untuk cabang..."
+                      ></textarea>
+                      <div class="error-msg hidden" id="err-gm06-reply">
+                        Tanggapan / Balasan GM wajib diisi sebelum dikirim ke Branch Manager.
+                      </div>
+                    </div>
+
+                    <div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                      <button type="button" class="btn btn-draft-green" id="btn-gm06-save-draft">Simpan Draf</button>
+                      <button type="submit" class="btn btn-primary" id="btn-gm06-submit">
+                        Kirim Status &amp; Balasan ke BM
+                      </button>
+                    </div>
+                  </form>
+                </section>
+
+                <section class="section-card" style="padding: 16px 20px;" id="gm06-history-card"></section>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             VIEW 7: BRANCH MANAGER — LAPORAN CABANG (BM05 & BM06)
+             ================================================================= -->
+        <div id="view-bm-laporan" class="hidden animate-view" style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Dynamic Page Header (BM05 / BM06) -->
+          <section class="page-header" id="bm-laporan-header">
+            <div>
+              <div class="page-kicker" id="bm-laporan-breadcrumb">Cabang Bandung &middot; BDG-02</div>
+              <h1 class="page-title" id="bm-laporan-title">Laporan Kerusakan Alat</h1>
+              <p class="page-subtitle" id="bm-laporan-subtitle">
+                Pencatatan insiden sarana operasional dan pemantauan keputusan General Manager.
+              </p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" id="btn-bm05-open-modal">+ Buat Laporan Kerusakan</button>
+              <button type="button" class="btn-outline-orange hidden" id="btn-bm06-open-history-top">
+                Riwayat Pengajuan (04)
+              </button>
+            </div>
+          </section>
+
+          <!-- Tab 1 KPI Grid: BM05 (2 Cards) -->
+          <section class="kpi-grid-2" id="bm05-kpi-grid" aria-label="Ringkasan KPI Laporan Kerusakan Cabang">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Insiden Aktif</span>
+              </div>
+              <div class="kpi-value" id="bm05-kpi-total">07 unit</div>
+              <div class="kpi-footer">Rekor kerusakan alat cabang</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Urgensi Tinggi</span>
+              </div>
+              <div class="kpi-value" id="bm05-kpi-high">03 unit</div>
+              <div class="kpi-footer">Hold gym use</div>
+            </article>
+          </section>
+
+          <!-- Tab 2 KPI Grid: BM06 (2 Cards) -->
+          <section class="kpi-grid-2 hidden" id="bm06-kpi-grid" aria-label="Ringkasan KPI Ide dan Masukan Cabang">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Ide Diajukan</span>
+              </div>
+              <div class="kpi-value" id="bm06-kpi-total">04 ide</div>
+              <div class="kpi-footer">Pengajuan inisiatif cabang</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Periode Pengajuan</span>
+              </div>
+              <div class="kpi-value">Q4</div>
+              <div class="kpi-footer">Q4 Submission</div>
+            </article>
+          </section>
+
+          <!-- Sub-Tab Pill Switcher (BM05 <-> BM06) -->
+          <nav class="gm-quick-tabs" aria-label="Sub-tab Laporan Cabang">
+            <button type="button" class="gm-quick-tab active" id="btn-bm-subtab-kerusakan" data-bm-laporan-tab="kerusakan">
+              Laporan Kerusakan Alat &middot; BM05
+            </button>
+            <button type="button" class="gm-quick-tab" id="btn-bm-subtab-ide" data-bm-laporan-tab="ide">
+              Ide &amp; Masukan &middot; BM06
+            </button>
+          </nav>
+
+          <!-- ===============================================================
+               BM SUB-TAB 1: LAPORAN KERUSAKAN ALAT (BM05)
+               =============================================================== -->
+          <div id="bm05-panel-kerusakan">
+            <section class="section-card">
+              <div class="bm05-toolbar">
+                <div class="bm05-urgency-group" role="group" aria-label="Filter Tingkat Urgensi">
+                  <span class="bm05-urgency-label">Urgensi:</span>
+                  <button type="button" class="gm06-cat-pill active" data-bm05-urgency="Semua">Semua</button>
+                  <button type="button" class="gm06-cat-pill" data-bm05-urgency="Tinggi">Tinggi</button>
+                  <button type="button" class="gm06-cat-pill" data-bm05-urgency="Sedang">Sedang</button>
+                  <button type="button" class="gm06-cat-pill" data-bm05-urgency="Rendah">Rendah</button>
+                </div>
+
+                <div class="bm05-search-wrap">
+                  <input
+                    type="search"
+                    id="bm05-search-input"
+                    class="input-control"
+                    placeholder="Cari ID / Nama Mesin..."
+                    aria-label="Cari ID laporan atau nama mesin"
+                  />
+                </div>
+              </div>
+
+              <table class="data-table" style="margin-top: 14px;">
+                <thead>
+                  <tr>
+                    <th style="width: 11%;">ID Laporan</th>
+                    <th style="width: 11%;">Tgl. Lapor</th>
+                    <th style="width: 21%;">Nama Alat &amp; Kode</th>
+                    <th style="width: 9%;">Urgensi</th>
+                    <th style="width: 12%;">Status GM</th>
+                    <th style="width: 13%;">Estimasi Selesai /<br />Datang</th>
+                    <th style="width: 23%;">Catatan Arahan GM</th>
+                  </tr>
+                </thead>
+                <tbody id="bm05-table-body"></tbody>
+              </table>
+
+              <div class="gm01-table-foot">
+                <span id="bm05-foot-summary">Menampilkan 7 dari 7 rekor kerusakan alat (BM05)</span>
+                <div class="page-btns" id="bm05-pagination-btns"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ===============================================================
+               BM SUB-TAB 2: IDE & MASUKAN CABANG (BM06)
+               =============================================================== -->
+          <div id="bm06-panel-ide" class="hidden">
+            <div class="bm06-layout-grid">
+              <!-- Left Column: Form Buat Pengajuan Ide & Masukan -->
+              <section class="section-card" style="padding: 20px 22px;">
+                <h2 class="section-title" style="font-size: 1.08rem;">Buat Pengajuan Ide &amp; Masukan</h2>
+                <p style="font-size: 0.83rem; color: var(--text-secondary); margin-top: 4px;">
+                  Gunakan formulir ini untuk usulan operasional, layanan, dan pengembangan cabang.
+                </p>
+
+                <form id="form-bm06-idea" novalidate style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px;">
+                  <div class="form-row-2">
+                    <div>
+                      <label for="bm06-input-kategori" class="field-label">
+                        Kategori Masukan <span class="req-star">*</span>
+                      </label>
+                      <select id="bm06-input-kategori" class="input-control">
+                        <option value="">Pilih kategori</option>
+                        <option value="Operasional">Operasional</option>
+                        <option value="Layanan Member">Layanan Member</option>
+                        <option value="Fasilitas">Fasilitas</option>
+                        <option value="Program Baru">Program Baru</option>
+                      </select>
+                      <div class="error-msg hidden" id="err-bm06-kategori">Pilih kategori masukan terlebih dahulu.</div>
+                    </div>
+
+                    <div>
+                      <label for="bm06-input-cabang" class="field-label">Cabang Pengusul</label>
+                      <input id="bm06-input-cabang" type="text" class="input-control input-readonly" readonly />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="bm06-input-judul" class="field-label">
+                      Judul Ide / Masukan <span class="req-star">*</span>
+                    </label>
+                    <input
+                      id="bm06-input-judul"
+                      type="text"
+                      class="input-control"
+                      placeholder="Tuliskan judul singkat ide atau masukan"
+                    />
+                    <div class="error-msg hidden" id="err-bm06-judul">Judul ide / masukan wajib diisi.</div>
+                  </div>
+
+                  <div>
+                    <label for="bm06-input-latar" class="field-label">
+                      Latar Belakang <span class="req-star">*</span>
+                    </label>
+                    <textarea
+                      id="bm06-input-latar"
+                      rows="3"
+                      class="input-control"
+                      placeholder="Jelaskan kondisi saat ini dan alasan perbaikan diperlukan."
+                    ></textarea>
+                    <div class="error-msg hidden" id="err-bm06-latar">Latar belakang usulan wajib diisi.</div>
+                  </div>
+
+                  <div>
+                    <label for="bm06-input-uraian" class="field-label">
+                      Uraian Ide &amp; Manfaat <span class="req-star">*</span>
+                    </label>
+                    <textarea
+                      id="bm06-input-uraian"
+                      rows="4"
+                      class="input-control"
+                      placeholder="Tuliskan ide yang diusulkan, manfaat, dan hasil yang diharapkan."
+                    ></textarea>
+                    <div class="error-msg hidden" id="err-bm06-uraian">Uraian ide dan manfaat wajib diisi.</div>
+                  </div>
+
+                  <div class="bm06-attach-box">
+                    <div>
+                      <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">
+                        Lampiran Pendukung
+                      </div>
+                      <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px;" id="bm06-file-label">
+                        Opsional &middot; gambar atau dokumen pendukung
+                      </div>
+                    </div>
+                    <div>
+                      <input
+                        id="bm06-input-file"
+                        type="file"
+                        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
+                        class="file-input-hidden"
+                      />
+                      <label for="bm06-input-file" class="btn btn-outline btn-sm" style="cursor: pointer;">
+                        Pilih Lampiran
+                      </label>
+                    </div>
+                  </div>
+
+                  <div style="margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <span style="font-size: 0.78rem; color: var(--text-secondary);">* Wajib diisi sebelum dikirim.</span>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <button type="button" class="btn btn-outline" id="btn-bm06-reset">Reset</button>
+                      <button type="submit" class="btn btn-submit-green" id="btn-bm06-submit">
+                        Kirim ke General Manager
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </section>
+
+              <!-- Right Column: Alur Tindak Lanjut & Ringkasan Q4 -->
+              <div class="bm06-side-stack">
+                <section class="section-card" style="padding: 18px 20px;">
+                  <h3 style="font-size: 0.98rem; font-weight: 800; color: var(--text-primary);">Alur Tindak Lanjut</h3>
+                  <div class="bm06-step-list">
+                    <div class="bm06-step-item">
+                      <span class="bm06-step-num">01</span>
+                      <div>
+                        <div class="bm06-step-title">Kirim Pengajuan</div>
+                        <div class="bm06-step-desc">Isi informasi ide dan manfaat yang diharapkan.</div>
+                      </div>
+                    </div>
+
+                    <div class="bm06-step-item">
+                      <span class="bm06-step-num">02</span>
+                      <div>
+                        <div class="bm06-step-title">Review General Manager</div>
+                        <div class="bm06-step-desc">GM menelaah usulan yang diajukan cabang.</div>
+                      </div>
+                    </div>
+
+                    <div class="bm06-step-item">
+                      <span class="bm06-step-num">03</span>
+                      <div>
+                        <div class="bm06-step-title">Pantau Tanggapan</div>
+                        <div class="bm06-step-desc">Lihat arahan dan respons melalui riwayat pengajuan.</div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="section-card" style="padding: 18px 20px;">
+                  <h3 style="font-size: 0.95rem; font-weight: 800; color: var(--text-primary);" id="bm06-q4-summary-title">
+                    04 ide diajukan pada Q4
+                  </h3>
+                  <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.48; margin-top: 6px;">
+                    Riwayat pengajuan memuat status review dan tanggapan General Manager.
+                  </p>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-bm06-open-history-card" style="margin-top: 12px;">
+                    Lihat Riwayat Pengajuan
+                  </button>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             VIEW 8: SECONDARY SIDEBAR MODULE PLACEHOLDER (OTHERS)
              ================================================================= -->
         <div id="view-secondary-module" class="hidden animate-view">
           <section class="section-card" style="padding: 36px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;">
@@ -996,6 +1796,364 @@
         <button type="button" class="btn btn-outline" id="btn-cancel-confirm-reg">Periksa Kembali</button>
         <button type="button" class="btn btn-primary" id="btn-submit-confirm-reg">Ya, Daftarkan Member</button>
       </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: TAMBAH CABANG BARU / EDIT CABANG (GM01)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="gm01-branch-modal" role="dialog" aria-modal="true" aria-labelledby="gm01-modal-title">
+    <div class="modal-dialog" style="max-width: 540px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="gm01-modal-title" class="modal-title">Tambah Cabang Baru</h2>
+          <p class="modal-sub" id="gm01-modal-sub">Form Registrasi</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="unit-baru-badge" id="gm01-unit-baru-badge">Unit Baru</span>
+          <button type="button" class="modal-close" id="btn-close-gm01-modal" aria-label="Tutup modal">&times;</button>
+        </div>
+      </div>
+
+      <form id="form-gm01-branch" novalidate>
+        <div class="modal-body" style="gap: 14px;">
+          <div>
+            <label for="gm01-input-nama" class="field-label">Nama Cabang Gym <span class="req-star">*</span></label>
+            <input id="gm01-input-nama" type="text" class="input-control" placeholder="Tulis nama Cabang" />
+            <div class="conflict-409-alert hidden" id="gm01-conflict-409">
+              Peringatan: Nama unit bentrok dengan data aktif (Kode 409)
+            </div>
+            <div class="error-msg hidden" id="err-gm01-nama">Nama cabang gym wajib diisi.</div>
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="gm01-input-kota" class="field-label">Kota Operasional <span class="req-star">*</span></label>
+              <input id="gm01-input-kota" type="text" class="input-control" placeholder="Masukan Kota" />
+              <div class="error-msg hidden" id="err-gm01-kota">Kota operasional wajib diisi.</div>
+            </div>
+            <div>
+              <label for="gm01-input-tanggal" class="field-label">Target Pembukaan <span class="req-star">*</span></label>
+              <input id="gm01-input-tanggal" type="date" class="input-control" placeholder="Tulis Tanggal" />
+              <div class="error-msg hidden" id="err-gm01-tanggal">Target pembukaan wajib diisi.</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="gm01-input-alamat" class="field-label">Alamat Lengkap Cabang <span class="req-star">*</span></label>
+            <input id="gm01-input-alamat" type="text" class="input-control" placeholder="Tulis Alamat" />
+            <div class="error-msg hidden" id="err-gm01-alamat">Alamat lengkap cabang wajib diisi.</div>
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="gm01-input-kontak" class="field-label">No. Kontak Cabang <span class="req-star">*</span></label>
+              <input id="gm01-input-kontak" type="tel" class="input-control" placeholder="Masukan No Hp" />
+              <div class="error-msg hidden" id="err-gm01-kontak">Nomor kontak cabang wajib diisi.</div>
+            </div>
+            <div>
+              <label for="gm01-input-loker" class="field-label">Kapasitas Loker</label>
+              <input id="gm01-input-loker" type="number" min="0" class="input-control" placeholder="Masukan Jumlah" />
+            </div>
+          </div>
+
+          <div id="gm01-status-wrap" class="hidden">
+            <label for="gm01-input-status" class="field-label">Status Operasional Cabang</label>
+            <select id="gm01-input-status" class="input-control">
+              <option value="Aktif Berjalan">Aktif Berjalan</option>
+              <option value="Persiapan Buka">Persiapan Buka</option>
+              <option value="Renovasi / Maint">Renovasi / Maint</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-foot-between">
+          <button type="button" class="btn btn-outline" id="btn-cancel-gm01-modal">Batalkan</button>
+          <button type="submit" class="btn btn-primary">Simpan cabang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 4: REGISTRASI BRANCH MANAGER BARU (GM02)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="gm02-reg-bm-modal" role="dialog" aria-modal="true" aria-labelledby="gm02-reg-modal-title">
+    <div class="modal-dialog" style="max-width: 530px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="gm02-reg-modal-title" class="modal-title">Registrasi Branch Manager Baru</h2>
+          <p class="modal-sub">Tambahkan personel kepemimpinan baru ke dalam Roster Standby.</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-gm02-reg" aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <form id="form-gm02-reg-bm" novalidate>
+        <div class="modal-body" style="gap: 14px;">
+          <div>
+            <span class="field-label">Foto Personel (Opsional)</span>
+            <div class="bm-photo-upload-inline">
+              <div class="bm-modal-avatar" id="gm02-reg-avatar-preview" style="width: 48px; height: 48px; font-size: 0.95rem;">BM</div>
+              <div style="flex: 1;">
+                <div style="font-size: 0.84rem; font-weight: 600; color: var(--text-primary);" id="gm02-reg-foto-name">Belum ada foto diunggah</div>
+                <div style="font-size: 0.76rem; color: var(--text-secondary);">Format JPG atau PNG · Maks. 2 MB</div>
+              </div>
+              <input id="gm02-reg-foto" type="file" accept=".jpg,.jpeg,.png" class="file-input-hidden" />
+              <label for="gm02-reg-foto" class="btn btn-outline btn-sm">Unggah Foto</label>
+            </div>
+          </div>
+
+          <div>
+            <label for="gm02-reg-nama" class="field-label">Nama Lengkap BM <span class="req-star">*</span></label>
+            <input id="gm02-reg-nama" type="text" class="input-control" placeholder="Contoh: Raka Mahendra, S.Or" />
+            <div class="error-msg hidden" id="err-gm02-reg-nama">Nama lengkap BM wajib diisi.</div>
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label for="gm02-reg-nik" class="field-label">NIK (16 Digit) <span class="req-star">*</span></label>
+              <input id="gm02-reg-nik" type="text" maxlength="16" inputmode="numeric" class="input-control" placeholder="Masukkan 16 digit NIK" />
+              <div class="error-msg hidden" id="err-gm02-reg-nik">NIK harus 16 digit angka.</div>
+            </div>
+            <div>
+              <label for="gm02-reg-telp" class="field-label">No. Telepon <span class="req-star">*</span></label>
+              <input id="gm02-reg-telp" type="tel" class="input-control" placeholder="Contoh: +62 812-xxxx-xxxx" />
+              <div class="error-msg hidden" id="err-gm02-reg-telp">Nomor telepon wajib diisi.</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="gm02-reg-alamat" class="field-label">Alamat Domisili <span class="req-star">*</span></label>
+            <textarea id="gm02-reg-alamat" rows="3" class="input-control" placeholder="Tulis alamat tempat tinggal lengkap" style="min-height: 82px;"></textarea>
+            <div class="error-msg hidden" id="err-gm02-reg-alamat">Alamat lengkap wajib diisi.</div>
+          </div>
+        </div>
+
+        <div class="modal-foot-between">
+          <button type="button" class="btn btn-outline" id="btn-cancel-gm02-reg">Batalkan</button>
+          <button type="submit" class="btn btn-primary">Simpan Registrasi BM</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 5: PROFIL / DETAIL BRANCH MANAGER (GM02)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="gm02-profile-modal" role="dialog" aria-modal="true" aria-labelledby="gm02-profile-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-head">
+        <div>
+          <h2 id="gm02-profile-title" class="modal-title">Profil Branch Manager</h2>
+          <p class="modal-sub">Detail identitas dan status penempatan personel.</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-gm02-profile" aria-label="Tutup profil">&times;</button>
+      </div>
+
+      <div class="modal-body" id="gm02-profile-body"></div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" id="btn-ok-gm02-profile">Tutup</button>
+        <button type="button" class="btn btn-primary" id="btn-action-from-profile">Tugaskan / Mutasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 6: PENUGASAN & MUTASI BM (GM02 · 1 Cabang = 1 BM)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="gm02-assign-modal" role="dialog" aria-modal="true" aria-labelledby="gm02-assign-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-head">
+        <div>
+          <h2 id="gm02-assign-title" class="modal-title">Penugasan BM</h2>
+          <p class="modal-sub" id="gm02-assign-sub">Alokasikan Branch Manager ke cabang berstatus Unassigned.</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-gm02-assign" aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <form id="form-gm02-assign" novalidate>
+        <div class="modal-body" style="gap: 16px;">
+          <div>
+            <label for="gm02-assign-bm-name" class="field-label">Branch Manager</label>
+            <input id="gm02-assign-bm-name" type="text" class="input-control input-readonly" readonly />
+          </div>
+
+          <div class="field-helper hidden" id="gm02-assign-mutasi-note" style="margin-top: -8px; padding: 8px 11px; border-radius: 6px; background: var(--primary-tint); border: 1px solid var(--primary-border); color: var(--text-primary); font-weight: 500;"></div>
+
+          <div>
+            <label for="gm02-assign-branch-select" class="field-label">Cabang Penugasan</label>
+            <select id="gm02-assign-branch-select" class="input-control"></select>
+            <div class="error-msg hidden" id="err-gm02-assign-branch">Pilih cabang tujuan yang belum memiliki BM.</div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" id="btn-cancel-gm02-assign">Batalkan</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-gm02-assign">Simpan Penugasan BM</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 7: PREVIEW LAMPIRAN BUKTI KERUSAKAN ALAT (GM05)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="gm05-attachment-modal" role="dialog" aria-modal="true" aria-labelledby="gm05-att-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="gm05-att-modal-title" class="modal-title">Lampiran Bukti Kerusakan</h2>
+          <p id="gm05-att-modal-sub" class="modal-sub">Attachment_01.jpg &middot; 2.4 MB</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-gm05-att" aria-label="Tutup pratinjau lampiran">&times;</button>
+      </div>
+
+      <div class="modal-body" id="gm05-att-modal-body"></div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="btn-ok-gm05-att">Tutup Lampiran</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 8: BUAT LAPORAN KERUSAKAN ALAT (BM05 — TANPA KOLOM KEPUTUSAN GM)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="bm05-report-modal" role="dialog" aria-modal="true" aria-labelledby="bm05-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-head">
+        <div>
+          <h2 id="bm05-modal-title" class="modal-title-orange">Buat Laporan Kerusakan Alat</h2>
+          <p class="modal-sub">Kirim laporan insiden unit gym ke antrean otorisasi General Manager.</p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-bm05-modal" aria-label="Tutup modal laporan">&times;</button>
+      </div>
+
+      <form id="form-bm05-damage" novalidate>
+        <div class="modal-body" style="gap: 14px;">
+          <div class="form-row-2">
+            <div>
+              <label for="bm05-input-id" class="field-label">ID Laporan</label>
+              <input id="bm05-input-id" type="text" class="input-control input-readonly" readonly />
+            </div>
+
+            <div>
+              <label for="bm05-input-tanggal" class="field-label">
+                Tgl. Lapor <span class="req-star">*</span>
+              </label>
+              <input id="bm05-input-tanggal" type="date" class="input-control" />
+              <div class="error-msg hidden" id="err-bm05-tanggal">Tanggal lapor wajib diisi.</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="bm05-input-alat" class="field-label">
+              Nama Alat &amp; Kode <span class="req-star">*</span>
+            </label>
+            <input
+              id="bm05-input-alat"
+              type="text"
+              class="input-control"
+              placeholder="Contoh: Rowing Machine Concept2 · SER: ROW-BDG-019"
+            />
+            <div class="error-msg hidden" id="err-bm05-alat">Nama alat &amp; kode seri wajib diisi.</div>
+          </div>
+
+          <div>
+            <label for="bm05-input-urgensi" class="field-label">
+              Tingkat Urgensi <span class="req-star">*</span>
+            </label>
+            <select id="bm05-input-urgensi" class="input-control">
+              <option value="Tinggi">Tinggi (Hold Gym Use / Bahaya Member)</option>
+              <option value="Sedang">Sedang (Fungsi Terganggu Sebagian)</option>
+              <option value="Rendah">Rendah (Kerusakan Minor / Kosmetik)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="bm05-input-kronologi" class="field-label">
+              Isi / Kronologi Kerusakan <span class="req-star">*</span>
+            </label>
+            <textarea
+              id="bm05-input-kronologi"
+              rows="3"
+              class="input-control"
+              placeholder="Jelaskan kronologi insiden, gejala teknis di lapangan, dan dampaknya..."
+            ></textarea>
+            <div class="error-msg hidden" id="err-bm05-kronologi">Kronologi kerusakan wajib diisi.</div>
+          </div>
+
+          <div>
+            <span class="field-label" style="display: block;">Lampiran Foto Kerusakan</span>
+            <div class="bm06-attach-box">
+              <div style="min-width: 0;">
+                <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary);" id="bm05-file-label">
+                  Opsional &middot; JPG / PNG maks. 5 MB
+                </div>
+              </div>
+              <div style="flex-shrink: 0;">
+                <input id="bm05-input-foto" type="file" accept=".jpg,.jpeg,.png" class="file-input-hidden" />
+                <label for="bm05-input-foto" class="btn btn-outline btn-sm" style="cursor: pointer;">Pilih Foto</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot-between">
+          <button type="button" class="btn btn-danger-red" id="btn-bm05-reset">Reset</button>
+          <button type="submit" class="btn btn-submit-green" id="btn-bm05-submit">Kirim ke General Manager</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 9: RIWAYAT PENGAJUAN IDE & MASUKAN CABANG (BM06 <-> GM06)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="bm06-history-modal" role="dialog" aria-modal="true" aria-labelledby="bm06-history-modal-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-head">
+        <div>
+          <h2 id="bm06-history-modal-title" class="modal-title">Riwayat Pengajuan Ide &amp; Masukan</h2>
+          <p id="bm06-history-modal-sub" class="modal-sub">
+            Daftar usulan cabang beserta status review dan tanggapan langsung dari General Manager.
+          </p>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-bm06-history" aria-label="Tutup riwayat pengajuan">&times;</button>
+      </div>
+
+      <div class="modal-body" style="gap: 12px;">
+        <div class="gm06-cat-bar" role="group" aria-label="Filter Status Riwayat Pengajuan">
+          <span class="gm06-cat-label">Filter Status:</span>
+          <button type="button" class="gm06-cat-pill active" data-bm06-hist-filter="Semua">Semua</button>
+          <button type="button" class="gm06-cat-pill" data-bm06-hist-filter="Belum Dibalas">Belum Dibalas</button>
+          <button type="button" class="gm06-cat-pill" data-bm06-hist-filter="Diterima">Diterima</button>
+          <button type="button" class="gm06-cat-pill" data-bm06-hist-filter="Ditolak">Ditolak</button>
+          <button type="button" class="gm06-cat-pill" data-bm06-hist-filter="Ditanggapi">Ditanggapi</button>
+        </div>
+
+        <div class="bm06-history-list" id="bm06-history-list"></div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="btn-ok-bm06-history">Tutup Riwayat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 10: KONFIRMASI SUKSES HIJAU (GM01, GM02, GM05, GM06, BM05 & BM06)
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="gm-green-success-modal" role="dialog" aria-modal="true" aria-labelledby="gm-green-success-title">
+    <div class="success-modal-dialog">
+      <div class="success-check-circle" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 id="gm-green-success-title" class="success-modal-heading">Berhasil membuat cabang baru</h2>
+      <button type="button" class="btn-success-block" id="btn-gm-green-success-ok">Kembali ke Daftar Cabang</button>
     </div>
   </div>
 

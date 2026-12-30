@@ -28,7 +28,7 @@
       { id: 'monitoring', label: 'Monitoring Member' },
       { id: 'popularitas-program', label: 'Popularitas Program' },
       { id: 'manajemen-cabang', label: 'Manajemen Cabang' },
-      { id: 'manajemen-sdm', label: 'Manajemen SDM / BM' },
+      { id: 'manajemen-sdm', label: 'Manajemen SDM & BM' },
       { id: 'laporan-permintaan', label: 'Laporan & Permintaan' }
     ],
     BM: [
@@ -38,6 +38,820 @@
       { id: 'laporan-cabang', label: 'Laporan Cabang' }
     ]
   };
+
+  // GM01 Initial Physical Branches (6 Units -> 4 Cities, 4 Aktif, 1 Persiapan, 1 Maintenance, 2 Unassigned, 1,850 Lockers)
+  const INITIAL_GM_BRANCHES = [
+    {
+      id: 'cb-1',
+      seq: '01',
+      code: 'CB-JKT-001',
+      name: 'Gladius Pusat (HQ-01)',
+      city: 'Jakarta Selatan',
+      cityGroup: 'Jakarta',
+      shortLocTag: 'Jakarta 01',
+      targetDate: '2021-01-12',
+      dateNote: 'Diresmikan 12 Jan 2021',
+      status: 'Aktif Berjalan',
+      bmId: 'BM-001',
+      unassignedTitle: 'Belum Ditugaskan',
+      unassignedSub: 'Lowongan Terbuka',
+      address: 'Kebayoran Baru, Jakarta Selatan',
+      phone: '+62 21-7281-9900',
+      lockers: 450
+    },
+    {
+      id: 'cb-2',
+      seq: '02',
+      code: 'CB-SBY-001',
+      name: 'Gladius Surabaya Timur',
+      city: 'Surabaya',
+      cityGroup: 'Surabaya',
+      shortLocTag: 'Surabaya 01',
+      targetDate: '2022-05-18',
+      dateNote: 'Diresmikan 18 Mei 2022',
+      status: 'Aktif Berjalan',
+      bmId: 'BM-002',
+      unassignedTitle: 'Belum Ditugaskan',
+      unassignedSub: 'Lowongan Terbuka',
+      address: 'Gubeng, Kota Surabaya, Jawa Timur',
+      phone: '+62 31-5034-1188',
+      lockers: 350
+    },
+    {
+      id: 'cb-3',
+      seq: '03',
+      code: 'CB-BDG-002',
+      name: 'Gladius Bandung Utara',
+      city: 'Bandung',
+      cityGroup: 'Bandung',
+      shortLocTag: 'Bandung 02',
+      targetDate: '2024-12-01',
+      dateNote: 'Target Buka 01 Des 2024',
+      status: 'Persiapan Buka',
+      bmId: null,
+      unassignedTitle: 'Belum Ditugaskan',
+      unassignedSub: 'Lowongan Terbuka',
+      address: 'Dago Atas No. 142, Bandung',
+      phone: '+62 22-2501-7788',
+      lockers: 250
+    },
+    {
+      id: 'cb-4',
+      seq: '04',
+      code: 'CB-SBY-002',
+      name: 'Gladius Surabaya Barat',
+      city: 'Surabaya',
+      cityGroup: 'Surabaya',
+      shortLocTag: 'Surabaya 02',
+      targetDate: '2024-11-15',
+      dateNote: 'Renovasi Fasilitas',
+      status: 'Renovasi / Maint',
+      bmId: null,
+      unassignedTitle: 'Relokasi Internal BM',
+      unassignedSub: 'Prev: BM-004',
+      address: 'Mayjen Sungkono, Surabaya',
+      phone: '+62 31-5678-2231',
+      lockers: 300
+    },
+    {
+      id: 'cb-5',
+      seq: '05',
+      code: 'CB-BDG-001',
+      name: 'Gladius Bandung Pusat',
+      city: 'Bandung',
+      cityGroup: 'Bandung',
+      shortLocTag: 'Bandung 01',
+      targetDate: '2022-03-10',
+      dateNote: 'Diresmikan 10 Mar 2022',
+      status: 'Aktif Berjalan',
+      bmId: 'BM-005',
+      unassignedTitle: 'Belum Ditugaskan',
+      unassignedSub: 'Lowongan Terbuka',
+      address: 'Jl. Riau No. 45, Kota Bandung',
+      phone: '+62 22-4201-8890',
+      lockers: 280
+    },
+    {
+      id: 'cb-6',
+      seq: '06',
+      code: 'CB-SMG-001',
+      name: 'Gladius Semarang Tengah',
+      city: 'Semarang',
+      cityGroup: 'Semarang',
+      shortLocTag: 'Semarang 01',
+      targetDate: '2023-08-05',
+      dateNote: 'Diresmikan 05 Agu 2023',
+      status: 'Aktif Berjalan',
+      bmId: 'BM-006',
+      unassignedTitle: 'Belum Ditugaskan',
+      unassignedSub: 'Lowongan Terbuka',
+      address: 'Simpang Lima No. 18, Semarang',
+      phone: '+62 24-8412-3300',
+      lockers: 220
+    }
+  ];
+
+  // GM02 Initial Branch Manager Roster (8 Personnel -> 4 Bertugas, 4 Standby)
+  const INITIAL_BM_ROSTER = [
+    {
+      id: 'BM-001',
+      initials: 'AP',
+      name: 'Arya Prasetyo',
+      tableDisplayName: 'Arya Prasetyo, S.Or',
+      tenure: 'Tenur 2.5 Thn',
+      status: 'Bertugas',
+      branchId: 'cb-1',
+      rosterBranchLabel: 'Gladius Pusat (HQ-01)',
+      nik: '3174011205910001',
+      phone: '+62 811-1920-4401',
+      address: 'Jl. Senopati No. 28, Kebayoran Baru, Jakarta Selatan',
+      photoUrl: null,
+      featured: true
+    },
+    {
+      id: 'BM-002',
+      initials: 'BW',
+      name: 'Bambang Wicaksono',
+      tableDisplayName: 'Bambang Wicaksono',
+      tenure: 'Tenur 1.8 Thn',
+      status: 'Bertugas',
+      branchId: 'cb-2',
+      rosterBranchLabel: 'Surabaya 01',
+      nik: '3578042108900002',
+      phone: '+62 812-3301-8821',
+      address: 'Jl. Darmo Permai III No. 14, Kota Surabaya',
+      photoUrl: null,
+      featured: true
+    },
+    {
+      id: 'BM-003',
+      initials: 'RS',
+      name: 'Ratna Sartika, M.M.',
+      tableDisplayName: 'Ratna Sartika, M.M.',
+      tenure: 'Tenur Baru',
+      status: 'Standby',
+      branchId: null,
+      rosterBranchLabel: null,
+      nik: '3273084511930003',
+      phone: '+62 813-2209-7741',
+      address: 'Jl. Setiabudi No. 84, Kota Bandung',
+      photoUrl: null,
+      featured: true
+    },
+    {
+      id: 'BM-004',
+      initials: 'HG',
+      name: 'Hendra Gunawan',
+      tableDisplayName: 'Hendra Gunawan',
+      tenure: 'Tenur 1.4 Thn',
+      status: 'Standby',
+      branchId: null,
+      rosterBranchLabel: null,
+      nik: '3578110903890004',
+      phone: '+62 815-5042-9910',
+      address: 'Jl. Raya Kupang Indah No. 19, Kota Surabaya',
+      photoUrl: null,
+      featured: true
+    },
+    {
+      id: 'BM-005',
+      initials: 'MY',
+      name: 'Mulyono, S.Or',
+      tableDisplayName: 'Mulyono, S.Or',
+      tenure: 'Tenur 2.1 Thn',
+      status: 'Bertugas',
+      branchId: 'cb-5',
+      rosterBranchLabel: 'Gladius Bandung Pusat',
+      nik: '3273041902880005',
+      phone: '+62 812-2041-5512',
+      address: 'Jl. Buah Batu No. 102, Kota Bandung',
+      photoUrl: null,
+      featured: false
+    },
+    {
+      id: 'BM-006',
+      initials: 'DK',
+      name: 'Dian Kusuma, S.E.',
+      tableDisplayName: 'Dian Kusuma, S.E.',
+      tenure: 'Tenur 1.3 Thn',
+      status: 'Bertugas',
+      branchId: 'cb-6',
+      rosterBranchLabel: 'Gladius Semarang Tengah',
+      nik: '3374062507920006',
+      phone: '+62 813-9012-3340',
+      address: 'Jl. Pandanaran No. 54, Kota Semarang',
+      photoUrl: null,
+      featured: false
+    },
+    {
+      id: 'BM-007',
+      initials: 'FN',
+      name: 'Fajar Nugroho',
+      tableDisplayName: 'Fajar Nugroho',
+      tenure: 'Tenur Baru',
+      status: 'Standby',
+      branchId: null,
+      rosterBranchLabel: null,
+      nik: '3171091404940007',
+      phone: '+62 817-6612-0921',
+      address: 'Jl. Cempaka Putih Tengah No. 12, Jakarta Pusat',
+      photoUrl: null,
+      featured: false
+    },
+    {
+      id: 'BM-008',
+      initials: 'LP',
+      name: 'Larasati Putri, S.M.',
+      tableDisplayName: 'Larasati Putri, S.M.',
+      tenure: 'Tenur Baru',
+      status: 'Standby',
+      branchId: null,
+      rosterBranchLabel: null,
+      nik: '3471025109930008',
+      phone: '+62 818-7731-4109',
+      address: 'Jl. Kaliurang Km 6.5, Sleman, Yogyakarta',
+      photoUrl: null,
+      featured: false
+    }
+  ];
+
+  // GM02 Initial Audit Trail Logs (5 entries, 4 shown initially)
+  const INITIAL_BM_AUDIT_LOGS = [
+    {
+      date: '20 Okt 2024',
+      time: '14:12',
+      bmName: 'Hendra Gunawan',
+      bmId: 'BM-004',
+      mutation: 'CB-SBY-002 → Standby',
+      skStatus: 'Selesai (Renovasi)',
+      auth: 'GM.Hermanto'
+    },
+    {
+      date: '01 Sep 2024',
+      time: '09:30',
+      bmName: 'Bambang Wicaksono',
+      bmId: 'BM-002',
+      mutation: 'Baru → CB-SBY-001',
+      skStatus: 'SK Aktif',
+      auth: 'GM.Hermanto'
+    },
+    {
+      date: '15 Agu 2024',
+      time: '11:20',
+      bmName: 'Ratna Sartika',
+      bmId: 'BM-003',
+      mutation: 'Rekrutmen → Standby',
+      skStatus: 'Lulus Seleksi',
+      auth: 'GM.Hermanto'
+    },
+    {
+      date: '10 Jan 2023',
+      time: '08:00',
+      bmName: 'Arya Prasetyo',
+      bmId: 'BM-001',
+      mutation: 'Baru → HQ-01',
+      skStatus: 'SK Aktif',
+      auth: 'GM.Hermanto'
+    },
+    {
+      date: '14 Mar 2022',
+      time: '08:30',
+      bmName: 'Mulyono, S.Or',
+      bmId: 'BM-005',
+      mutation: 'Baru → CB-BDG-001',
+      skStatus: 'SK Aktif',
+      auth: 'GM.Hermanto'
+    }
+  ];
+
+  // GM05 & BM05 Unified Centralized Damage Reports Dataset (Two-Way Synced)
+  const INITIAL_DAMAGE_REPORTS = [
+    {
+      id: '#REP-2024-089',
+      bmOrder: 5,
+      status: 'Pending Review',
+      branchShort: 'Cab. Sudirman',
+      branchFull: 'Pusat Sudirman',
+      reportDateISO: '2024-10-18',
+      dateShort: '18 Okt 2024',
+      submittedAt: '18 Okt 2024 · 14:22 WIB',
+      equipmentName: 'Treadmill Matrix T7Xi',
+      cardTitle: 'Treadmill Matrix T7Xi – Motor Overheat',
+      serialNumber: 'MX-T7-99201',
+      reporterName: 'Hendra Wijaya',
+      reporterFull: 'Hendra Wijaya (BM01)',
+      urgencyLevel: 'Tinggi',
+      urgency: 'Urgensi Tinggi',
+      excerpt:
+        'Alat mati mendadak saat kecepatan > 12 km/h dengan bau sangit terbakar. Kode error controller: ERR-904.',
+      attachmentName: 'Attachment_01.jpg',
+      attachmentSize: '2.4 MB',
+      attachmentCaption:
+        'Dokumentasi kompartemen drive motor Treadmill Matrix T7Xi (Cardio Deck Unit #04) — indikasi lilitan stator gosong dan kode ERR-904 pada panel kontrol.',
+      chronology:
+        'Insiden terjadi saat peak hour pagi (07:45). Motor penggerak utama mengeluarkan asap tipis dan bergetar hebat. Saklar MCB lokal unit anjlok otomatis. Teknisi in-house cabang memeriksa lilitan motor gosong dan menyarankan penggantian drive motor assembly resmi Matrix.',
+      zoneImpact: 'Zona alat: Cardio Deck · Dampak: kapasitas lari -1 unit',
+      vendorName: 'PT. Prima Fit Perkasa',
+      slaNote: '7×24 jam kerja.',
+      decision: 'Disetujui',
+      estimatedArrival: '7 Hari Kerja (Vendor Matrix Resmi)',
+      targetDate: '2024-10-25',
+      bmEstimateSub: null,
+      gmNote: 'Alokasikan ke budget CAPEX Q4 Cabang Sudirman kode akun: 5210-MAINT.',
+      bmPendingNote:
+        'Menunggu telaah GM. Indikasi drive motor overheat & kode ERR-904 telah diteruskan ke pusat.',
+      gmDecidedBy: null,
+      defaultDecision: 'Disetujui',
+      defaultEstimate: '7 Hari Kerja (Vendor Matrix Resmi)',
+      defaultTargetDate: '2024-10-25',
+      defaultNote: 'Alokasikan ke budget CAPEX Q4 Cabang Sudirman kode akun: 5210-MAINT.',
+      timeline: [
+        {
+          tag: 'Incoming',
+          tone: '',
+          text: 'Laporan dibuat oleh BM Hendra Wijaya (#REP-2024-089)',
+          time: '18 Okt 2024 · 14:22:10'
+        },
+        {
+          tag: 'Verified',
+          tone: 'verified',
+          text: 'Lampiran foto & kode serial Matrix divalidasi sistem.',
+          time: '18 Okt 2024 · 14:25:02'
+        },
+        {
+          tag: 'Routed',
+          tone: '',
+          text: 'Tiket di-assign ke antrean GM Otorisasi (D. Hermanto).',
+          time: '18 Okt 2024 · 14:30:00'
+        }
+      ]
+    },
+    {
+      id: '#REP-2024-088',
+      bmOrder: 6,
+      status: 'Disetujui',
+      branchShort: 'Cab. BSD City',
+      branchFull: 'Cabang BSD City',
+      reportDateISO: '2024-10-17',
+      dateShort: '17 Okt 2024',
+      submittedAt: '17 Okt 2024 · 11:05 WIB',
+      equipmentName: 'Smith Machine',
+      cardTitle: 'Smith Machine – Linear Bearing Aus',
+      serialNumber: 'SM-PRO-44108',
+      reporterName: 'Ricky Ananda',
+      reporterFull: 'Ricky Ananda (BM02)',
+      urgencyLevel: 'Sedang',
+      urgency: 'Urgensi Sedang',
+      excerpt:
+        'Gerakan bar macet pada rack notch level 4 dan 6. Rawan menjatuhkan beban mendadak pada member.',
+      attachmentName: 'Bearing_Smith_BSD.jpg',
+      attachmentSize: '1.8 MB',
+      attachmentCaption:
+        'Dokumentasi keausan alur peluru sleeve linear bearing kiri pada guide rod Smith Machine SM-PRO-44108.',
+      chronology:
+        'Ditemukan gesekan kasar pada guide rod kiri saat inspeksi harian pukul 10:30. Pelumasan ulang tidak mengatasi keausan linear sleeve bearing sehingga unit dikunci sementara demi keselamatan member.',
+      zoneImpact: 'Zona alat: Free Weight & Squat Area · Dampak: 1 station Smith non-aktif',
+      vendorName: 'CV. Karya Teknik Fitness',
+      slaNote: '5×24 jam kerja.',
+      decision: 'Disetujui',
+      estimatedArrival: '5 Hari Kerja (Teknisi Rekanan)',
+      targetDate: '2024-10-22',
+      bmEstimateSub: '(5 HARI KERJA)',
+      gmNote: 'Disetujui penggantian sepasang linear bearing segera demi keamanan member.',
+      bmPendingNote: '',
+      gmDecidedBy: 'By: D. Hermanto (GM) · 17 Okt 15:20',
+      defaultDecision: 'Disetujui',
+      defaultEstimate: '5 Hari Kerja (Teknisi Rekanan)',
+      defaultTargetDate: '2024-10-22',
+      defaultNote: 'Disetujui penggantian sepasang linear bearing segera demi keamanan member.',
+      timeline: [
+        {
+          tag: 'Incoming',
+          tone: '',
+          text: 'Laporan dibuat oleh BM Ricky Ananda (#REP-2024-088)',
+          time: '17 Okt 2024 · 11:05:14'
+        },
+        {
+          tag: 'Verified',
+          tone: 'verified',
+          text: 'Lampiran foto & nomor seri Smith Machine terverifikasi.',
+          time: '17 Okt 2024 · 11:09:40'
+        },
+        {
+          tag: 'Approved',
+          tone: 'approved',
+          text: 'Disetujui oleh GM D. Hermanto — Target selesai 22 Okt 2024.',
+          time: '17 Okt 2024 · 15:20:00'
+        }
+      ]
+    },
+    {
+      id: '#REP-2024-087',
+      bmOrder: 7,
+      status: 'Ditolak',
+      branchShort: 'Cab. Bandung 01',
+      branchFull: 'Cabang Bandung 01',
+      reportDateISO: '2024-10-16',
+      dateShort: '16 Okt 2024',
+      submittedAt: '16 Okt 2024 · 09:15 WIB',
+      equipmentName: 'Cable Crossover',
+      cardTitle: 'Cable Crossover – Pulley Cover Retak',
+      serialNumber: 'CC-GLD-20819',
+      reporterName: 'Fajar Santoso',
+      reporterFull: 'Fajar Santoso (BM03)',
+      urgencyLevel: 'Rendah',
+      urgency: 'Urgensi Rendah',
+      excerpt:
+        'Cover casing mika pelindung pulley retak kosmetik. Fungsi pulley & kabel sling masih bergerak normal.',
+      attachmentName: 'Pulley_Cover_BDG.jpg',
+      attachmentSize: '1.1 MB',
+      attachmentCaption:
+        'Dokumentasi retak rambut sepanjang 4 cm pada penutup mika luar katrol atas Cable Crossover CC-GLD-20819.',
+      chronology:
+        'Retak rambut sepanjang 4 cm pada penutup plastik luar akibat benturan pin beban. Kabel baja, bearing katrol, dan pengunci beban dalam kondisi normal dan aman beroperasi.',
+      zoneImpact: 'Zona alat: Functional Zone · Dampak: operasional normal (kosmetik)',
+      vendorName: 'Teknisi Internal Gladius',
+      slaNote: 'Pemeliharaan rutin cabang.',
+      decision: 'Ditolak',
+      estimatedArrival: '',
+      targetDate: '',
+      bmEstimateSub: null,
+      gmNote:
+        'Kerusakan bersifat kosmetik ringan. Lakukan penambalan akrilik in-house cabang dan ajukan kembali pada jadwal pemeliharaan kuartal depan.',
+      bmPendingNote: '',
+      gmDecidedBy: 'By: D. Hermanto (GM) · 16 Okt 13:45',
+      defaultDecision: 'Ditolak',
+      defaultEstimate: '',
+      defaultTargetDate: '',
+      defaultNote:
+        'Kerusakan bersifat kosmetik ringan. Lakukan penambalan akrilik in-house cabang dan ajukan kembali pada jadwal pemeliharaan kuartal depan.',
+      timeline: [
+        {
+          tag: 'Incoming',
+          tone: '',
+          text: 'Laporan dibuat oleh BM Fajar Santoso (#REP-2024-087)',
+          time: '16 Okt 2024 · 09:15:00'
+        },
+        {
+          tag: 'Verified',
+          tone: 'verified',
+          text: 'Lampiran foto & kode serial Cable Crossover divalidasi.',
+          time: '16 Okt 2024 · 09:18:22'
+        },
+        {
+          tag: 'Rejected',
+          tone: 'rejected',
+          text: 'Ditolak oleh GM D. Hermanto — Penanganan mandiri in-house cabang.',
+          time: '16 Okt 2024 · 13:45:10'
+        }
+      ]
+    },
+    {
+      id: '#DMG-042',
+      bmOrder: 1,
+      status: 'Disetujui',
+      branchShort: 'Cab. Bandung',
+      branchFull: 'Cabang Bandung',
+      reportDateISO: '2024-10-18',
+      dateShort: '18 Okt 2024',
+      submittedAt: '18 Okt 2024 · 10:15 WIB',
+      equipmentName: 'Treadmill Commercial X7',
+      cardTitle: 'Treadmill Commercial X7 – Belt & Deck Sensor',
+      serialNumber: 'TM-SDR-004',
+      reporterName: 'Mulyono',
+      reporterFull: 'Mulyono (BM05)',
+      urgencyLevel: 'Tinggi',
+      urgency: 'Urgensi Tinggi',
+      excerpt:
+        'Running belt selip tajam pada kecepatan tinggi dan sensor deck menampilkan peringatan hold gym use.',
+      attachmentName: 'DMG042_Treadmill_X7.jpg',
+      attachmentSize: '2.1 MB',
+      attachmentCaption:
+        'Dokumentasi keausan deck dan roller penggerak Treadmill Commercial X7 (SER: TM-SDR-004).',
+      chronology:
+        'Unit Treadmill Commercial X7 dihentikan sementara dari pemakaian member karena belt tersendat saat beban > 80 kg. Membutuhkan penggantian sparepart roller & belt resmi dari gudang logistik pusat.',
+      zoneImpact: 'Zona alat: Cardio Area · Dampak: Hold gym use (1 unit)',
+      vendorName: 'Logistik Pusat Gladius',
+      slaNote: '3×24 jam kerja.',
+      decision: 'Disetujui',
+      estimatedArrival: '3 Hari Kerja (Ekspedisi Logistik Pusat)',
+      targetDate: '2024-10-24',
+      bmEstimateSub: '(3 HARI)',
+      gmNote:
+        'Telah disetujui, sparepart dikirim 21 Okt via ekspedisi khusus logistik pusat.',
+      bmPendingNote: '',
+      gmDecidedBy: 'By: D. Hermanto (GM) · 19 Okt 14:10',
+      defaultDecision: 'Disetujui',
+      defaultEstimate: '3 Hari Kerja (Ekspedisi Logistik Pusat)',
+      defaultTargetDate: '2024-10-24',
+      defaultNote:
+        'Telah disetujui, sparepart dikirim 21 Okt via ekspedisi khusus logistik pusat.',
+      timeline: [
+        {
+          tag: 'Incoming',
+          tone: '',
+          text: 'Laporan dibuat oleh BM Mulyono (#DMG-042)',
+          time: '18 Okt 2024 · 10:15:00'
+        },
+        {
+          tag: 'Verified',
+          tone: 'verified',
+          text: 'Kode seri TM-SDR-004 & foto kerusakan terverifikasi.',
+          time: '18 Okt 2024 · 10:22:18'
+        },
+        {
+          tag: 'Approved',
+          tone: 'approved',
+          text: 'Disetujui oleh GM D. Hermanto — Sparepart dikirim via ekspedisi pusat.',
+          time: '19 Okt 2024 · 14:10:00'
+        }
+      ]
+    },
+    {
+      id: '#DMG-041',
+      bmOrder: 2,
+      status: 'Pending Review',
+      branchShort: 'Cab. Bandung',
+      branchFull: 'Cabang Bandung',
+      reportDateISO: '2024-10-19',
+      dateShort: '19 Okt 2024',
+      submittedAt: '19 Okt 2024 · 16:05 WIB',
+      equipmentName: 'Dual Cable Cross Cable Pulley',
+      cardTitle: 'Dual Cable Cross Cable Pulley – Sling Putus',
+      serialNumber: 'CBL-SDR-012',
+      reporterName: 'Mulyono',
+      reporterFull: 'Mulyono (BM05)',
+      urgencyLevel: 'Sedang',
+      urgency: 'Urgensi Sedang',
+      excerpt:
+        'Serat kawat sling sisi kanan terkelupas dan putus pada tarikan beban menengah.',
+      attachmentName: 'DMG041_DualCable_Sling.jpg',
+      attachmentSize: '1.9 MB',
+      attachmentCaption:
+        'Dokumentasi serat baja kabel sling putus pada Dual Cable Cross (SER: CBL-SDR-012).',
+      chronology:
+        'Sisi kanan Dual Cable Cross dikunci sementara setelah ditemukan serat kabel baja terputus dekat sambungan karabiner. Lampiran spesifikasi kabel telah disiapkan untuk vendor Matrix Fitness.',
+      zoneImpact: 'Zona alat: Strength & Cable · Dampak: 1 sisi pulley non-aktif',
+      vendorName: 'Matrix Fitness Service',
+      slaNote: '4×24 jam kerja.',
+      decision: 'Disetujui',
+      estimatedArrival: '4 Hari Kerja (Vendor Matrix Fitness)',
+      targetDate: '2024-10-26',
+      bmEstimateSub: null,
+      gmNote: '',
+      bmPendingNote:
+        'Menunggu telaah GM. Lampiran teknis kabel putus telah diteruskan ke vendor Matrix Fitness.',
+      gmDecidedBy: null,
+      defaultDecision: 'Disetujui',
+      defaultEstimate: '4 Hari Kerja (Vendor Matrix Fitness)',
+      defaultTargetDate: '2024-10-26',
+      defaultNote: '',
+      timeline: [
+        {
+          tag: 'Incoming',
+          tone: '',
+          text: 'Laporan dibuat oleh BM Mulyono (#DMG-041)',
+          time: '19 Okt 2024 · 16:05:11'
+        },
+        {
+          tag: 'Routed',
+          tone: '',
+          text: 'Tiket menunggu keputusan otorisasi GM (D. Hermanto).',
+          time: '19 Okt 2024 · 16:10:00'
+        }
+      ]
+    },
+    {
+      id: '#DMG-039',
+      bmOrder: 3,
+      status: 'Ditolak',
+      branchShort: 'Cab. Bandung',
+      branchFull: 'Cabang Bandung',
+      reportDateISO: '2024-10-15',
+      dateShort: '15 Okt 2024',
+      submittedAt: '15 Okt 2024 · 11:40 WIB',
+      equipmentName: 'Leg Press 45-Degree Plate Loaded',
+      cardTitle: 'Leg Press 45-Degree Plate Loaded – Bantalan Sobek',
+      serialNumber: 'PL-SDR-007',
+      reporterName: 'Mulyono',
+      reporterFull: 'Mulyono (BM05)',
+      urgencyLevel: 'Rendah',
+      urgency: 'Urgensi Rendah',
+      excerpt:
+        'Lapisan kulit sintetis sandaran punggung sobek minor sepanjang 5 cm.',
+      attachmentName: 'DMG039_LegPress_Pad.jpg',
+      attachmentSize: '1.3 MB',
+      attachmentCaption:
+        'Dokumentasi robekan minor lapisan vinyl sandaran Leg Press 45-Degree (SER: PL-SDR-007).',
+      chronology:
+        'Bantalan sandaran punggung mengalami sobek permukaan kulit sintetis namun struktur rangka dan rel beban tetap berfungsi normal.',
+      zoneImpact: 'Zona alat: Lower Body Zone · Dampak: operasional tetap berjalan',
+      vendorName: 'Kas Operasional Cabang',
+      slaNote: 'Penanganan mandiri cabang.',
+      decision: 'Ditolak',
+      estimatedArrival: '',
+      targetDate: '',
+      bmEstimateSub: null,
+      gmNote:
+        'Bantalan sobek minor. Mohon lakukan re-upholstery mandiri menggunakan kas operasional cabang (Limit IDR 500k).',
+      bmPendingNote: '',
+      gmDecidedBy: null,
+      defaultDecision: 'Ditolak',
+      defaultEstimate: '',
+      defaultTargetDate: '',
+      defaultNote:
+        'Bantalan sobek minor. Mohon lakukan re-upholstery mandiri menggunakan kas operasional cabang (Limit IDR 500k).',
+      timeline: [
+        {
+          tag: 'Incoming',
+          tone: '',
+          text: 'Laporan dibuat oleh BM Mulyono (#DMG-039)',
+          time: '15 Okt 2024 · 11:40:00'
+        },
+        {
+          tag: 'Rejected',
+          tone: 'rejected',
+          text: 'Ditolak GM — Re-upholstery mandiri via kas operasional cabang.',
+          time: '15 Okt 2024 · 16:05:00'
+        }
+      ]
+    },
+    {
+      id: '#DMG-038',
+      bmOrder: 4,
+      status: 'Disetujui',
+      branchShort: 'Cab. Bandung',
+      branchFull: 'Cabang Bandung',
+      reportDateISO: '2024-10-12',
+      dateShort: '12 Okt 2024',
+      submittedAt: '12 Okt 2024 · 09:20 WIB',
+      equipmentName: 'Olympic Barbell 20KG (Bent)',
+      cardTitle: 'Olympic Barbell 20KG (Bent) – Batang Melengkung',
+      serialNumber: 'BAR-SDR-088',
+      reporterName: 'Mulyono',
+      reporterFull: 'Mulyono (BM05)',
+      urgencyLevel: 'Tinggi',
+      urgency: 'Urgensi Tinggi',
+      excerpt:
+        'Shaft barbell melengkung permanen dan sleeve bearing macet setelah jatuh pada safety pin.',
+      attachmentName: 'DMG038_Olympic_Barbell.jpg',
+      attachmentSize: '1.6 MB',
+      attachmentCaption:
+        'Dokumentasi kelengkungan batang Olympic Barbell 20KG (SER: BAR-SDR-088).',
+      chronology:
+        'Unit barbell ditarik dari area squat rack (Hold gym use) karena batang tidak presisi dan berisiko mencederai pergelangan member.',
+      zoneImpact: 'Zona alat: Powerlifting Platform · Dampak: Hold gym use (1 bar)',
+      vendorName: 'Eleiko Sport Distributor',
+      slaNote: 'Penggantian unit baru.',
+      decision: 'Disetujui',
+      estimatedArrival: 'TERKIRIM',
+      targetDate: '2024-10-18',
+      bmEstimateSub: 'TERKIRIM',
+      gmNote:
+        'Barbell pengganti Eleiko Sport Training sudah tiba di pos satpam Sudirman. Harap sign delivery order.',
+      bmPendingNote: '',
+      gmDecidedBy: null,
+      defaultDecision: 'Disetujui',
+      defaultEstimate: 'TERKIRIM',
+      defaultTargetDate: '2024-10-18',
+      defaultNote:
+        'Barbell pengganti Eleiko Sport Training sudah tiba di pos satpam Sudirman. Harap sign delivery order.',
+      timeline: [
+        {
+          tag: 'Incoming',
+          tone: '',
+          text: 'Laporan dibuat oleh BM Mulyono (#DMG-038)',
+          time: '12 Okt 2024 · 09:20:00'
+        },
+        {
+          tag: 'Approved',
+          tone: 'approved',
+          text: 'Disetujui oleh GM D. Hermanto — Unit pengganti Eleiko dikirim.',
+          time: '13 Okt 2024 · 10:00:00'
+        }
+      ]
+    }
+  ];
+
+  // GM06 Centralized Branch Ideas & Feedback Dataset (Synced ready for BM06)
+  const INITIAL_BRANCH_IDEAS = [
+    {
+      id: 'IDE-2024-018',
+      branchShort: 'Cab. Sudirman',
+      branchName: 'Sudirman',
+      status: 'Belum Dibalas',
+      cardTitle: 'PENYESUAIAN JAM OPERASIONAL',
+      detailTitle: 'Penyesuaian Jam Operasional Cabang',
+      excerpt:
+        'Perpanjangan jam buka pada hari kerja untuk mengakomodasi member setelah pulang kantor.',
+      reporterName: 'Hendra Wijaya',
+      reporterFull: 'Hendra Wijaya (BM)',
+      category: 'Operasional',
+      dateShort: '24 Okt 2024',
+      submittedAt: '24 Okt 2024, 08:30 WIB',
+      descriptionParagraphs: [
+        'Mengusulkan perpanjangan jam operasional cabang Sudirman dari pukul 21.00 menjadi 22.00 pada Senin–Jumat.',
+        'Banyak member baru dapat berlatih setelah pukul 20.00. Penyesuaian ini diharapkan memberi waktu latihan yang lebih leluasa tanpa mengubah jadwal akhir pekan.'
+      ],
+      selectedReplyStatus: 'Ditanggapi',
+      gmReplyText: '',
+      draftReplyText: '',
+      respondedAt: null,
+      history: [
+        { ts: '24 Okt 2024 · 08:30 WIB', text: 'Ide dikirim oleh BM Hendra Wijaya.' },
+        { ts: '24 Okt 2024 · 08:30 WIB', text: 'Status: Belum dibalas. Menunggu respons GM.' }
+      ]
+    },
+    {
+      id: 'IDE-2024-017',
+      branchShort: 'Cab. BSD City',
+      branchName: 'BSD City',
+      status: 'Belum Dibalas',
+      cardTitle: 'SURVEI KEPUASAN MEMBER',
+      detailTitle: 'Survei Kepuasan Member Pasca Latihan',
+      excerpt:
+        'Formulir evaluasi singkat setelah sesi latihan untuk meningkatkan kualitas layanan member.',
+      reporterName: 'Rizky Ananda',
+      reporterFull: 'Rizky Ananda (BM)',
+      category: 'Layanan Member',
+      dateShort: '23 Okt 2024',
+      submittedAt: '23 Okt 2024, 16:15 WIB',
+      descriptionParagraphs: [
+        'Mengusulkan pemasangan QR code survei kepuasan 3 pertanyaan di meja resepsionis dan area loker Cabang BSD City.',
+        'Umpan balik mingguan akan membantu evaluasi kebersihan fasilitas serta keramahan staf operasional secara terukur.'
+      ],
+      selectedReplyStatus: 'Diterima',
+      gmReplyText: '',
+      draftReplyText: '',
+      respondedAt: null,
+      history: [
+        { ts: '23 Okt 2024 · 16:15 WIB', text: 'Ide dikirim oleh BM Rizky Ananda.' },
+        { ts: '23 Okt 2024 · 16:15 WIB', text: 'Status: Belum dibalas. Menunggu respons GM.' }
+      ]
+    },
+    {
+      id: 'IDE-2024-016',
+      branchShort: 'Cab. Bandung 01',
+      branchName: 'Bandung 01',
+      status: 'Diterima',
+      cardTitle: 'PENAMBAHAN LOKER MEMBER',
+      detailTitle: 'Penambahan Loker Penyimpanan Member',
+      excerpt:
+        'Usulan penambahan loker untuk mengurangi antrean penyimpanan barang pada jam sibuk.',
+      reporterName: 'Fajar Santoso',
+      reporterFull: 'Fajar Santoso (BM)',
+      category: 'Fasilitas',
+      dateShort: '22 Okt 2024',
+      submittedAt: '22 Okt 2024, 10:10 WIB',
+      descriptionParagraphs: [
+        'Okupansi loker pria dan wanita mencapai 98% pada jam puncak pukul 18.00–20.30 di Cabang Bandung 01.',
+        'Mengusulkan penambahan 2 modul loker baru (30 pintu) di koridor ruang ganti utama.'
+      ],
+      selectedReplyStatus: 'Diterima',
+      gmReplyText:
+        'Usulan disetujui. Pengadaan 30 pintu loker tambahan dialokasikan ke anggaran fasilitas Cabang Bandung 01 bulan November 2024.',
+      draftReplyText: '',
+      respondedAt: '22 Okt 2024 · 15:40 WIB',
+      history: [
+        { ts: '22 Okt 2024 · 10:10 WIB', text: 'Ide dikirim oleh BM Fajar Santoso.' },
+        {
+          ts: '22 Okt 2024 · 15:40 WIB',
+          text: 'GM D. Hermanto memperbarui status menjadi Diterima beserta arahan pengadaan.'
+        }
+      ]
+    },
+    {
+      id: 'IDE-2024-015',
+      branchShort: 'Cab. Depok',
+      branchName: 'Depok',
+      status: 'Ditolak',
+      cardTitle: 'KELAS LATIHAN TENGAH MALAM',
+      detailTitle: 'Program Kelas Latihan Tengah Malam',
+      excerpt:
+        'Usulan program latihan malam dengan pendampingan instruktur khusus.',
+      reporterName: 'Dian Pratama',
+      reporterFull: 'Dian Pratama (BM)',
+      category: 'Program Baru',
+      dateShort: '21 Okt 2024',
+      submittedAt: '21 Okt 2024, 13:20 WIB',
+      descriptionParagraphs: [
+        'Mengusulkan pembukaan sesi kelas kelompok pukul 22.30–23.45 setiap Jumat dan Sabtu malam di Cabang Depok.',
+        'Membutuhkan penugasan lembur 2 instruktur tetap dan perpanjangan operasional AC gedung.'
+      ],
+      selectedReplyStatus: 'Ditolak',
+      gmReplyText:
+        'Belum dapat disetujui karena pembatasan jam akses pengelola gedung Depok pukul 22.00 serta rasio biaya utilitas malam.',
+      draftReplyText: '',
+      respondedAt: '21 Okt 2024 · 17:05 WIB',
+      history: [
+        { ts: '21 Okt 2024 · 13:20 WIB', text: 'Ide dikirim oleh BM Dian Pratama.' },
+        {
+          ts: '21 Okt 2024 · 17:05 WIB',
+          text: 'GM D. Hermanto memperbarui status menjadi Ditolak.'
+        }
+      ]
+    }
+  ];
 
   // All 7 Branches (Sum = 12,450 Total Global, 8,920 Active Global = 71.6%)
   const BRANCHES = [
@@ -1043,7 +1857,67 @@
 
     // BM01 Registration Draft
     pendingRegistration: null,
-    uploadedPhotoDataUrl: null
+    uploadedPhotoDataUrl: null,
+
+    // GM01 (Manajemen Cabang) & GM02 (Manajemen SDM & BM) State
+    gmBranches: INITIAL_GM_BRANCHES.map((b) => Object.assign({}, b)),
+    gm01Search: '',
+    gm01StatusFilter: 'all', // 'all' | 'Aktif Berjalan' | 'Persiapan Buka' | 'Renovasi'
+    gm01Page: 1,
+    gm01PageSize: 4,
+    gm01ShowAll: false,
+    gm01EditingBranchId: null,
+    nextBranchSeq: 7,
+
+    gmBMRoster: INITIAL_BM_ROSTER.map((m) => Object.assign({}, m)),
+    gmBMAuditLogs: INITIAL_BM_AUDIT_LOGS.map((l) => Object.assign({}, l)),
+    gm02ShowAllRoster: false,
+    gm02ProfileBMId: null,
+    gm02AssignBMId: null,
+    gm02UploadedPhotoUrl: null,
+    nextBMSeq: 9,
+
+    // GM05 (Laporan Kerusakan Alat) & GM06 (Ide & Masukan Cabang) Centralized State
+    damageReports: INITIAL_DAMAGE_REPORTS.map((r) =>
+      Object.assign({}, r, {
+        timeline: r.timeline.map((t) => Object.assign({}, t))
+      })
+    ),
+    branchIdeas: INITIAL_BRANCH_IDEAS.map((i) =>
+      Object.assign({}, i, {
+        descriptionParagraphs: i.descriptionParagraphs.slice(),
+        history: i.history.map((h) => Object.assign({}, h))
+      })
+    ),
+    gmLaporanTab: 'kerusakan', // 'kerusakan' | 'ide'
+    gm05Search: '',
+    gm05SelectedId: '#REP-2024-089',
+    gm05DecisionChoice: 'Disetujui', // 'Disetujui' | 'Ditolak'
+    gm05FormLoadedForId: null,
+
+    gm06Category: 'Semua',
+    gm06StatusFilter: 'Semua',
+    gm06Search: '',
+    gm06SelectedId: 'IDE-2024-018',
+    gm06ReplyStatusChoice: 'Ditanggapi', // 'Diterima' | 'Ditolak' | 'Ditanggapi'
+    gm06FormLoadedForId: null,
+
+    // BM05 (Laporan Kerusakan Alat) & BM06 (Ide & Masukan Cabang) UI State
+    bmLaporanTab: 'kerusakan', // 'kerusakan' | 'ide'
+    bm05UrgencyFilter: 'Semua', // 'Semua' | 'Tinggi' | 'Sedang' | 'Rendah'
+    bm05Search: '',
+    bm05Page: 1,
+    bm05PageSize: 8,
+    bm05PendingFile: null,
+    nextDamageSeq: 43,
+
+    bm06PendingFile: null,
+    bm06HistoryFilter: 'Semua',
+    nextIdeaSeq: 19,
+
+    // Green Success Modal Return Target & Role
+    greenSuccessTargetMenu: 'manajemen-cabang',
+    greenSuccessTargetRole: 'GM'
   };
 
   /* ------------------------------------------------------------------------
@@ -1318,16 +2192,36 @@
 
     // Main View Visibility
     const viewGM = $('view-gm-monitoring');
+    const viewGMCabang = $('view-gm-cabang');
+    const viewGMSdm = $('view-gm-sdm');
+    const viewGMLaporan = $('view-gm-laporan');
     const viewBM = $('view-bm-monitoring');
     const viewBMReg = $('view-bm-pendaftaran');
+    const viewBMLaporan = $('view-bm-laporan');
     const viewSec = $('view-secondary-module');
 
     viewGM.classList.add('hidden');
+    viewGMCabang.classList.add('hidden');
+    viewGMSdm.classList.add('hidden');
+    viewGMLaporan.classList.add('hidden');
     viewBM.classList.add('hidden');
     viewBMReg.classList.add('hidden');
+    viewBMLaporan.classList.add('hidden');
     viewSec.classList.add('hidden');
 
-    if (state.activeMenu !== 'monitoring') {
+    if (isGM && state.activeMenu === 'manajemen-cabang') {
+      viewGMCabang.classList.remove('hidden');
+      renderGM01View();
+    } else if (isGM && state.activeMenu === 'manajemen-sdm') {
+      viewGMSdm.classList.remove('hidden');
+      renderGM02View();
+    } else if (isGM && state.activeMenu === 'laporan-permintaan') {
+      viewGMLaporan.classList.remove('hidden');
+      renderGMLaporanView();
+    } else if (!isGM && state.activeMenu === 'laporan-cabang') {
+      viewBMLaporan.classList.remove('hidden');
+      renderBMLaporanView();
+    } else if (state.activeMenu !== 'monitoring') {
       viewSec.classList.remove('hidden');
       renderSecondaryModule();
     } else if (isGM) {
@@ -1356,14 +2250,6 @@
 
   function handleSidebarClick(menuId) {
     closeAllPopovers();
-    // Smart shortcut: "Manajemen Cabang" in GM can open AC2 Perbandingan Antar Cabang directly or secondary view
-    if (state.role === 'GM' && menuId === 'manajemen-cabang') {
-      state.activeMenu = 'monitoring';
-      state.gmTab = 'perbandingan';
-      renderShell();
-      showToast('Membuka Perbandingan & Manajemen Antar Cabang');
-      return;
-    }
     state.activeMenu = menuId;
     if (menuId === 'monitoring' && state.role === 'BM') {
       state.bmView = 'monitoring';
@@ -1374,9 +2260,21 @@
   function renderSecondaryModule() {
     const item = SIDEBAR_MENUS[state.role].find((m) => m.id === state.activeMenu);
     const bmName = getActiveBMBranchProfile().name.toUpperCase();
+    const descEl = $('sec-module-desc');
+
+    if (state.role === 'GM' && state.activeMenu === 'laporan-permintaan') {
+      $('sec-module-role').textContent = 'GENERAL MANAGER · GM05 & GM06';
+      $('sec-module-title').textContent = 'Laporan & Permintaan';
+      descEl.textContent =
+        'Modul Laporan Operasional, Permintaan Anggaran/Perbaikan Alat (GM05), serta Ide & Masukan Cabang (GM06) telah disiapkan dan akan diimplementasikan pada tahap pengembangan berikutnya.';
+      return;
+    }
+
     $('sec-module-role').textContent =
       state.role === 'GM' ? 'GENERAL MANAGER · MODUL SISTEM' : `BRANCH MANAGER · ${bmName}`;
     $('sec-module-title').textContent = item ? item.label : 'Modul Sistem';
+    descEl.textContent =
+      'Modul ini terhubung dengan ekosistem Gladius Management Dashboard. Silakan gunakan menu Monitoring Member, Manajemen Cabang (GM01), atau Manajemen SDM & BM (GM02).';
   }
 
   /* ------------------------------------------------------------------------
@@ -2352,6 +3250,1386 @@
   }
 
   /* ------------------------------------------------------------------------
+     7B. RENDER & CONTROLLERS: GM01 (MANAJEMEN CABANG) & GM02 (SDM & BM)
+     ------------------------------------------------------------------------ */
+  function pad2(num) {
+    return String(num).padStart(2, '0');
+  }
+
+  function getInitialsFromName(fullName) {
+    const clean = fullName.split(',')[0].trim();
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'BM';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function generateBranchCodeFromCity(cityStr, seqNum) {
+    const c = cityStr.trim().toLowerCase();
+    let code = 'GLD';
+    if (c.includes('jakarta')) code = 'JKT';
+    else if (c.includes('surabaya')) code = 'SBY';
+    else if (c.includes('bandung')) code = 'BDG';
+    else if (c.includes('semarang')) code = 'SMG';
+    else if (c.includes('medan')) code = 'MDN';
+    else if (c.includes('makassar')) code = 'MKS';
+    else if (c.includes('bali') || c.includes('denpasar')) code = 'BLI';
+    else if (c.includes('yogya') || c.includes('jogja')) code = 'YGY';
+    else {
+      const letters = cityStr.replace(/[^a-zA-Z]/g, '').toUpperCase();
+      code = (letters.slice(0, 3) || 'GLD').padEnd(3, 'X');
+    }
+    return `CB-${code}-${String(seqNum).padStart(3, '0')}`;
+  }
+
+  function getUnassignedBranchesSummary(includeActionNote) {
+    const unassigned = state.gmBranches.filter((b) => !b.bmId);
+    if (unassigned.length === 0) {
+      return 'Seluruh cabang telah memiliki BM aktif';
+    }
+    const tags = unassigned.slice(0, 3).map((b) => b.shortLocTag || b.cityGroup || b.city);
+    if (unassigned.length > 3) {
+      tags.push(`+${unassigned.length - 3} lainnya`);
+    }
+    if (includeActionNote) {
+      tags.push('Perlu tindakan');
+    }
+    return tags.join(' · ');
+  }
+
+  function showGreenSuccessModal(titleText, buttonText, targetMenuId, targetRole) {
+    $('gm-green-success-title').textContent = titleText;
+    $('btn-gm-green-success-ok').textContent = buttonText;
+    state.greenSuccessTargetMenu = targetMenuId || state.activeMenu;
+    state.greenSuccessTargetRole = targetRole || state.role;
+    $('gm-green-success-modal').classList.remove('hidden');
+  }
+
+  function renderGM01View() {
+    const all = state.gmBranches;
+    const totalCount = all.length;
+    const unassignedCount = all.filter((b) => !b.bmId).length;
+    const totalLockers = all.reduce((sum, b) => sum + (Number(b.lockers) || 0), 0);
+
+    const uniqueCities = new Set(
+      all.map((b) => (b.cityGroup || b.city || '').trim().toLowerCase()).filter(Boolean)
+    ).size;
+    const aktifCount = all.filter((b) => b.status === 'Aktif Berjalan').length;
+    const persiapanCount = all.filter((b) => b.status === 'Persiapan Buka').length;
+    const maintCount = all.filter((b) => b.status.startsWith('Renovasi')).length;
+
+    // Update 3 KPI Cards
+    $('gm01-kpi-total').textContent = `${pad2(totalCount)} unit fisik`;
+    $('gm01-kpi-total-sub').textContent = `${uniqueCities} kota · ${aktifCount} aktif · ${persiapanCount} persiapan · ${maintCount} maintenance`;
+    $('gm01-kpi-unassigned').textContent = `${pad2(unassignedCount)} lokasi`;
+    $('gm01-kpi-unassigned-sub').textContent = getUnassignedBranchesSummary(true);
+    $('gm01-kpi-lockers').textContent = `${formatNumberCommas(totalLockers)} slot`;
+
+    // Highlight active status filter pill
+    document.querySelectorAll('[data-gm01-status]').forEach((btn) => {
+      btn.classList.toggle(
+        'active',
+        btn.getAttribute('data-gm01-status') === state.gm01StatusFilter
+      );
+    });
+
+    // Filter branches
+    const q = state.gm01Search.trim().toLowerCase();
+    const filtered = all.filter((b) => {
+      const matchStatus =
+        state.gm01StatusFilter === 'all' ||
+        (state.gm01StatusFilter === 'Renovasi'
+          ? b.status.startsWith('Renovasi')
+          : b.status === state.gm01StatusFilter);
+
+      if (!matchStatus) return false;
+      if (!q) return true;
+
+      const bm = b.bmId ? state.gmBMRoster.find((m) => m.id === b.bmId) : null;
+      const bmName = bm ? (bm.tableDisplayName || bm.name).toLowerCase() : '';
+      return (
+        b.name.toLowerCase().includes(q) ||
+        b.code.toLowerCase().includes(q) ||
+        b.city.toLowerCase().includes(q) ||
+        b.address.toLowerCase().includes(q) ||
+        bmName.includes(q)
+      );
+    });
+
+    const isFiltered = Boolean(q) || state.gm01StatusFilter !== 'all';
+    const effectivePageSize = state.gm01ShowAll || isFiltered ? Math.max(1, filtered.length) : state.gm01PageSize;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / effectivePageSize));
+    if (state.gm01Page > totalPages) state.gm01Page = totalPages;
+
+    const startIdx = (state.gm01Page - 1) * effectivePageSize;
+    const visibleRows = filtered.slice(startIdx, startIdx + effectivePageSize);
+
+    $('gm01-count-badge').textContent = `${visibleRows.length} dari ${totalCount} cabang`;
+    $('gm01-foot-summary').textContent = `Menampilkan ${visibleRows.length} dari ${totalCount} Cabang Terdaftar`;
+
+    const tbody = $('gm01-table-body');
+    if (visibleRows.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="center" style="padding: 28px; color: var(--text-secondary);">
+            Tidak ada cabang gym yang cocok dengan kata kunci atau filter status.
+          </td>
+        </tr>`;
+    } else {
+      tbody.innerHTML = visibleRows
+        .map((b) => {
+          const assignedBM = b.bmId ? state.gmBMRoster.find((m) => m.id === b.bmId) : null;
+          const isAssigned = Boolean(assignedBM);
+          const bmTitle = isAssigned
+            ? assignedBM.tableDisplayName || assignedBM.name
+            : b.unassignedTitle || 'Belum Ditugaskan';
+          const bmSub = isAssigned
+            ? `${assignedBM.id} · ${assignedBM.tenure}`
+            : b.unassignedSub || 'Lowongan Terbuka';
+
+          return `
+            <tr>
+              <td>
+                <div class="gm01-cell-title">${escapeHtml(b.seq)} · ${escapeHtml(b.name)}</div>
+                <div class="gm01-cell-sub">${escapeHtml(b.code)} · ${escapeHtml(b.dateNote)}</div>
+              </td>
+              <td>
+                <div class="gm01-status-wrap">
+                  <span class="gm01-op-label">${escapeHtml(b.status)}</span>
+                  <span class="gm01-alloc-label ${isAssigned ? 'assigned' : 'unassigned'}">
+                    ${isAssigned ? 'Assigned' : 'Unassigned'}
+                  </span>
+                </div>
+              </td>
+              <td>
+                <div class="gm01-cell-title" style="font-weight: 600;">${escapeHtml(bmTitle)}</div>
+                <div class="gm01-cell-sub">${escapeHtml(bmSub)}</div>
+              </td>
+              <td>
+                <div class="gm01-cell-title" style="font-weight: 500;">${escapeHtml(b.address)}</div>
+                <div class="gm01-cell-sub">${escapeHtml(b.phone)}</div>
+              </td>
+              <td class="center">
+                <button type="button" class="btn btn-outline btn-sm" data-gm01-edit="${b.id}">Edit</button>
+              </td>
+            </tr>`;
+        })
+        .join('');
+
+      tbody.querySelectorAll('[data-gm01-edit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openGM01BranchModal(btn.getAttribute('data-gm01-edit'));
+        });
+      });
+    }
+
+    // Pagination controls
+    const pageBtnsEl = $('gm01-pagination-btns');
+    if (isFiltered) {
+      pageBtnsEl.innerHTML = `<button type="button" class="page-btn" id="btn-gm01-clear-filter">Reset Filter</button>`;
+      $('btn-gm01-clear-filter').addEventListener('click', () => {
+        state.gm01Search = '';
+        state.gm01StatusFilter = 'all';
+        $('gm01-search-input').value = '';
+        state.gm01Page = 1;
+        renderGM01View();
+      });
+    } else {
+      const realTotalPages = Math.max(1, Math.ceil(filtered.length / state.gm01PageSize));
+      let html = '';
+      if (!state.gm01ShowAll && realTotalPages > 1) {
+        html += `<button type="button" class="page-btn" data-gm01-page="${state.gm01Page - 1}" ${state.gm01Page <= 1 ? 'disabled' : ''}>Prev</button>`;
+        for (let p = 1; p <= realTotalPages; p++) {
+          html += `<button type="button" class="page-btn ${p === state.gm01Page ? 'active' : ''}" data-gm01-page="${p}">${p}</button>`;
+        }
+        html += `<button type="button" class="page-btn" data-gm01-page="${state.gm01Page + 1}" ${state.gm01Page >= realTotalPages ? 'disabled' : ''}>Next</button>`;
+      }
+      if (filtered.length > state.gm01PageSize) {
+        html += `<button type="button" class="page-btn ${state.gm01ShowAll ? 'active' : ''}" id="btn-gm01-toggle-all">${state.gm01ShowAll ? 'Per Halaman (4)' : `Semua (${totalCount})`}</button>`;
+      }
+      pageBtnsEl.innerHTML = html;
+
+      pageBtnsEl.querySelectorAll('[data-gm01-page]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetP = Number(btn.getAttribute('data-gm01-page'));
+          if (targetP >= 1 && targetP <= realTotalPages) {
+            state.gm01Page = targetP;
+            renderGM01View();
+          }
+        });
+      });
+
+      const toggleAllBtn = $('btn-gm01-toggle-all');
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          state.gm01ShowAll = !state.gm01ShowAll;
+          state.gm01Page = 1;
+          renderGM01View();
+        });
+      }
+    }
+  }
+
+  function isGM01BranchNameConflict(rawName, excludeBranchId) {
+    const norm = rawName.trim().toLowerCase();
+    if (!norm) return false;
+    const strippedInput = norm.replace(/^gladius\s+/i, '').trim();
+    return state.gmBranches.some((b) => {
+      if (excludeBranchId && b.id === excludeBranchId) return false;
+      const bNorm = b.name.trim().toLowerCase();
+      const bStripped = bNorm.replace(/^gladius\s+/i, '').trim();
+      return bNorm === norm || (strippedInput.length >= 4 && bStripped === strippedInput);
+    });
+  }
+
+  function clearGM01FormErrors() {
+    $('gm01-conflict-409').classList.add('hidden');
+    ['nama', 'kota', 'tanggal', 'alamat', 'kontak'].forEach((f) => {
+      $(`gm01-input-${f}`).classList.remove('input-error');
+      const errEl = $(`err-gm01-${f}`);
+      if (errEl) errEl.classList.add('hidden');
+    });
+  }
+
+  function openGM01BranchModal(editBranchId) {
+    clearGM01FormErrors();
+    if (!editBranchId) {
+      state.gm01EditingBranchId = null;
+      $('gm01-modal-title').textContent = 'Tambah Cabang Baru';
+      $('gm01-modal-sub').textContent = 'Form Registrasi';
+      $('gm01-unit-baru-badge').classList.remove('hidden');
+      $('gm01-status-wrap').classList.add('hidden');
+      $('form-gm01-branch').reset();
+      $('gm01-input-status').value = 'Persiapan Buka';
+    } else {
+      const branch = state.gmBranches.find((b) => b.id === editBranchId);
+      if (!branch) return;
+      state.gm01EditingBranchId = branch.id;
+      $('gm01-modal-title').textContent = 'Edit Cabang';
+      $('gm01-modal-sub').textContent = `Perbarui parameter entitas ${branch.code}`;
+      $('gm01-unit-baru-badge').classList.add('hidden');
+      $('gm01-status-wrap').classList.remove('hidden');
+
+      $('gm01-input-nama').value = branch.name;
+      $('gm01-input-kota').value = branch.city;
+      $('gm01-input-tanggal').value = branch.targetDate || '2024-12-01';
+      $('gm01-input-alamat').value = branch.address;
+      $('gm01-input-kontak').value = branch.phone;
+      $('gm01-input-loker').value = branch.lockers;
+      $('gm01-input-status').value = branch.status;
+    }
+    $('gm01-branch-modal').classList.remove('hidden');
+  }
+
+  function renderGM02View() {
+    const roster = state.gmBMRoster;
+    const totalBM = roster.length;
+    const bertugasCount = roster.filter((m) => m.status === 'Bertugas').length;
+    const standbyCount = roster.filter((m) => m.status === 'Standby').length;
+    const unassignedBranches = state.gmBranches.filter((b) => !b.bmId);
+
+    // Update 3 KPI Cards
+    $('gm02-kpi-total').textContent = `${pad2(totalBM)} personel`;
+    $('gm02-kpi-total-sub').textContent = `Roster SDM · ${bertugasCount} bertugas · ${standbyCount} standby`;
+    $('gm02-kpi-standby').textContent = `${pad2(standbyCount)} personel`;
+    $('gm02-kpi-unassigned').textContent = `${pad2(unassignedBranches.length)} lokasi`;
+    $('gm02-kpi-unassigned-sub').textContent = getUnassignedBranchesSummary(false);
+
+    // Roster Header Summary & Toggle
+    $('gm02-roster-badge').textContent = `${bertugasCount} Bertugas · ${standbyCount} Standby`;
+    const toggleBtn = $('btn-gm02-toggle-roster');
+    toggleBtn.textContent = state.gm02ShowAllRoster
+      ? 'Tampilkan Utama (4)'
+      : `Lihat Semua (${totalBM})`;
+
+    const displayedRoster = state.gm02ShowAllRoster
+      ? roster
+      : roster.filter((m) => m.featured);
+
+    const gridEl = $('gm02-roster-grid');
+    gridEl.innerHTML = displayedRoster
+      .map((m) => {
+        const isBertugas = m.status === 'Bertugas';
+        const assignedBranch = m.branchId
+          ? state.gmBranches.find((b) => b.id === m.branchId)
+          : null;
+        const placeText = isBertugas
+          ? `Cabang: ${m.rosterBranchLabel || (assignedBranch ? assignedBranch.name : '-')}`
+          : 'Status: Belum Ditugaskan';
+
+        const avatarInner = m.photoUrl
+          ? `<img src="${m.photoUrl}" alt="${escapeHtml(m.name)}" />`
+          : escapeHtml(m.initials);
+
+        const actionsHtml = isBertugas
+          ? `
+            <button type="button" class="btn btn-outline btn-sm" data-gm02-profile="${m.id}">Profil</button>
+            <button type="button" class="btn btn-outline btn-sm" data-gm02-assign="${m.id}">Mutasi</button>`
+          : `
+            <button type="button" class="btn btn-primary btn-sm" data-gm02-assign="${m.id}">Tugaskan</button>
+            <button type="button" class="btn btn-outline btn-sm" data-gm02-profile="${m.id}">Detail</button>`;
+
+        return `
+          <article class="bm-roster-card">
+            <div class="bm-roster-top">
+              <div class="bm-roster-ident">
+                <div class="bm-initials-box">${avatarInner}</div>
+                <span class="bm-code-tag">${escapeHtml(m.id)}</span>
+              </div>
+              <span class="${isBertugas ? 'badge-bertugas' : 'badge-standby'}">${escapeHtml(m.status)}</span>
+            </div>
+
+            <div>
+              <h3 class="bm-roster-name">${escapeHtml(m.name)}</h3>
+              <div class="bm-roster-place">${escapeHtml(placeText)}</div>
+            </div>
+
+            <div class="bm-roster-actions">
+              ${actionsHtml}
+            </div>
+          </article>`;
+      })
+      .join('');
+
+    gridEl.querySelectorAll('[data-gm02-profile]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openGM02ProfileModal(btn.getAttribute('data-gm02-profile'));
+      });
+    });
+
+    gridEl.querySelectorAll('[data-gm02-assign]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openGM02AssignModal(btn.getAttribute('data-gm02-assign'));
+      });
+    });
+
+    // Audit Trail Table
+    const totalLogs = state.gmBMAuditLogs.length;
+    const shownLogs = state.gmBMAuditLogs.slice(0, Math.max(4, totalLogs - 1));
+    $('gm02-audit-summary').textContent = `Menampilkan ${shownLogs.length} dari total ${totalLogs} riwayat penugasan resmi`;
+
+    $('gm02-audit-body').innerHTML = shownLogs
+      .map(
+        (log) => `
+        <tr>
+          <td>
+            <div class="gm01-cell-title" style="font-weight: 500;">${escapeHtml(log.date)}</div>
+            <div class="gm01-cell-sub">${escapeHtml(log.time)}</div>
+          </td>
+          <td>
+            <div class="gm01-cell-title" style="font-weight: 600;">${escapeHtml(log.bmName)}</div>
+            <div class="gm01-cell-sub">(${escapeHtml(log.bmId)})</div>
+          </td>
+          <td style="font-weight: 500;">${escapeHtml(log.mutation)}</td>
+          <td>${escapeHtml(log.skStatus)}</td>
+          <td style="color: var(--text-secondary); font-weight: 500;">${escapeHtml(log.auth)}</td>
+        </tr>`
+      )
+      .join('');
+  }
+
+  function openGM02ProfileModal(bmId) {
+    const bm = state.gmBMRoster.find((m) => m.id === bmId);
+    if (!bm) return;
+    state.gm02ProfileBMId = bm.id;
+
+    const isBertugas = bm.status === 'Bertugas';
+    const assignedBranch = bm.branchId
+      ? state.gmBranches.find((b) => b.id === bm.branchId)
+      : null;
+    const placementLabel = isBertugas && assignedBranch
+      ? `${assignedBranch.name} (${assignedBranch.code})`
+      : 'Standby · Belum Ditugaskan';
+
+    const avatarHtml = bm.photoUrl
+      ? `<img src="${bm.photoUrl}" alt="${escapeHtml(bm.name)}" />`
+      : escapeHtml(bm.initials);
+
+    $('gm02-profile-body').innerHTML = `
+      <div class="bm-modal-profile-top">
+        <div class="bm-modal-avatar">${avatarHtml}</div>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <span class="bm-code-tag">${escapeHtml(bm.id)} · ${escapeHtml(bm.tenure)}</span>
+            <span class="${isBertugas ? 'badge-bertugas' : 'badge-standby'}">${escapeHtml(bm.status)}</span>
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 800; margin-top: 4px;">${escapeHtml(bm.tableDisplayName || bm.name)}</h3>
+          <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px;">${escapeHtml(placementLabel)}</div>
+        </div>
+      </div>
+
+      <div class="confirm-summary-card">
+        <div class="confirm-row">
+          <span class="confirm-row-label">ID Personel</span>
+          <span class="confirm-row-val">${escapeHtml(bm.id)}</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-row-label">NIK</span>
+          <span class="confirm-row-val">${escapeHtml(bm.nik)}</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-row-label">No. Telepon</span>
+          <span class="confirm-row-val">${escapeHtml(bm.phone)}</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-row-label">Alamat</span>
+          <span class="confirm-row-val">${escapeHtml(bm.address)}</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-row-label">Status Penempatan</span>
+          <span class="confirm-row-val" style="color: ${isBertugas ? 'var(--primary)' : 'var(--status-pos-text)'};">${escapeHtml(placementLabel)}</span>
+        </div>
+      </div>`;
+
+    $('btn-action-from-profile').textContent = isBertugas ? 'Mutasi Cabang' : 'Tugaskan BM';
+    $('gm02-profile-modal').classList.remove('hidden');
+  }
+
+  function openGM02AssignModal(bmId) {
+    const bm = state.gmBMRoster.find((m) => m.id === bmId);
+    if (!bm) return;
+    state.gm02AssignBMId = bm.id;
+
+    $('gm02-profile-modal').classList.add('hidden');
+    $('err-gm02-assign-branch').classList.add('hidden');
+    $('gm02-assign-branch-select').classList.remove('input-error');
+
+    const isMutasi = bm.status === 'Bertugas' && bm.branchId;
+    const oldBranch = isMutasi ? state.gmBranches.find((b) => b.id === bm.branchId) : null;
+
+    $('gm02-assign-title').textContent = isMutasi ? 'Penugasan & Mutasi BM' : 'Penugasan BM';
+    $('gm02-assign-bm-name').value = bm.name;
+
+    const noteEl = $('gm02-assign-mutasi-note');
+    if (isMutasi && oldBranch) {
+      noteEl.textContent = `Saat ini memimpin ${oldBranch.name} (${oldBranch.code}). Sesuai aturan 1 BM = 1 Cabang, cabang asal akan otomatis menjadi Unassigned setelah mutasi disimpan.`;
+      noteEl.classList.remove('hidden');
+    } else {
+      noteEl.classList.add('hidden');
+    }
+
+    // Populate dropdown ONLY with Unassigned branches (1 Cabang = 1 BM)
+    const unassignedBranches = state.gmBranches.filter((b) => !b.bmId);
+    const selectEl = $('gm02-assign-branch-select');
+    const submitBtn = $('btn-submit-gm02-assign');
+
+    if (unassignedBranches.length === 0) {
+      selectEl.innerHTML = `<option value="">-- Tidak ada cabang kosong (Unassigned) --</option>`;
+      selectEl.disabled = true;
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.55';
+    } else {
+      selectEl.disabled = false;
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '';
+      selectEl.innerHTML =
+        `<option value="">Pilih cabang tujuan (Unassigned)...</option>` +
+        unassignedBranches
+          .map(
+            (b) =>
+              `<option value="${b.id}">${escapeHtml(b.seq)} · ${escapeHtml(b.name)} (${escapeHtml(b.code)} · ${escapeHtml(b.status)})</option>`
+          )
+          .join('');
+    }
+
+    $('gm02-assign-modal').classList.remove('hidden');
+  }
+
+  /* ------------------------------------------------------------------------
+     7B. RENDER: GENERAL MANAGER — LAPORAN & PERMINTAAN (GM05 & GM06)
+     ------------------------------------------------------------------------ */
+  function getGM05StatusBadgeClass(status) {
+    if (status === 'Disetujui') return 'badge badge-pos';
+    if (status === 'Ditolak') return 'badge badge-neg';
+    return 'badge badge-warn';
+  }
+
+  function getGM05UrgencyBadgeClass(urgency) {
+    if (urgency === 'Urgensi Tinggi') return 'badge badge-neg';
+    if (urgency === 'Urgensi Sedang') return 'badge badge-primary';
+    return 'badge badge-pos';
+  }
+
+  function getGM06StatusBadgeClass(status) {
+    if (status === 'Diterima') return 'badge badge-pos';
+    if (status === 'Ditolak') return 'badge badge-neg';
+    if (status === 'Ditanggapi') return 'badge badge-tint';
+    return 'badge badge-warn';
+  }
+
+  function renderGMLaporanView() {
+    const isKerusakan = state.gmLaporanTab === 'kerusakan';
+
+    // Shared Sub-tab Dynamic Badge Counters
+    const pendingDamageCount = state.damageReports.filter(
+      (r) => r.status === 'Pending Review'
+    ).length;
+    const unrepliedIdeaCount = state.branchIdeas.filter(
+      (i) => i.status === 'Belum Dibalas'
+    ).length;
+
+    $('gm05-tab-pending-count').textContent = String(pendingDamageCount);
+    $('gm06-tab-unreplied-count').textContent = String(unrepliedIdeaCount);
+
+    // Sub-tab active highlight & section visibility
+    $('btn-subtab-kerusakan').classList.toggle('active', isKerusakan);
+    $('btn-subtab-ide').classList.toggle('active', !isKerusakan);
+
+    $('gm06-page-header').classList.toggle('hidden', isKerusakan);
+    $('gm05-kpi-grid').classList.toggle('hidden', !isKerusakan);
+    $('gm06-kpi-grid').classList.toggle('hidden', isKerusakan);
+    $('gm05-panel-kerusakan').classList.toggle('hidden', !isKerusakan);
+    $('gm06-panel-ide').classList.toggle('hidden', isKerusakan);
+
+    // Keep both tabs' KPI numbers fresh
+    renderGM05KPIs();
+    renderGM06KPIs();
+
+    if (isKerusakan) {
+      renderGM05Tab();
+    } else {
+      renderGM06Tab();
+    }
+  }
+
+  function renderGM05KPIs() {
+    const totalReports = state.damageReports.length;
+    const pendingCount = state.damageReports.filter(
+      (r) => r.status === 'Pending Review'
+    ).length;
+
+    $('gm05-kpi-pending').textContent = `${pad2(pendingCount)} unit`;
+    $('gm05-kpi-sla').textContent = '18.4 jam';
+    $('gm05-kpi-total').textContent = `${pad2(totalReports)} laporan`;
+  }
+
+  function syncGM05DecisionChoiceUI() {
+    const isApprove = state.gm05DecisionChoice === 'Disetujui';
+
+    $('btn-gm05-choice-approve').classList.toggle('selected', isApprove);
+    $('btn-gm05-choice-reject').classList.toggle('selected', !isApprove);
+
+    const approveFields = $('gm05-approve-fields');
+    if (isApprove) {
+      approveFields.classList.remove('hidden');
+      approveFields.style.display = 'flex';
+      $('gm05-note-label').innerHTML = 'Catatan / Arahan GM';
+      $('gm05-note-req-tag').textContent = 'Opsional';
+      $('gm05-note-req-tag').style.color = '';
+      $('gm05-note-req-tag').style.fontWeight = '';
+      $('gm05-input-catatan').placeholder =
+        'Tuliskan catatan anggaran atau arahan teknis (opsional)...';
+      $('gm05-input-catatan').classList.remove('input-error');
+      $('err-gm05-catatan').classList.add('hidden');
+    } else {
+      approveFields.classList.add('hidden');
+      approveFields.style.display = 'none';
+      $('gm05-note-label').innerHTML =
+        'Catatan / Arahan GM <span class="req-star">*</span>';
+      $('gm05-note-req-tag').textContent = 'Wajib diisi (Arahan untuk BM)';
+      $('gm05-note-req-tag').style.color = 'var(--status-neg-text)';
+      $('gm05-note-req-tag').style.fontWeight = '700';
+      $('gm05-input-catatan').placeholder =
+        'Wajib diisi: tuliskan alasan penolakan & petunjuk tindak lanjut untuk Branch Manager...';
+      $('gm05-input-estimasi').classList.remove('input-error');
+      $('err-gm05-estimasi').classList.add('hidden');
+      $('gm05-input-target-date').classList.remove('input-error');
+      $('err-gm05-target-date').classList.add('hidden');
+    }
+  }
+
+  function clearGM05ValidationErrors() {
+    ['estimasi', 'target-date', 'catatan'].forEach((field) => {
+      $(`gm05-input-${field}`).classList.remove('input-error');
+      $(`err-gm05-${field}`).classList.add('hidden');
+    });
+  }
+
+  function loadGM05DecisionForm(ticket) {
+    if (!ticket) return;
+    state.gm05FormLoadedForId = ticket.id;
+    state.gm05DecisionChoice = ticket.decision || 'Disetujui';
+    $('gm05-input-estimasi').value =
+      ticket.estimatedArrival !== undefined
+        ? ticket.estimatedArrival
+        : ticket.defaultEstimate || '';
+    $('gm05-input-target-date').value =
+      ticket.targetDate !== undefined
+        ? ticket.targetDate
+        : ticket.defaultTargetDate || '';
+    $('gm05-input-catatan').value =
+      ticket.gmNote !== undefined ? ticket.gmNote : ticket.defaultNote || '';
+
+    $('gm05-vendor-sla-note').innerHTML =
+      `Vendor terpilih: ${escapeHtml(ticket.vendorName || 'Vendor Resmi Gladius')}<br />` +
+      `SLA standar: ${escapeHtml(ticket.slaNote || '7×24 jam kerja.')}`;
+
+    clearGM05ValidationErrors();
+    syncGM05DecisionChoiceUI();
+  }
+
+  function renderGM05Tab() {
+    const all = state.damageReports;
+    const q = state.gm05Search.trim().toLowerCase();
+
+    const filtered = all.filter((r) => {
+      if (!q) return true;
+      return (
+        r.id.toLowerCase().includes(q) ||
+        r.branchShort.toLowerCase().includes(q) ||
+        r.branchFull.toLowerCase().includes(q) ||
+        r.cardTitle.toLowerCase().includes(q) ||
+        r.reporterName.toLowerCase().includes(q)
+      );
+    });
+
+    // Ensure selected ticket stays valid
+    if (
+      filtered.length > 0 &&
+      !filtered.some((r) => r.id === state.gm05SelectedId)
+    ) {
+      state.gm05SelectedId = filtered[0].id;
+    }
+    const selectedTicket =
+      all.find((r) => r.id === state.gm05SelectedId) || all[0];
+
+    $('gm05-shown-badge').textContent = `${filtered.length} ditampilkan`;
+    $('gm05-shown-summary').textContent =
+      `Menampilkan ${filtered.length} dari total ${all.length} riwayat laporan bulan ini.`;
+
+    // Render Left Master Ticket Cards
+    const listEl = $('gm05-ticket-list');
+    if (filtered.length === 0) {
+      listEl.innerHTML = `
+        <div class="section-card" style="padding: 20px; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+          Tidak ada tiket laporan kerusakan yang cocok dengan kata kunci pencarian.
+        </div>`;
+    } else {
+      listEl.innerHTML = filtered
+        .map((r) => {
+          const isSelected = selectedTicket && r.id === selectedTicket.id;
+          return `
+            <button type="button" class="ticket-card ${isSelected ? 'selected' : ''}" data-gm05-ticket="${escapeHtml(r.id)}">
+              <div class="ticket-card-top">
+                <span class="ticket-id">${escapeHtml(r.id)}</span>
+                <span class="${getGM05StatusBadgeClass(r.status)}">${escapeHtml(r.status)}</span>
+              </div>
+              <div class="ticket-card-meta">
+                <span>${escapeHtml(r.branchShort)}</span>
+                <span>${escapeHtml(r.dateShort)}</span>
+              </div>
+              <div class="ticket-title">${escapeHtml(r.cardTitle)}</div>
+              <div class="ticket-excerpt">${escapeHtml(r.excerpt)}</div>
+              <div class="ticket-card-foot" style="margin-top: 2px;">
+                <span class="ticket-bm">BM: ${escapeHtml(r.reporterName)}</span>
+                <span class="${getGM05UrgencyBadgeClass(r.urgency)}">${escapeHtml(r.urgency)}</span>
+              </div>
+            </button>`;
+        })
+        .join('');
+
+      listEl.querySelectorAll('[data-gm05-ticket]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tId = btn.getAttribute('data-gm05-ticket');
+          state.gm05SelectedId = tId;
+          const nextTicket = state.damageReports.find((x) => x.id === tId);
+          loadGM05DecisionForm(nextTicket);
+          renderGM05Tab();
+        });
+      });
+    }
+
+    if (!selectedTicket) return;
+
+    // Render Bottom-Left Timeline Audit & Status Disposisi
+    $('gm05-timeline-list').innerHTML = selectedTicket.timeline
+      .map(
+        (item) => `
+          <div class="timeline-row">
+            <span class="timeline-tag ${escapeHtml(item.tone || '')}">${escapeHtml(item.tag)}</span>
+            <div>
+              <div class="timeline-text">${escapeHtml(item.text)}</div>
+              <div class="timeline-time">${escapeHtml(item.time)}</div>
+            </div>
+          </div>`
+      )
+      .join('');
+
+    // Render Top-Right Ticket Detail Card
+    const detailStatusText =
+      selectedTicket.status === 'Pending Review'
+        ? 'Pending GM Review'
+        : selectedTicket.status;
+
+    $('gm05-ticket-detail-card').innerHTML = `
+      <div class="detail-top-bar">
+        <span class="detail-ticket-code">Disposisi tiket &middot; ${escapeHtml(selectedTicket.id)}</span>
+        <span class="${getGM05StatusBadgeClass(selectedTicket.status)}">${escapeHtml(detailStatusText)}</span>
+      </div>
+
+      <div class="detail-equip-row">
+        <h3 class="detail-equip-name">${escapeHtml(selectedTicket.equipmentName)}</h3>
+        <span class="detail-serial">Serial number: ${escapeHtml(selectedTicket.serialNumber)}</span>
+      </div>
+
+      <div class="detail-meta-2col">
+        <div>
+          <div class="detail-meta-kicker">CABANG</div>
+          <div class="detail-meta-val">${escapeHtml(selectedTicket.branchFull)}</div>
+        </div>
+        <div>
+          <div class="detail-meta-kicker">BM PELAPOR</div>
+          <div class="detail-meta-val">${escapeHtml(selectedTicket.reporterFull)}</div>
+        </div>
+      </div>
+
+      <div class="detail-urgency-row">
+        <span class="${getGM05UrgencyBadgeClass(selectedTicket.urgency)}">${escapeHtml(selectedTicket.urgency)}</span>
+        <span>Tgl. masuk: ${escapeHtml(selectedTicket.submittedAt)}</span>
+      </div>
+
+      <div class="attachment-strip">
+        <div>
+          <div class="attachment-title">Bukti Kerusakan</div>
+          <div class="attachment-meta">${escapeHtml(selectedTicket.attachmentName)} &middot; ${escapeHtml(selectedTicket.attachmentSize)}</div>
+        </div>
+        <button type="button" class="btn-outline-orange" id="btn-gm05-view-attachment">Lihat Lampiran</button>
+      </div>
+
+      <div class="chronology-block">
+        <div class="chronology-title">Kronologi &amp; Indikasi Lapangan</div>
+        <p class="chronology-text">${escapeHtml(selectedTicket.chronology)}</p>
+      </div>
+
+      <div class="zone-impact-bar">${escapeHtml(selectedTicket.zoneImpact)}</div>`;
+
+    const viewAttBtn = $('btn-gm05-view-attachment');
+    if (viewAttBtn) {
+      viewAttBtn.addEventListener('click', () => {
+        openGM05AttachmentModal(selectedTicket.id);
+      });
+    }
+
+    // Load form fields if switching to this ticket for the first time
+    if (state.gm05FormLoadedForId !== selectedTicket.id) {
+      loadGM05DecisionForm(selectedTicket);
+    }
+  }
+
+  function openGM05AttachmentModal(ticketId) {
+    const ticket = state.damageReports.find((r) => r.id === ticketId);
+    if (!ticket) return;
+
+    $('gm05-att-modal-title').textContent = `Bukti Kerusakan · ${ticket.id}`;
+    $('gm05-att-modal-sub').textContent = `${ticket.attachmentName} · ${ticket.attachmentSize} · Terverifikasi Sistem`;
+
+    $('gm05-att-modal-body').innerHTML = `
+      <div class="evidence-visual-frame">
+        <div style="width: 54px; height: 54px; border-radius: 12px; background: rgba(252, 76, 2, 0.2); border: 1px solid rgba(252, 76, 2, 0.45); display: flex; align-items: center; justify-content: center; color: #FC4C02;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+        <div style="font-size: 0.98rem; font-weight: 800;">${escapeHtml(ticket.attachmentName)}</div>
+        <div style="font-size: 0.81rem; color: #D4D4DF; max-width: 440px; line-height: 1.5;">
+          ${escapeHtml(ticket.attachmentCaption || ticket.excerpt)}
+        </div>
+        <span class="badge badge-tint" style="margin-top: 4px;">Resolusi Asli 1920&times;1080 &middot; EXIF Timestamp Valid</span>
+      </div>
+
+      <div class="confirm-summary-card">
+        <div class="confirm-row">
+          <span class="confirm-row-label">Unit &amp; Nomor Seri</span>
+          <span class="confirm-row-val">${escapeHtml(ticket.equipmentName)} (${escapeHtml(ticket.serialNumber)})</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-row-label">Cabang &amp; Pelapor</span>
+          <span class="confirm-row-val">${escapeHtml(ticket.branchFull)} &middot; ${escapeHtml(ticket.reporterFull)}</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-row-label">Waktu Unggah</span>
+          <span class="confirm-row-val">${escapeHtml(ticket.submittedAt)}</span>
+        </div>
+      </div>`;
+
+    $('gm05-attachment-modal').classList.remove('hidden');
+  }
+
+  function renderGM06KPIs() {
+    const all = state.branchIdeas;
+    const total = all.length;
+    const unreplied = all.filter((i) => i.status === 'Belum Dibalas').length;
+    const responded = total - unreplied;
+    const diterima = all.filter((i) => i.status === 'Diterima').length;
+    const ditolak = all.filter((i) => i.status === 'Ditolak').length;
+    const ditanggapi = all.filter((i) => i.status === 'Ditanggapi').length;
+
+    $('gm06-kpi-total').textContent = `${pad2(total)} ide`;
+    $('gm06-kpi-unreplied').textContent = `${pad2(unreplied)} ide`;
+    $('gm06-kpi-responded').textContent = `${pad2(responded)} ide`;
+
+    const subParts = [`${diterima} diterima`, `${ditolak} ditolak`];
+    if (ditanggapi > 0) {
+      subParts.push(`${ditanggapi} ditanggapi`);
+    }
+    $('gm06-kpi-responded-sub').textContent = subParts.join(' / ');
+  }
+
+  function syncGM06ReplyStatusPills() {
+    document.querySelectorAll('[data-gm06-reply-status]').forEach((btn) => {
+      const val = btn.getAttribute('data-gm06-reply-status');
+      btn.classList.toggle('selected', val === state.gm06ReplyStatusChoice);
+    });
+  }
+
+  function loadGM06ReplyForm(idea) {
+    if (!idea) return;
+    state.gm06FormLoadedForId = idea.id;
+    state.gm06ReplyStatusChoice =
+      idea.selectedReplyStatus ||
+      (idea.status !== 'Belum Dibalas' ? idea.status : 'Ditanggapi');
+    $('gm06-input-reply').value =
+      idea.draftReplyText || idea.gmReplyText || '';
+    $('gm06-input-reply').classList.remove('input-error');
+    $('err-gm06-reply').classList.add('hidden');
+    syncGM06ReplyStatusPills();
+  }
+
+  function renderGM06Tab() {
+    const all = state.branchIdeas;
+
+    // Highlight active category pill
+    document.querySelectorAll('[data-gm06-cat]').forEach((btn) => {
+      btn.classList.toggle(
+        'active',
+        btn.getAttribute('data-gm06-cat') === state.gm06Category
+      );
+    });
+
+    $('gm06-status-filter').value = state.gm06StatusFilter;
+
+    const q = state.gm06Search.trim().toLowerCase();
+    const filtered = all.filter((item) => {
+      const matchCat =
+        state.gm06Category === 'Semua' || item.category === state.gm06Category;
+      const matchStatus =
+        state.gm06StatusFilter === 'Semua' ||
+        item.status === state.gm06StatusFilter;
+      const matchQuery =
+        !q ||
+        item.id.toLowerCase().includes(q) ||
+        item.cardTitle.toLowerCase().includes(q) ||
+        item.detailTitle.toLowerCase().includes(q) ||
+        item.branchShort.toLowerCase().includes(q) ||
+        item.branchName.toLowerCase().includes(q) ||
+        item.reporterName.toLowerCase().includes(q);
+      return matchCat && matchStatus && matchQuery;
+    });
+
+    if (
+      filtered.length > 0 &&
+      !filtered.some((i) => i.id === state.gm06SelectedId)
+    ) {
+      state.gm06SelectedId = filtered[0].id;
+    }
+
+    const selectedIdea =
+      all.find((i) => i.id === state.gm06SelectedId) || all[0];
+
+    // Render Left Master Idea List
+    const listEl = $('gm06-idea-list');
+    if (filtered.length === 0) {
+      listEl.innerHTML = `
+        <div class="section-card" style="padding: 20px; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+          Tidak ada ide cabang yang sesuai dengan filter kategori atau status.
+        </div>`;
+    } else {
+      listEl.innerHTML = filtered
+        .map((item) => {
+          const isSelected = selectedIdea && item.id === selectedIdea.id;
+          return `
+            <button type="button" class="ticket-card ${isSelected ? 'selected' : ''}" data-gm06-idea="${escapeHtml(item.id)}">
+              <div class="ticket-card-top">
+                <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);">
+                  ${escapeHtml(item.id)} / ${escapeHtml(item.branchShort)}
+                </span>
+                <span class="${getGM06StatusBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
+              </div>
+              <div class="ticket-title uppercase">${escapeHtml(item.cardTitle)}</div>
+              <div class="ticket-excerpt">${escapeHtml(item.excerpt)}</div>
+              <div class="ticket-bm">BM: ${escapeHtml(item.reporterName)}</div>
+              <div style="font-size: 0.77rem; color: var(--text-secondary);">
+                ${escapeHtml(item.category)} &middot; ${escapeHtml(item.dateShort)}
+              </div>
+            </button>`;
+        })
+        .join('');
+
+      listEl.querySelectorAll('[data-gm06-idea]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ideaId = btn.getAttribute('data-gm06-idea');
+          state.gm06SelectedId = ideaId;
+          const nextIdea = state.branchIdeas.find((x) => x.id === ideaId);
+          loadGM06ReplyForm(nextIdea);
+          renderGM06Tab();
+        });
+      });
+    }
+
+    // Bottom-Left Summary Box
+    const unreplied = all.filter((i) => i.status === 'Belum Dibalas').length;
+    const diterima = all.filter((i) => i.status === 'Diterima').length;
+    const ditolak = all.filter((i) => i.status === 'Ditolak').length;
+    const ditanggapi = all.filter((i) => i.status === 'Ditanggapi').length;
+    const breakdownParts = [
+      `${unreplied} belum dibalas`,
+      `${diterima} diterima`,
+      `${ditolak} ditolak`
+    ];
+    if (ditanggapi > 0) {
+      breakdownParts.push(`${ditanggapi} ditanggapi`);
+    }
+
+    $('gm06-summary-box').innerHTML = `
+      <strong>Menampilkan ${filtered.length} dari ${all.length} ide cabang</strong>
+      <span>${escapeHtml(breakdownParts.join(' / '))}</span>
+      <span>Urutan: tanggal pengiriman terbaru</span>`;
+
+    if (!selectedIdea) return;
+
+    // Right Top Detail Card
+    const paragraphsHtml = selectedIdea.descriptionParagraphs
+      .map(
+        (p, idx) =>
+          `<p class="chronology-text" style="${idx > 0 ? 'margin-top: 10px;' : ''}">${escapeHtml(p)}</p>`
+      )
+      .join('');
+
+    $('gm06-detail-card').innerHTML = `
+      <div class="detail-top-bar">
+        <span class="detail-ticket-code">Detail Masukan / ${escapeHtml(selectedIdea.id)}</span>
+        <span class="${getGM06StatusBadgeClass(selectedIdea.status)}">${escapeHtml(selectedIdea.status)}</span>
+      </div>
+
+      <h3 class="detail-equip-name" style="margin-top: 14px;">${escapeHtml(selectedIdea.detailTitle)}</h3>
+
+      <div class="detail-meta-2col" style="margin-top: 10px; gap: 8px 18px; font-size: 0.84rem; color: var(--text-secondary);">
+        <div>Cabang: <strong style="color: var(--text-primary);">${escapeHtml(selectedIdea.branchName)}</strong></div>
+        <div>Pelapor: <strong style="color: var(--text-primary);">${escapeHtml(selectedIdea.reporterFull)}</strong></div>
+        <div>Pengiriman: <span>${escapeHtml(selectedIdea.submittedAt)}</span></div>
+        <div>Kategori Ide: <strong style="color: var(--text-primary);">${escapeHtml(selectedIdea.category)}</strong></div>
+      </div>
+
+      <div class="gm06-desc-box">
+        <div class="chronology-title" style="margin-bottom: 8px;">Deskripsi Ide / Saran Operasional Cabang</div>
+        ${paragraphsHtml}
+      </div>`;
+
+    // Right Bottom History & Timestamp Card
+    const historyHtml = selectedIdea.history
+      .map(
+        (h) => `
+          <div class="gm06-history-line">
+            <span class="gm06-history-ts">${escapeHtml(h.ts)}</span>
+            <span>${escapeHtml(h.text)}</span>
+          </div>`
+      )
+      .join('');
+
+    const tsFooter = selectedIdea.respondedAt
+      ? `Timestamp Respons GM: ${escapeHtml(selectedIdea.respondedAt)} (${escapeHtml(selectedIdea.status)})`
+      : 'Timestamp Respons GM: — / Belum Ada Balasan';
+
+    $('gm06-history-card').innerHTML = `
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+        <div style="font-size: 0.98rem; font-weight: 800; color: var(--text-primary);">
+          Riwayat Status &amp; Respons
+        </div>
+        <div style="font-size: 0.78rem; color: var(--text-secondary);">
+          Asia/Jakarta (UTC+7)
+        </div>
+      </div>
+      <div class="gm06-history-lines">${historyHtml}</div>
+      <div class="gm06-timestamp-bar">${tsFooter}</div>`;
+
+    if (state.gm06FormLoadedForId !== selectedIdea.id) {
+      loadGM06ReplyForm(selectedIdea);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     7C. RENDER: BRANCH MANAGER — LAPORAN CABANG (BM05 & BM06)
+     ------------------------------------------------------------------------ */
+  function getActiveBMBreadcrumb() {
+    const profile = getActiveBMBranchProfile();
+    const codeMap = {
+      bandung: 'BDG-02',
+      sudirman: 'JKT-01',
+      surabaya: 'SBY-01'
+    };
+    return `${profile.name} · ${codeMap[profile.id] || `${profile.codePrefix}-01`}`;
+  }
+
+  function getUrgencyShortLevel(report) {
+    if (report.urgencyLevel) return report.urgencyLevel;
+    const raw = String(report.urgency || '');
+    if (raw.includes('Tinggi')) return 'Tinggi';
+    if (raw.includes('Sedang')) return 'Sedang';
+    return 'Rendah';
+  }
+
+  function formatBM05EstimateCellHtml(r) {
+    if (r.status === 'Pending Review') {
+      return `
+        <div class="bm05-est-cell">
+          <div>TBD</div>
+          <div>[WAITING APPROVAL]</div>
+        </div>`;
+    }
+    if (r.status === 'Ditolak') {
+      return `<div class="bm05-est-cell">&mdash;</div>`;
+    }
+    const topDate = r.targetDate || r.reportDateISO || '—';
+    const subLine = r.bmEstimateSub
+      ? r.bmEstimateSub
+      : r.estimatedArrival
+        ? `(${r.estimatedArrival})`
+        : '';
+    return `
+      <div class="bm05-est-cell">
+        <div style="color: var(--text-primary); font-weight: 500;">${escapeHtml(topDate)}</div>
+        ${subLine ? `<div>${escapeHtml(subLine)}</div>` : ''}
+      </div>`;
+  }
+
+  function formatBM05NoteCellHtml(r) {
+    if (r.status === 'Pending Review') {
+      const waitingMsg =
+        r.bmPendingNote ||
+        'Menunggu telaah GM. Laporan kerusakan & kronologi lapangan telah diteruskan ke General Manager.';
+      return `<div class="bm05-note-cell">${escapeHtml(waitingMsg)}</div>`;
+    }
+    const mainNote =
+      r.gmNote && r.gmNote.trim()
+        ? r.gmNote
+        : r.status === 'Disetujui'
+          ? 'Disetujui oleh General Manager untuk penanganan perbaikan.'
+          : 'Pengajuan perbaikan ditolak oleh General Manager.';
+    return `
+      <div class="bm05-note-cell">
+        <div>${escapeHtml(mainNote)}</div>
+        ${r.gmDecidedBy ? `<div class="bm05-note-by">${escapeHtml(r.gmDecidedBy)}</div>` : ''}
+      </div>`;
+  }
+
+  function renderBMLaporanView() {
+    const isKerusakan = state.bmLaporanTab === 'kerusakan';
+    const totalIdeas = state.branchIdeas.length;
+
+    // Header Breadcrumb, Title, Subtitle & Action Button
+    $('bm-laporan-breadcrumb').textContent = getActiveBMBreadcrumb();
+    $('bm-laporan-title').textContent = isKerusakan
+      ? 'Laporan Kerusakan Alat'
+      : 'Ide & Masukan Cabang';
+    $('bm-laporan-subtitle').textContent = isKerusakan
+      ? 'Pencatatan insiden sarana operasional dan pemantauan keputusan General Manager.'
+      : 'Sampaikan inisiatif perbaikan cabang dan masukan kepada General Manager.';
+
+    $('btn-bm05-open-modal').classList.toggle('hidden', !isKerusakan);
+    $('btn-bm06-open-history-top').classList.toggle('hidden', isKerusakan);
+    $('btn-bm06-open-history-top').textContent = `Riwayat Pengajuan (${pad2(totalIdeas)})`;
+
+    // Sub-tab Active Highlight & Panels
+    $('btn-bm-subtab-kerusakan').classList.toggle('active', isKerusakan);
+    $('btn-bm-subtab-ide').classList.toggle('active', !isKerusakan);
+
+    $('bm05-kpi-grid').classList.toggle('hidden', !isKerusakan);
+    $('bm06-kpi-grid').classList.toggle('hidden', isKerusakan);
+    $('bm05-panel-kerusakan').classList.toggle('hidden', !isKerusakan);
+    $('bm06-panel-ide').classList.toggle('hidden', isKerusakan);
+
+    if (isKerusakan) {
+      renderBM05Tab();
+    } else {
+      renderBM06Tab();
+    }
+  }
+
+  function renderBM05Tab() {
+    // Sort unified state.damageReports by bmOrder so new BM reports appear at row #1,
+    // followed by #DMG-042..038 and synced #REP-2024-089..087
+    const orderedAll = state.damageReports
+      .slice()
+      .sort((a, b) => (a.bmOrder || 99) - (b.bmOrder || 99));
+
+    const totalIncidents = orderedAll.length;
+    const highUrgencyCount = orderedAll.filter(
+      (r) => getUrgencyShortLevel(r) === 'Tinggi'
+    ).length;
+
+    // 2 Dynamic KPI Cards
+    $('bm05-kpi-total').textContent = `${pad2(totalIncidents)} unit`;
+    $('bm05-kpi-high').textContent = `${pad2(highUrgencyCount)} unit`;
+
+    // Highlight active urgency filter pill
+    document.querySelectorAll('[data-bm05-urgency]').forEach((btn) => {
+      btn.classList.toggle(
+        'active',
+        btn.getAttribute('data-bm05-urgency') === state.bm05UrgencyFilter
+      );
+    });
+
+    // Filter by urgency & search query
+    const q = state.bm05Search.trim().toLowerCase();
+    const filtered = orderedAll.filter((r) => {
+      const urgShort = getUrgencyShortLevel(r);
+      const matchUrg =
+        state.bm05UrgencyFilter === 'Semua' ||
+        urgShort === state.bm05UrgencyFilter;
+      const matchQuery =
+        !q ||
+        r.id.toLowerCase().includes(q) ||
+        r.equipmentName.toLowerCase().includes(q) ||
+        r.cardTitle.toLowerCase().includes(q) ||
+        r.serialNumber.toLowerCase().includes(q);
+      return matchUrg && matchQuery;
+    });
+
+    const totalPages = Math.max(
+      1,
+      Math.ceil(filtered.length / state.bm05PageSize)
+    );
+    if (state.bm05Page > totalPages) state.bm05Page = totalPages;
+
+    const startIdx = (state.bm05Page - 1) * state.bm05PageSize;
+    const pageRows = filtered.slice(startIdx, startIdx + state.bm05PageSize);
+
+    $('bm05-foot-summary').textContent =
+      `Menampilkan ${pageRows.length} dari ${filtered.length} rekor kerusakan alat (BM05)`;
+
+    const tbody = $('bm05-table-body');
+    if (pageRows.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="7" class="center" style="padding: 28px 16px; color: var(--text-secondary);">
+            Tidak ada laporan kerusakan alat yang sesuai dengan filter urgensi atau pencarian.
+          </td>
+        </tr>`;
+    } else {
+      tbody.innerHTML = pageRows
+        .map((r) => {
+          const urgShort = getUrgencyShortLevel(r);
+          const dateCol = r.reportDateISO || '2024-10-24';
+          return `
+            <tr>
+              <td style="font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums;">
+                ${escapeHtml(r.id)}
+              </td>
+              <td style="color: var(--text-secondary); font-variant-numeric: tabular-nums;">
+                ${escapeHtml(dateCol)}
+              </td>
+              <td>
+                <div class="bm05-equip-name">${escapeHtml(r.equipmentName)}</div>
+                <div class="bm05-equip-ser">SER: ${escapeHtml(r.serialNumber)}</div>
+              </td>
+              <td>
+                <span class="${getGM05UrgencyBadgeClass(`Urgensi ${urgShort}`)}">${escapeHtml(urgShort)}</span>
+              </td>
+              <td>
+                <span class="${getGM05StatusBadgeClass(r.status)}">${escapeHtml(r.status)}</span>
+              </td>
+              <td>${formatBM05EstimateCellHtml(r)}</td>
+              <td>${formatBM05NoteCellHtml(r)}</td>
+            </tr>`;
+        })
+        .join('');
+    }
+
+    // Pagination Controls (Prev / Page Numbers / Next)
+    const pagEl = $('bm05-pagination-btns');
+    let pagHtml = `<button type="button" class="page-btn" data-bm05-page="${state.bm05Page - 1}" ${state.bm05Page <= 1 ? 'disabled' : ''}>Prev</button>`;
+    for (let p = 1; p <= totalPages; p++) {
+      pagHtml += `<button type="button" class="page-btn ${p === state.bm05Page ? 'active' : ''}" data-bm05-page="${p}">${p}</button>`;
+    }
+    pagHtml += `<button type="button" class="page-btn ${state.bm05Page < totalPages ? 'btn-primary' : ''}" style="${state.bm05Page < totalPages ? 'background: var(--primary); color: #fff; border-color: var(--primary);' : ''}" data-bm05-page="${state.bm05Page + 1}" ${state.bm05Page >= totalPages ? 'disabled' : ''}>Next</button>`;
+    pagEl.innerHTML = pagHtml;
+
+    pagEl.querySelectorAll('[data-bm05-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextP = Number(btn.getAttribute('data-bm05-page'));
+        if (nextP >= 1 && nextP <= totalPages) {
+          state.bm05Page = nextP;
+          renderBM05Tab();
+        }
+      });
+    });
+  }
+
+  function resetBM05ModalFields() {
+    const nextCode = `#DMG-${String(state.nextDamageSeq).padStart(3, '0')}`;
+    $('bm05-input-id').value = nextCode;
+    $('bm05-input-tanggal').value = toISODate(new Date());
+    $('bm05-input-alat').value = '';
+    $('bm05-input-urgensi').value = 'Tinggi';
+    $('bm05-input-kronologi').value = '';
+    $('bm05-input-foto').value = '';
+    state.bm05PendingFile = null;
+    $('bm05-file-label').textContent = 'Opsional · JPG / PNG maks. 5 MB';
+
+    ['tanggal', 'alat', 'kronologi'].forEach((f) => {
+      $(`bm05-input-${f}`).classList.remove('input-error');
+      $(`err-bm05-${f}`).classList.add('hidden');
+    });
+  }
+
+  function openBM05CreateModal() {
+    resetBM05ModalFields();
+    $('bm05-report-modal').classList.remove('hidden');
+  }
+
+  function parseEquipmentAndSerial(rawInput, codePrefix, seqNum) {
+    const trimmed = rawInput.trim();
+    const serMatch = trimmed.match(/^(.*?)(?:[\s·\-–(|]+)?SER:\s*([A-Za-z0-9\-_]+)\)?$/i);
+    if (serMatch && serMatch[1].trim()) {
+      return {
+        equipmentName: serMatch[1].trim(),
+        serialNumber: serMatch[2].trim().toUpperCase()
+      };
+    }
+    const sepMatch = trimmed.match(/^(.*?)\s*[·|]\s*([A-Za-z0-9\-_]{4,})$/);
+    if (sepMatch && sepMatch[1].trim()) {
+      return {
+        equipmentName: sepMatch[1].trim(),
+        serialNumber: sepMatch[2].trim().toUpperCase()
+      };
+    }
+    return {
+      equipmentName: trimmed,
+      serialNumber: `EQP-${codePrefix}-${String(seqNum).padStart(3, '0')}`
+    };
+  }
+
+  function renderBM06Tab() {
+    const totalIdeas = state.branchIdeas.length;
+    const activeBranch = getActiveBMBranchProfile();
+
+    // Update KPI, Top Header Button & Right Q4 Summary Card
+    $('bm06-kpi-total').textContent = `${pad2(totalIdeas)} ide`;
+    $('btn-bm06-open-history-top').textContent = `Riwayat Pengajuan (${pad2(totalIdeas)})`;
+    $('bm06-q4-summary-title').textContent = `${pad2(totalIdeas)} ide diajukan pada Q4`;
+
+    // Auto-fill Cabang Pengusul with active BM branch
+    $('bm06-input-cabang').value = activeBranch.name;
+  }
+
+  function resetBM06FormFields() {
+    $('bm06-input-kategori').value = '';
+    $('bm06-input-cabang').value = getActiveBMBranchProfile().name;
+    $('bm06-input-judul').value = '';
+    $('bm06-input-latar').value = '';
+    $('bm06-input-uraian').value = '';
+    $('bm06-input-file').value = '';
+    state.bm06PendingFile = null;
+    $('bm06-file-label').textContent = 'Opsional · gambar atau dokumen pendukung';
+
+    ['kategori', 'judul', 'latar', 'uraian'].forEach((f) => {
+      $(`bm06-input-${f}`).classList.remove('input-error');
+      $(`err-bm06-${f}`).classList.add('hidden');
+    });
+  }
+
+  function openBM06HistoryModal() {
+    renderBM06HistoryList();
+    $('bm06-history-modal').classList.remove('hidden');
+  }
+
+  function renderBM06HistoryList() {
+    const all = state.branchIdeas;
+    const unreplied = all.filter((i) => i.status === 'Belum Dibalas').length;
+    const responded = all.length - unreplied;
+
+    $('bm06-history-modal-sub').textContent =
+      `Total ${all.length} usulan tercatat · ${responded} sudah direspons GM · ${unreplied} menunggu review`;
+
+    document.querySelectorAll('[data-bm06-hist-filter]').forEach((btn) => {
+      btn.classList.toggle(
+        'active',
+        btn.getAttribute('data-bm06-hist-filter') === state.bm06HistoryFilter
+      );
+    });
+
+    const filtered = all.filter(
+      (i) =>
+        state.bm06HistoryFilter === 'Semua' ||
+        i.status === state.bm06HistoryFilter
+    );
+
+    const listEl = $('bm06-history-list');
+    if (filtered.length === 0) {
+      listEl.innerHTML = `
+        <div class="section-card" style="padding: 24px; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+          Belum ada riwayat pengajuan ide dengan status "${escapeHtml(state.bm06HistoryFilter)}".
+        </div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map((item) => {
+        const hasGMReply = Boolean(item.gmReplyText && item.gmReplyText.trim());
+        const descHtml = item.descriptionParagraphs
+          .map(
+            (p, idx) =>
+              `<p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; ${idx > 0 ? 'margin-top: 6px;' : ''}">${escapeHtml(p)}</p>`
+          )
+          .join('');
+
+        const attachBadge = item.attachmentName
+          ? `<span class="badge badge-neutral" style="margin-top: 4px; align-self: flex-start;">Lampiran: ${escapeHtml(item.attachmentName)}</span>`
+          : '';
+
+        const replyBoxHtml = hasGMReply
+          ? `
+            <div class="bm06-gm-reply-box">
+              <div style="font-size: 0.76rem; font-weight: 800; color: var(--primary); margin-bottom: 3px;">
+                Tanggapan / Arahan General Manager (D. Hermanto)${item.respondedAt ? ` &middot; ${escapeHtml(item.respondedAt)}` : ''}
+              </div>
+              <div>${escapeHtml(item.gmReplyText)}</div>
+            </div>`
+          : `
+            <div class="bm06-gm-reply-box unreplied">
+              Menunggu telaah dan tanggapan dari General Manager.
+            </div>`;
+
+        return `
+          <article class="bm06-history-item">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);">
+                <strong style="color: var(--text-primary);">${escapeHtml(item.id)}</strong>
+                &middot; ${escapeHtml(item.branchShort)}
+                &middot; Kategori: <strong style="color: var(--text-primary);">${escapeHtml(item.category)}</strong>
+              </div>
+              <span class="${getGM06StatusBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
+            </div>
+
+            <div style="font-size: 0.98rem; font-weight: 800; color: var(--text-primary);">
+              ${escapeHtml(item.detailTitle)}
+            </div>
+
+            <div style="font-size: 0.77rem; color: var(--text-secondary);">
+              Pengusul: ${escapeHtml(item.reporterFull)} &middot; Dikirim: ${escapeHtml(item.submittedAt)}
+            </div>
+
+            <div>${descHtml}</div>
+            ${attachBadge}
+            ${replyBoxHtml}
+          </article>`;
+      })
+      .join('');
+  }
+
+  /* ------------------------------------------------------------------------
      8. CSV EXPORT GENERATOR
      ------------------------------------------------------------------------ */
   function exportCurrentCSV(scope) {
@@ -2427,6 +4705,14 @@
         closeAllPopovers();
         $('preset-modal').classList.add('hidden');
         $('confirm-reg-modal').classList.add('hidden');
+        $('gm01-branch-modal').classList.add('hidden');
+        $('gm02-reg-bm-modal').classList.add('hidden');
+        $('gm02-profile-modal').classList.add('hidden');
+        $('gm02-assign-modal').classList.add('hidden');
+        $('gm05-attachment-modal').classList.add('hidden');
+        $('bm05-report-modal').classList.add('hidden');
+        $('bm06-history-modal').classList.add('hidden');
+        $('gm-green-success-modal').classList.add('hidden');
       }
     });
 
@@ -2469,14 +4755,22 @@
       btn.addEventListener('click', () => {
         const bId = btn.getAttribute('data-bm-branch');
         closeAllPopovers();
+        const stayOnLaporanCabang =
+          state.role === 'BM' && state.activeMenu === 'laporan-cabang';
         state.role = 'BM';
-        state.activeMenu = 'monitoring';
         state.bmBranchId = bId;
-        if (state.bmView === 'pendaftaran') {
-          state.bmView = 'monitoring';
+        if (!stayOnLaporanCabang) {
+          state.activeMenu = 'monitoring';
+          if (state.bmView === 'pendaftaran') {
+            state.bmView = 'monitoring';
+          }
         }
         renderShell();
-        showToast(`Menampilkan Monitoring Member ${getActiveBMBranchProfile().name}.`);
+        showToast(
+          stayOnLaporanCabang
+            ? `Cabang aktif diubah ke ${getActiveBMBranchProfile().name}.`
+            : `Menampilkan Monitoring Member ${getActiveBMBranchProfile().name}.`
+        );
       });
     });
 
@@ -3069,6 +5363,957 @@
 
       renderShell();
       showToast(`Pendaftaran ${newMember.name} berhasil disimpan!`, 'success');
+    });
+
+    /* ======================================================================
+       GM01 (MANAJEMEN CABANG) & GM02 (MANAJEMEN SDM & BM) BINDINGS
+       ====================================================================== */
+
+    // Quick Tabs Switcher (GM01 <-> GM02)
+    document.querySelectorAll('[data-gm-module-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetMenu = btn.getAttribute('data-gm-module-jump');
+        state.role = 'GM';
+        state.activeMenu = targetMenu;
+        renderShell();
+      });
+    });
+
+    // GM01 Search & Status Filters
+    $('gm01-search-input').addEventListener('input', (e) => {
+      state.gm01Search = e.target.value;
+      state.gm01Page = 1;
+      renderGM01View();
+    });
+
+    $('btn-gm01-filter-trigger').addEventListener('click', () => {
+      state.gm01Page = 1;
+      renderGM01View();
+      showToast(
+        state.gm01StatusFilter === 'all'
+          ? 'Menampilkan seluruh status cabang.'
+          : `Filter aktif: ${state.gm01StatusFilter}`
+      );
+    });
+
+    document.querySelectorAll('[data-gm01-status]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gm01StatusFilter = btn.getAttribute('data-gm01-status');
+        state.gm01Page = 1;
+        renderGM01View();
+      });
+    });
+
+    // GM01 Open Add Branch Modal
+    $('btn-gm01-add-branch').addEventListener('click', () => {
+      openGM01BranchModal(null);
+    });
+
+    const closeGM01Modal = () => $('gm01-branch-modal').classList.add('hidden');
+    $('btn-close-gm01-modal').addEventListener('click', closeGM01Modal);
+    $('btn-cancel-gm01-modal').addEventListener('click', closeGM01Modal);
+    $('gm01-branch-modal').addEventListener('click', (e) => {
+      if (e.target === $('gm01-branch-modal')) closeGM01Modal();
+    });
+
+    // Real-time 409 Conflict Detection ONLY when input matches an existing branch name
+    $('gm01-input-nama').addEventListener('input', (e) => {
+      const val = e.target.value;
+      const conflict = isGM01BranchNameConflict(val, state.gm01EditingBranchId);
+      $('gm01-conflict-409').classList.toggle('hidden', !conflict);
+      if (val.trim().length > 0) {
+        $('err-gm01-nama').classList.add('hidden');
+      }
+      $('gm01-input-nama').classList.toggle('input-error', conflict);
+    });
+
+    // GM01 Submit Add / Edit Branch
+    $('form-gm01-branch').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = $('gm01-input-nama').value.trim();
+      const kota = $('gm01-input-kota').value.trim();
+      const tanggal = $('gm01-input-tanggal').value;
+      const alamat = $('gm01-input-alamat').value.trim();
+      const kontak = $('gm01-input-kontak').value.trim();
+      const lokerRaw = $('gm01-input-loker').value.trim();
+      const loker = lokerRaw === '' ? 200 : Math.max(0, Number(lokerRaw) || 0);
+      const statusVal = $('gm01-input-status').value || 'Persiapan Buka';
+
+      let valid = true;
+      const setFieldErr = (field, isBad) => {
+        $(`gm01-input-${field}`).classList.toggle('input-error', isBad);
+        const errEl = $(`err-gm01-${field}`);
+        if (errEl) errEl.classList.toggle('hidden', !isBad);
+        if (isBad) valid = false;
+      };
+
+      setFieldErr('nama', nama.length < 3);
+      setFieldErr('kota', kota.length < 2);
+      setFieldErr('tanggal', !tanggal);
+      setFieldErr('alamat', alamat.length < 4);
+      setFieldErr('kontak', kontak.length < 6);
+
+      // Check 409 Conflict
+      if (nama.length >= 3 && isGM01BranchNameConflict(nama, state.gm01EditingBranchId)) {
+        $('gm01-conflict-409').classList.remove('hidden');
+        $('gm01-input-nama').classList.add('input-error');
+        showToast('Gagal menyimpan: Nama cabang bentrok dengan data aktif (Kode 409).', 'error');
+        return;
+      }
+
+      if (!valid) {
+        showToast('Mohon lengkapi seluruh field wajib bertanda (*).', 'error');
+        return;
+      }
+
+      if (!state.gm01EditingBranchId) {
+        // Create New Branch
+        const seqNum = state.nextBranchSeq;
+        state.nextBranchSeq += 1;
+        const seqStr = pad2(seqNum);
+        const cityGroup = kota.split(/[\s,]+/)[0];
+        const formattedName = /^gladius\s+/i.test(nama) ? nama : `Gladius ${nama}`;
+
+        // Double-check formatted name conflict as well
+        if (isGM01BranchNameConflict(formattedName, null)) {
+          $('gm01-conflict-409').classList.remove('hidden');
+          $('gm01-input-nama').classList.add('input-error');
+          state.nextBranchSeq -= 1;
+          showToast('Gagal menyimpan: Nama cabang bentrok dengan data aktif (Kode 409).', 'error');
+          return;
+        }
+
+        const sameCityCount =
+          state.gmBranches.filter(
+            (b) => (b.cityGroup || '').toLowerCase() === cityGroup.toLowerCase()
+          ).length + 1;
+
+        const newBranch = {
+          id: `cb-${Date.now()}`,
+          seq: seqStr,
+          code: generateBranchCodeFromCity(kota, sameCityCount),
+          name: formattedName,
+          city: kota,
+          cityGroup,
+          shortLocTag: `${cityGroup} ${pad2(sameCityCount)}`,
+          targetDate: tanggal,
+          dateNote: `Target Buka ${formatShortDateID(tanggal, true)}`,
+          status: 'Persiapan Buka',
+          bmId: null,
+          unassignedTitle: 'Belum Ditugaskan',
+          unassignedSub: 'Lowongan Terbuka',
+          address: alamat,
+          phone: kontak,
+          lockers: loker
+        };
+
+        state.gmBranches.unshift(newBranch);
+        state.gm01Page = 1;
+        closeGM01Modal();
+        renderGM01View();
+        showGreenSuccessModal(
+          'Berhasil membuat cabang baru',
+          'Kembali ke Daftar Cabang',
+          'manajemen-cabang'
+        );
+      } else {
+        // Update Existing Branch
+        const branch = state.gmBranches.find((b) => b.id === state.gm01EditingBranchId);
+        if (!branch) return;
+
+        branch.name = nama;
+        branch.city = kota;
+        branch.cityGroup = kota.split(/[\s,]+/)[0];
+        branch.targetDate = tanggal;
+        branch.address = alamat;
+        branch.phone = kontak;
+        branch.lockers = loker;
+        branch.status = statusVal;
+        branch.dateNote =
+          statusVal === 'Persiapan Buka'
+            ? `Target Buka ${formatShortDateID(tanggal, true)}`
+            : statusVal.startsWith('Renovasi')
+              ? 'Renovasi Fasilitas'
+              : `Diresmikan ${formatShortDateID(tanggal, true)}`;
+
+        // Keep BM roster branch label in sync if branch name changed
+        if (branch.bmId) {
+          const assignedBM = state.gmBMRoster.find((m) => m.id === branch.bmId);
+          if (assignedBM) {
+            assignedBM.rosterBranchLabel = branch.name;
+          }
+        }
+
+        closeGM01Modal();
+        renderGM01View();
+        showGreenSuccessModal(
+          'Berhasil memperbarui data cabang',
+          'Kembali ke Daftar Cabang',
+          'manajemen-cabang'
+        );
+      }
+    });
+
+    // GM02 Roster Toggle (4 Featured vs All)
+    $('btn-gm02-toggle-roster').addEventListener('click', () => {
+      state.gm02ShowAllRoster = !state.gm02ShowAllRoster;
+      renderGM02View();
+    });
+
+    // GM02 Download Audit Log PDF Simulation
+    $('btn-gm02-download-pdf').addEventListener('click', () => {
+      showToast('Mengunduh berkas Audit_Trail_Penugasan_BM_Gladius.pdf...', 'success');
+    });
+
+    // GM02 Profile Modal Controls
+    const closeGM02Profile = () => $('gm02-profile-modal').classList.add('hidden');
+    $('btn-close-gm02-profile').addEventListener('click', closeGM02Profile);
+    $('btn-ok-gm02-profile').addEventListener('click', closeGM02Profile);
+    $('gm02-profile-modal').addEventListener('click', (e) => {
+      if (e.target === $('gm02-profile-modal')) closeGM02Profile();
+    });
+    $('btn-action-from-profile').addEventListener('click', () => {
+      if (state.gm02ProfileBMId) {
+        openGM02AssignModal(state.gm02ProfileBMId);
+      }
+    });
+
+    // GM02 Register New BM Modal (+ Registrasi BM)
+    const closeGM02Reg = () => $('gm02-reg-bm-modal').classList.add('hidden');
+    $('btn-gm02-open-reg').addEventListener('click', () => {
+      $('form-gm02-reg-bm').reset();
+      state.gm02UploadedPhotoUrl = null;
+      $('gm02-reg-avatar-preview').innerHTML = 'BM';
+      $('gm02-reg-foto-name').textContent = 'Belum ada foto diunggah';
+      ['nama', 'nik', 'telp', 'alamat'].forEach((f) => {
+        $(`gm02-reg-${f}`).classList.remove('input-error');
+        $(`err-gm02-reg-${f}`).classList.add('hidden');
+      });
+      $('gm02-reg-bm-modal').classList.remove('hidden');
+    });
+
+    $('btn-close-gm02-reg').addEventListener('click', closeGM02Reg);
+    $('btn-cancel-gm02-reg').addEventListener('click', closeGM02Reg);
+    $('gm02-reg-bm-modal').addEventListener('click', (e) => {
+      if (e.target === $('gm02-reg-bm-modal')) closeGM02Reg();
+    });
+
+    $('gm02-reg-nik').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 16);
+    });
+
+    $('gm02-reg-nama').addEventListener('input', (e) => {
+      if (!state.gm02UploadedPhotoUrl) {
+        $('gm02-reg-avatar-preview').textContent = getInitialsFromName(e.target.value);
+      }
+    });
+
+    $('gm02-reg-foto').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.match(/^image\/(jpeg|png)$/)) {
+        showToast('Format foto personel harus JPG atau PNG.', 'error');
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Ukuran foto maksimal 2 MB.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.gm02UploadedPhotoUrl = ev.target.result;
+        $('gm02-reg-avatar-preview').innerHTML = `<img src="${state.gm02UploadedPhotoUrl}" alt="Foto BM" />`;
+        $('gm02-reg-foto-name').textContent = file.name;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $('form-gm02-reg-bm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = $('gm02-reg-nama').value.trim();
+      const nik = $('gm02-reg-nik').value.trim();
+      const telp = $('gm02-reg-telp').value.trim();
+      const alamat = $('gm02-reg-alamat').value.trim();
+
+      let valid = true;
+      const setErr = (f, bad) => {
+        $(`gm02-reg-${f}`).classList.toggle('input-error', bad);
+        $(`err-gm02-reg-${f}`).classList.toggle('hidden', !bad);
+        if (bad) valid = false;
+      };
+
+      setErr('nama', nama.length < 2);
+      setErr('nik', !/^\d{16}$/.test(nik));
+      setErr('telp', telp.length < 7);
+      setErr('alamat', alamat.length < 5);
+
+      if (!valid) {
+        showToast('Mohon lengkapi data registrasi Branch Manager dengan benar.', 'error');
+        return;
+      }
+
+      const newBMId = `BM-${String(state.nextBMSeq).padStart(3, '0')}`;
+      state.nextBMSeq += 1;
+
+      const newBM = {
+        id: newBMId,
+        initials: getInitialsFromName(nama),
+        name: nama,
+        tableDisplayName: nama,
+        tenure: 'Tenur Baru',
+        status: 'Standby',
+        branchId: null,
+        rosterBranchLabel: null,
+        nik,
+        phone: telp,
+        address: alamat,
+        photoUrl: state.gm02UploadedPhotoUrl,
+        featured: true
+      };
+
+      state.gmBMRoster.unshift(newBM);
+      state.gmBMAuditLogs.unshift({
+        date: '24 Okt 2024',
+        time: '09:41',
+        bmName: nama.split(',')[0].trim(),
+        bmId: newBMId,
+        mutation: 'Rekrutmen → Standby',
+        skStatus: 'Lulus Seleksi',
+        auth: 'GM.Hermanto'
+      });
+
+      closeGM02Reg();
+      renderGM02View();
+      showGreenSuccessModal(
+        'Berhasil mendaftarkan Branch Manager baru',
+        'Kembali ke Manajemen SDM & BM',
+        'manajemen-sdm'
+      );
+    });
+
+    // GM02 Assign / Mutasi BM Modal (1 Cabang = 1 BM, 1 BM = 1 Cabang)
+    const closeGM02Assign = () => $('gm02-assign-modal').classList.add('hidden');
+    $('btn-close-gm02-assign').addEventListener('click', closeGM02Assign);
+    $('btn-cancel-gm02-assign').addEventListener('click', closeGM02Assign);
+    $('gm02-assign-modal').addEventListener('click', (e) => {
+      if (e.target === $('gm02-assign-modal')) closeGM02Assign();
+    });
+
+    $('form-gm02-assign').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bm = state.gmBMRoster.find((m) => m.id === state.gm02AssignBMId);
+      if (!bm) return;
+
+      const targetBranchId = $('gm02-assign-branch-select').value;
+      const targetBranch = state.gmBranches.find((b) => b.id === targetBranchId && !b.bmId);
+
+      if (!targetBranch) {
+        $('gm02-assign-branch-select').classList.add('input-error');
+        $('err-gm02-assign-branch').classList.remove('hidden');
+        return;
+      }
+
+      // Enforce 1 BM = 1 Cabang: release previous branch if mutating an active BM
+      let originCode = 'Standby';
+      const wasMutasi = Boolean(bm.branchId);
+      if (bm.branchId) {
+        const prevBranch = state.gmBranches.find((b) => b.id === bm.branchId);
+        if (prevBranch) {
+          originCode = prevBranch.code;
+          prevBranch.bmId = null;
+          prevBranch.unassignedTitle = 'Relokasi Internal BM';
+          prevBranch.unassignedSub = `Prev: ${bm.id}`;
+        }
+      }
+
+      // Enforce 1 Cabang = 1 BM: bind target branch & BM together
+      targetBranch.bmId = bm.id;
+      bm.status = 'Bertugas';
+      bm.branchId = targetBranch.id;
+      bm.rosterBranchLabel = targetBranch.name;
+
+      // Record in Audit Trail
+      state.gmBMAuditLogs.unshift({
+        date: '24 Okt 2024',
+        time: '09:42',
+        bmName: bm.name.split(',')[0].trim(),
+        bmId: bm.id,
+        mutation: `${originCode} → ${targetBranch.code}`,
+        skStatus: wasMutasi ? 'SK Mutasi Aktif' : 'SK Aktif',
+        auth: 'GM.Hermanto'
+      });
+
+      closeGM02Assign();
+      renderGM02View();
+
+      // Exact required confirmation copy for BM assignment
+      showGreenSuccessModal(
+        'Berhasil menugaskan Branch Manager',
+        'Kembali ke Manajemen SDM & BM',
+        'manajemen-sdm'
+      );
+    });
+
+    // Green Success Confirmation Modal OK Button
+    $('btn-gm-green-success-ok').addEventListener('click', () => {
+      $('gm-green-success-modal').classList.add('hidden');
+      if (state.greenSuccessTargetMenu) {
+        state.role = state.greenSuccessTargetRole || state.role;
+        state.activeMenu = state.greenSuccessTargetMenu;
+        renderShell();
+      }
+    });
+
+    /* ======================================================================
+       GM05 (LAPORAN KERUSAKAN ALAT) & GM06 (IDE & MASUKAN CABANG) BINDINGS
+       ====================================================================== */
+
+    // Sub-tab Switching inside Laporan & Permintaan
+    document.querySelectorAll('[data-gm-laporan-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gmLaporanTab = btn.getAttribute('data-gm-laporan-tab');
+        renderGMLaporanView();
+      });
+    });
+
+    // GM05 Ticket Search
+    $('gm05-search-input').addEventListener('input', (e) => {
+      state.gm05Search = e.target.value;
+      renderGM05Tab();
+    });
+
+    // GM05 Radio Decision Cards (Disetujui vs Ditolak)
+    document.querySelectorAll('[data-gm05-decision]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gm05DecisionChoice = btn.getAttribute('data-gm05-decision');
+        syncGM05DecisionChoiceUI();
+      });
+    });
+
+    // GM05 Live Clear Error on Input
+    $('gm05-input-estimasi').addEventListener('input', () => {
+      $('gm05-input-estimasi').classList.remove('input-error');
+      $('err-gm05-estimasi').classList.add('hidden');
+    });
+    $('gm05-input-target-date').addEventListener('change', () => {
+      $('gm05-input-target-date').classList.remove('input-error');
+      $('err-gm05-target-date').classList.add('hidden');
+    });
+    $('gm05-input-catatan').addEventListener('input', () => {
+      $('gm05-input-catatan').classList.remove('input-error');
+      $('err-gm05-catatan').classList.add('hidden');
+    });
+
+    // GM05 Reset Decision Form
+    $('btn-gm05-reset').addEventListener('click', () => {
+      const selectedTicket = state.damageReports.find(
+        (r) => r.id === state.gm05SelectedId
+      );
+      if (selectedTicket) {
+        state.gm05DecisionChoice = selectedTicket.defaultDecision || 'Disetujui';
+        $('gm05-input-estimasi').value = selectedTicket.defaultEstimate || '';
+        $('gm05-input-target-date').value = selectedTicket.defaultTargetDate || '';
+        $('gm05-input-catatan').value = selectedTicket.defaultNote || '';
+        clearGM05ValidationErrors();
+        syncGM05DecisionChoiceUI();
+        showToast(`Formulir keputusan untuk ${selectedTicket.id} direset.`);
+      }
+    });
+
+    // GM05 Attachment Preview Modal Close
+    const closeGM05AttModal = () => $('gm05-attachment-modal').classList.add('hidden');
+    $('btn-close-gm05-att').addEventListener('click', closeGM05AttModal);
+    $('btn-ok-gm05-att').addEventListener('click', closeGM05AttModal);
+    $('gm05-attachment-modal').addEventListener('click', (e) => {
+      if (e.target === $('gm05-attachment-modal')) closeGM05AttModal();
+    });
+
+    // GM05 Submit Decision Form
+    $('form-gm05-decision').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ticket = state.damageReports.find(
+        (r) => r.id === state.gm05SelectedId
+      );
+      if (!ticket) return;
+
+      const decision = state.gm05DecisionChoice;
+      const estimasi = $('gm05-input-estimasi').value.trim();
+      const targetDate = $('gm05-input-target-date').value;
+      const catatan = $('gm05-input-catatan').value.trim();
+
+      clearGM05ValidationErrors();
+
+      if (decision === 'Disetujui') {
+        let valid = true;
+        if (estimasi.length < 2) {
+          $('gm05-input-estimasi').classList.add('input-error');
+          $('err-gm05-estimasi').classList.remove('hidden');
+          valid = false;
+        }
+        if (!targetDate) {
+          $('gm05-input-target-date').classList.add('input-error');
+          $('err-gm05-target-date').classList.remove('hidden');
+          valid = false;
+        }
+        if (!valid) {
+          showToast(
+            'Mohon lengkapi Estimasi Kedatangan dan Tanggal Target Selesai.',
+            'error'
+          );
+          return;
+        }
+
+        ticket.status = 'Disetujui';
+        ticket.decision = 'Disetujui';
+        ticket.estimatedArrival = estimasi;
+        ticket.targetDate = targetDate;
+        ticket.bmEstimateSub = null;
+        ticket.gmNote = catatan;
+        ticket.gmDecidedBy = 'By: D. Hermanto (GM) · 24 Okt 09:45';
+        ticket.timeline.push({
+          tag: 'Approved',
+          tone: 'approved',
+          text: `Disetujui oleh GM D. Hermanto — Target selesai ${formatShortDateID(targetDate, true)} (${estimasi}).`,
+          time: '24 Okt 2024 · 09:45:12'
+        });
+      } else {
+        // Ditolak: Catatan / Arahan GM is strictly required
+        if (catatan.length < 4) {
+          $('gm05-input-catatan').classList.add('input-error');
+          $('err-gm05-catatan').classList.remove('hidden');
+          showToast(
+            'Catatan / Arahan GM wajib diisi sebagai arahan untuk Branch Manager.',
+            'error'
+          );
+          return;
+        }
+
+        ticket.status = 'Ditolak';
+        ticket.decision = 'Ditolak';
+        ticket.estimatedArrival = '';
+        ticket.targetDate = '';
+        ticket.bmEstimateSub = null;
+        ticket.gmNote = catatan;
+        ticket.gmDecidedBy = 'By: D. Hermanto (GM) · 24 Okt 09:45';
+        ticket.timeline.push({
+          tag: 'Rejected',
+          tone: 'rejected',
+          text: `Ditolak oleh GM D. Hermanto — Arahan BM: ${catatan}`,
+          time: '24 Okt 2024 · 09:45:12'
+        });
+      }
+
+      state.gm05FormLoadedForId = ticket.id;
+      renderGMLaporanView();
+      showGreenSuccessModal(
+        'Berhasil mengirim keputusan',
+        'Kembali ke Daftar Laporan',
+        'laporan-permintaan'
+      );
+    });
+
+    // GM06 Category Filter Pills, Search & Status Filter
+    document.querySelectorAll('[data-gm06-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gm06Category = btn.getAttribute('data-gm06-cat');
+        renderGM06Tab();
+      });
+    });
+
+    $('gm06-search-input').addEventListener('input', (e) => {
+      state.gm06Search = e.target.value;
+      renderGM06Tab();
+    });
+
+    $('gm06-status-filter').addEventListener('change', (e) => {
+      state.gm06StatusFilter = e.target.value;
+      renderGM06Tab();
+    });
+
+    // GM06 Status Radio Pills (Diterima, Ditolak, Ditanggapi)
+    document.querySelectorAll('[data-gm06-reply-status]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gm06ReplyStatusChoice = btn.getAttribute('data-gm06-reply-status');
+        syncGM06ReplyStatusPills();
+      });
+    });
+
+    $('gm06-input-reply').addEventListener('input', () => {
+      $('gm06-input-reply').classList.remove('input-error');
+      $('err-gm06-reply').classList.add('hidden');
+    });
+
+    // GM06 Save Draft Button
+    $('btn-gm06-save-draft').addEventListener('click', () => {
+      const idea = state.branchIdeas.find((i) => i.id === state.gm06SelectedId);
+      if (!idea) return;
+      idea.selectedReplyStatus = state.gm06ReplyStatusChoice;
+      idea.draftReplyText = $('gm06-input-reply').value.trim();
+      showToast(
+        `Draf tanggapan untuk ${idea.id} berhasil disimpan sementara.`,
+        'success'
+      );
+    });
+
+    // GM06 Submit Reply & Status to BM
+    $('form-gm06-reply').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idea = state.branchIdeas.find((i) => i.id === state.gm06SelectedId);
+      if (!idea) return;
+
+      const replyText = $('gm06-input-reply').value.trim();
+      if (replyText.length < 4) {
+        $('gm06-input-reply').classList.add('input-error');
+        $('err-gm06-reply').classList.remove('hidden');
+        showToast(
+          'Mohon tuliskan tanggapan atau balasan GM terlebih dahulu.',
+          'error'
+        );
+        return;
+      }
+
+      const chosenStatus = state.gm06ReplyStatusChoice;
+      idea.status = chosenStatus;
+      idea.selectedReplyStatus = chosenStatus;
+      idea.gmReplyText = replyText;
+      idea.draftReplyText = '';
+      idea.respondedAt = '24 Okt 2024 · 09:46 WIB';
+      idea.history.push({
+        ts: '24 Okt 2024 · 09:46 WIB',
+        text: `Status diperbarui GM menjadi ${chosenStatus} — "${replyText}"`
+      });
+
+      state.gm06FormLoadedForId = idea.id;
+      renderGMLaporanView();
+      showGreenSuccessModal(
+        'Berhasil mengirim tanggapan',
+        'Kembali ke Daftar Ide',
+        'laporan-permintaan',
+        'GM'
+      );
+    });
+
+    /* ======================================================================
+       BM05 (LAPORAN KERUSAKAN ALAT) & BM06 (IDE & MASUKAN CABANG) BINDINGS
+       ====================================================================== */
+
+    // Sub-tab Switching inside BM Laporan Cabang
+    document.querySelectorAll('[data-bm-laporan-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.bmLaporanTab = btn.getAttribute('data-bm-laporan-tab');
+        renderBMLaporanView();
+      });
+    });
+
+    // BM05 Urgency Filter Pills & Search Input
+    document.querySelectorAll('[data-bm05-urgency]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.bm05UrgencyFilter = btn.getAttribute('data-bm05-urgency');
+        state.bm05Page = 1;
+        renderBM05Tab();
+      });
+    });
+
+    $('bm05-search-input').addEventListener('input', (e) => {
+      state.bm05Search = e.target.value;
+      state.bm05Page = 1;
+      renderBM05Tab();
+    });
+
+    // BM05 Open & Close Create Damage Report Modal
+    $('btn-bm05-open-modal').addEventListener('click', openBM05CreateModal);
+
+    const closeBM05Modal = () => $('bm05-report-modal').classList.add('hidden');
+    $('btn-close-bm05-modal').addEventListener('click', closeBM05Modal);
+    $('bm05-report-modal').addEventListener('click', (e) => {
+      if (e.target === $('bm05-report-modal')) closeBM05Modal();
+    });
+
+    $('btn-bm05-reset').addEventListener('click', () => {
+      resetBM05ModalFields();
+      showToast('Formulir laporan kerusakan direset.');
+    });
+
+    $('bm05-input-tanggal').addEventListener('change', () => {
+      $('bm05-input-tanggal').classList.remove('input-error');
+      $('err-bm05-tanggal').classList.add('hidden');
+    });
+    $('bm05-input-alat').addEventListener('input', () => {
+      $('bm05-input-alat').classList.remove('input-error');
+      $('err-bm05-alat').classList.add('hidden');
+    });
+    $('bm05-input-kronologi').addEventListener('input', () => {
+      $('bm05-input-kronologi').classList.remove('input-error');
+      $('err-bm05-kronologi').classList.add('hidden');
+    });
+
+    $('bm05-input-foto').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const sizeStr =
+        file.size >= 1024 * 1024
+          ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+          : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+      state.bm05PendingFile = { name: file.name, size: sizeStr };
+      $('bm05-file-label').textContent = `${file.name} · ${sizeStr}`;
+    });
+
+    // BM05 Submit New Damage Report -> Unshift to Unified state.damageReports (Synced to GM05)
+    $('form-bm05-damage').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const reportId = $('bm05-input-id').value.trim();
+      const tglISO = $('bm05-input-tanggal').value;
+      const rawAlat = $('bm05-input-alat').value.trim();
+      const urgShort = $('bm05-input-urgensi').value || 'Tinggi';
+      const kronologi = $('bm05-input-kronologi').value.trim();
+
+      let valid = true;
+      const toggleFieldErr = (f, isBad) => {
+        $(`bm05-input-${f}`).classList.toggle('input-error', isBad);
+        $(`err-bm05-${f}`).classList.toggle('hidden', !isBad);
+        if (isBad) valid = false;
+      };
+
+      toggleFieldErr('tanggal', !tglISO);
+      toggleFieldErr('alat', rawAlat.length < 3);
+      toggleFieldErr('kronologi', kronologi.length < 6);
+
+      if (!valid) {
+        showToast('Mohon lengkapi seluruh field wajib bertanda (*).', 'error');
+        return;
+      }
+
+      const activeBranch = getActiveBMBranchProfile();
+      const seqNum = state.nextDamageSeq;
+      state.nextDamageSeq += 1;
+
+      const parsedEquip = parseEquipmentAndSerial(
+        rawAlat,
+        activeBranch.codePrefix,
+        seqNum
+      );
+      const shortBranchName = activeBranch.name.replace(/^Cabang\s+/i, 'Cab. ');
+      const dateShortLabel = formatShortDateID(tglISO, true);
+      const attName = state.bm05PendingFile
+        ? state.bm05PendingFile.name
+        : `Lampiran_${reportId.replace('#', '')}.jpg`;
+      const attSize = state.bm05PendingFile
+        ? state.bm05PendingFile.size
+        : '1.7 MB';
+
+      const newReport = {
+        id: reportId,
+        bmOrder: -seqNum, // Places newest BM submission at the very top of BM05 table
+        status: 'Pending Review',
+        branchShort: shortBranchName,
+        branchFull: activeBranch.name,
+        reportDateISO: tglISO,
+        dateShort: dateShortLabel,
+        submittedAt: `${dateShortLabel} · 09:48 WIB`,
+        equipmentName: parsedEquip.equipmentName,
+        cardTitle: `${parsedEquip.equipmentName} – Laporan Cabang`,
+        serialNumber: parsedEquip.serialNumber,
+        reporterName: 'Mulyono',
+        reporterFull: 'Mulyono (BM)',
+        urgencyLevel: urgShort,
+        urgency: `Urgensi ${urgShort}`,
+        excerpt:
+          kronologi.length > 115
+            ? `${kronologi.slice(0, 112)}...`
+            : kronologi,
+        attachmentName: attName,
+        attachmentSize: attSize,
+        attachmentCaption: `Dokumentasi kerusakan ${parsedEquip.equipmentName} (SER: ${parsedEquip.serialNumber}) dari ${activeBranch.name}.`,
+        chronology: kronologi,
+        zoneImpact: `Zona alat: Area Operasional ${activeBranch.name} · Status: Menunggu Otorisasi GM`,
+        vendorName: 'Vendor Teknis Rekanan Gladius',
+        slaNote: 'Sesuai evaluasi tingkat urgensi cabang.',
+        decision: 'Disetujui',
+        estimatedArrival: '5 Hari Kerja (Vendor Resmi)',
+        targetDate: tglISO,
+        bmEstimateSub: null,
+        gmNote: '',
+        bmPendingNote:
+          'Menunggu telaah GM. Laporan kerusakan baru dari cabang telah masuk ke antrean otorisasi General Manager.',
+        gmDecidedBy: null,
+        defaultDecision: 'Disetujui',
+        defaultEstimate: '5 Hari Kerja (Vendor Resmi)',
+        defaultTargetDate: tglISO,
+        defaultNote: '',
+        timeline: [
+          {
+            tag: 'Incoming',
+            tone: '',
+            text: `Laporan dibuat oleh BM Mulyono (${reportId})`,
+            time: `${dateShortLabel} · 09:48:00`
+          },
+          {
+            tag: 'Verified',
+            tone: 'verified',
+            text: `Data unit ${parsedEquip.serialNumber} & lampiran tercatat oleh sistem.`,
+            time: `${dateShortLabel} · 09:48:05`
+          },
+          {
+            tag: 'Routed',
+            tone: '',
+            text: 'Tiket masuk ke antrean GM Otorisasi (D. Hermanto).',
+            time: `${dateShortLabel} · 09:48:10`
+          }
+        ]
+      };
+
+      // Unshift into shared state.damageReports so it appears at top of BOTH BM05 and GM05!
+      state.damageReports.unshift(newReport);
+      state.bm05UrgencyFilter = 'Semua';
+      state.bm05Search = '';
+      $('bm05-search-input').value = '';
+      state.bm05Page = 1;
+
+      // Auto-focus new ticket in GM05 queue for seamless demo testing
+      state.gm05SelectedId = newReport.id;
+      state.gm05FormLoadedForId = null;
+
+      closeBM05Modal();
+      renderBMLaporanView();
+      showGreenSuccessModal(
+        'Berhasil mengirim laporan kerusakan',
+        'Kembali ke Laporan Kerusakan',
+        'laporan-cabang',
+        'BM'
+      );
+    });
+
+    // BM06 Form Live Validation & File Upload
+    ['kategori', 'judul', 'latar', 'uraian'].forEach((f) => {
+      const evtName = f === 'kategori' ? 'change' : 'input';
+      $(`bm06-input-${f}`).addEventListener(evtName, () => {
+        $(`bm06-input-${f}`).classList.remove('input-error');
+        $(`err-bm06-${f}`).classList.add('hidden');
+      });
+    });
+
+    $('bm06-input-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const sizeStr =
+        file.size >= 1024 * 1024
+          ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+          : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+      state.bm06PendingFile = { name: file.name, size: sizeStr };
+      $('bm06-file-label').textContent = `Terpilih: ${file.name} (${sizeStr})`;
+    });
+
+    $('btn-bm06-reset').addEventListener('click', () => {
+      resetBM06FormFields();
+      showToast('Formulir pengajuan ide & masukan direset.');
+    });
+
+    // BM06 Submit New Idea -> Unshift to Unified state.branchIdeas (Synced to GM06)
+    $('form-bm06-idea').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const kategori = $('bm06-input-kategori').value;
+      const judul = $('bm06-input-judul').value.trim();
+      const latar = $('bm06-input-latar').value.trim();
+      const uraian = $('bm06-input-uraian').value.trim();
+
+      let valid = true;
+      const setIdeaErr = (f, isBad) => {
+        $(`bm06-input-${f}`).classList.toggle('input-error', isBad);
+        $(`err-bm06-${f}`).classList.toggle('hidden', !isBad);
+        if (isBad) valid = false;
+      };
+
+      setIdeaErr('kategori', !kategori);
+      setIdeaErr('judul', judul.length < 4);
+      setIdeaErr('latar', latar.length < 6);
+      setIdeaErr('uraian', uraian.length < 6);
+
+      if (!valid) {
+        showToast(
+          'Mohon lengkapi seluruh kolom wajib bertanda (*) sebelum dikirim.',
+          'error'
+        );
+        return;
+      }
+
+      const activeBranch = getActiveBMBranchProfile();
+      const ideaId = `IDE-2024-${String(state.nextIdeaSeq).padStart(3, '0')}`;
+      state.nextIdeaSeq += 1;
+
+      const shortBranch = activeBranch.name.replace(/^Cabang\s+/i, 'Cab. ');
+      const cleanBranchName = activeBranch.name.replace(/^Cabang\s+/i, '');
+
+      const newIdea = {
+        id: ideaId,
+        branchShort: shortBranch,
+        branchName: cleanBranchName,
+        status: 'Belum Dibalas',
+        cardTitle: judul.toUpperCase(),
+        detailTitle: judul,
+        excerpt:
+          latar.length > 115 ? `${latar.slice(0, 112)}...` : latar,
+        reporterName: 'Mulyono',
+        reporterFull: 'Mulyono (BM)',
+        category: kategori,
+        dateShort: '24 Okt 2024',
+        submittedAt: '24 Okt 2024, 09:50 WIB',
+        attachmentName: state.bm06PendingFile
+          ? state.bm06PendingFile.name
+          : null,
+        descriptionParagraphs: [
+          `Latar Belakang: ${latar}`,
+          `Usulan & Manfaat: ${uraian}`
+        ],
+        selectedReplyStatus: 'Ditanggapi',
+        gmReplyText: '',
+        draftReplyText: '',
+        respondedAt: null,
+        history: [
+          {
+            ts: '24 Okt 2024 · 09:50 WIB',
+            text: `Ide dikirim oleh BM Mulyono (${activeBranch.name}).`
+          },
+          {
+            ts: '24 Okt 2024 · 09:50 WIB',
+            text: 'Status: Belum dibalas. Menunggu respons GM.'
+          }
+        ]
+      };
+
+      state.branchIdeas.unshift(newIdea);
+
+      // Select newly submitted idea in GM06 for instant review when switching to GM
+      state.gm06SelectedId = newIdea.id;
+      state.gm06FormLoadedForId = null;
+
+      resetBM06FormFields();
+      renderBMLaporanView();
+      showGreenSuccessModal(
+        'Berhasil mengirim ide & masukan',
+        'Kembali ke Ide & Masukan',
+        'laporan-cabang',
+        'BM'
+      );
+    });
+
+    // BM06 Open & Close Riwayat Pengajuan Modal (Both Header Button & Q4 Card Button)
+    $('btn-bm06-open-history-top').addEventListener('click', openBM06HistoryModal);
+    $('btn-bm06-open-history-card').addEventListener('click', openBM06HistoryModal);
+
+    const closeBM06History = () => $('bm06-history-modal').classList.add('hidden');
+    $('btn-close-bm06-history').addEventListener('click', closeBM06History);
+    $('btn-ok-bm06-history').addEventListener('click', closeBM06History);
+    $('bm06-history-modal').addEventListener('click', (e) => {
+      if (e.target === $('bm06-history-modal')) closeBM06History();
+    });
+
+    document.querySelectorAll('[data-bm06-hist-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.bm06HistoryFilter = btn.getAttribute('data-bm06-hist-filter');
+        renderBM06HistoryList();
+      });
     });
   }
 
